@@ -1,0 +1,4 @@
+In database/fcnfls_db.sql, edit only the system_settings seed values:
+'system_name': FTMK Campus Navigation and Facility Locator System -> FTMK Wayfinder
+'system_acronym': FCNFLS -> FTMK-WF
+Do not reimport the dump. Existing database settings can be changed through Admin Settings. Keep database name fcnfls_db. Do not publish dumps containing personal data or password hashes.
