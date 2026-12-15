@@ -1,0 +1,1149 @@
+/* ==========================================
+   FCNFLS - CAMPUS GATEWAY
+   Exclusive login page styling
+   ========================================== */
+
+.campus-gateway {
+    --gateway-yellow: #FAB61A;
+    --gateway-black: #101010;
+    --gateway-grey: #3A3B3C;
+
+    background:
+        radial-gradient(ellipse at 10% 0%,
+            rgba(250, 182, 26, .08),
+            transparent 35%),
+        var(--background);
+
+    transition:
+        background-color .35s ease,
+        color .35s ease;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+   ========================================== */
+
+.campus-gateway .student-login-main {
+    padding: 24px 40px 35px;
+}
+
+.campus-gateway .student-login-container {
+    grid-template-columns: 1.15fr 1fr;
+    max-width: 1200px;
+    min-height: 680px;
+    border-radius: 30px;
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, .07),
+        0 5px 20px rgba(0, 0, 0, .03);
+
+    animation: gateway-enter .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.dark .campus-gateway .student-login-container {
+    box-shadow: 0 30px 100px rgba(0, 0, 0, .35);
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.campus-gateway .student-login-header {
+    max-width: 1296px;
+}
+
+.campus-gateway .student-brand {
+    transition: opacity .2s ease;
+}
+
+.campus-gateway .student-brand:hover {
+    opacity: .75;
+}
+
+.campus-gateway .student-icon-button {
+    transition:
+        background .2s,
+        transform .3s;
+}
+
+.campus-gateway .student-icon-button:hover {
+    transform: rotate(12deg);
+}
+
+/* ==========================================
+   HERO PANEL
+   ========================================== */
+
+.campus-gateway .gateway-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    padding: 36px 38px 24px;
+
+    background:
+        radial-gradient(ellipse at 65% 45%,
+            #29271e 0%,
+            #171717 45%,
+            #101010 100%);
+
+    color: #FFFFFF;
+}
+
+.gateway-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(255, 255, 255, .045) 1px,
+            transparent 1px);
+
+    background-size: 36px 36px;
+
+    mask-image:
+        radial-gradient(ellipse at center,
+            black,
+            transparent 85%);
+
+    animation: gateway-grid-drift 20s linear infinite;
+}
+
+.gateway-glow {
+    position: absolute;
+    z-index: -1;
+
+    width: 400px;
+    height: 400px;
+
+    top: 20%;
+    left: 15%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+            rgba(250, 182, 26, .13),
+            transparent 70%);
+
+    pointer-events: none;
+    animation: gateway-ambient 8s ease-in-out infinite;
+}
+
+.gateway-orbit {
+    position: absolute;
+    z-index: -1;
+
+    border: 1px solid rgba(250, 182, 26, .08);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.gateway-orbit-one {
+    width: 550px;
+    height: 550px;
+    top: 70px;
+    left: -180px;
+}
+
+.gateway-orbit-two {
+    width: 680px;
+    height: 680px;
+    top: 5px;
+    left: -245px;
+}
+
+/* ==========================================
+   HERO HEADING
+   ========================================== */
+
+.gateway-heading {
+    position: relative;
+    z-index: 2;
+
+    animation: gateway-content-enter .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.gateway-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 12px;
+
+    border: 1px solid rgba(250, 182, 26, .2);
+    border-radius: 30px;
+
+    background: rgba(250, 182, 26, .06);
+
+    color: #FAB61A;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.gateway-status-dot {
+    display: block;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #FAB61A;
+    box-shadow: 0 0 12px #FAB61A;
+
+    animation: gateway-status-pulse 2s infinite;
+}
+
+.campus-gateway .gateway-heading h1 {
+    max-width: none;
+    margin: 22px 0 0;
+
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2px;
+}
+
+.gateway-heading h1 span {
+    display: block;
+    color: #FAB61A;
+}
+
+.campus-gateway .gateway-heading p {
+    max-width: 390px;
+    margin: 14px 0 0;
+
+    color: #B5B5B5;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   CAMPUS MAP
+   ========================================== */
+
+.gateway-map-stage {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 20px 0 16px;
+
+    perspective: 1000px;
+}
+
+.gateway-map-caption {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #A3A3A3;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+.gateway-map-caption svg {
+    width: 13px;
+    height: 13px;
+    color: #FAB61A;
+}
+
+.gateway-map {
+    position: relative;
+
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    transform-style: preserve-3d;
+    transform-origin: center;
+
+    transition: transform .3s ease-out;
+
+    filter: drop-shadow(0 15px 15px rgba(0, 0, 0, .2));
+}
+
+.gateway-map>svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+}
+
+.gateway-floor {
+    opacity: .48;
+    transition: opacity .4s ease;
+}
+
+.gateway-floor.is-active {
+    opacity: 1;
+}
+
+.gateway-floor-outline {
+    opacity: 0;
+
+    transition: opacity .4s ease;
+}
+
+.gateway-floor.is-active .gateway-floor-outline {
+    opacity: .8;
+}
+
+.gateway-floor-number {
+    fill: #8B8B8B;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: fill .3s;
+}
+
+.gateway-floor.is-active .gateway-floor-number {
+    fill: #FAB61A;
+}
+
+#gateway-route-group {
+    transition: opacity .25s ease;
+}
+
+.gateway-route-line {
+    stroke-dasharray: 8 9;
+
+    animation: gateway-route-flow 1s linear infinite;
+}
+
+.gateway-location-pin {
+    animation: gateway-pin-float 3s ease-in-out infinite;
+}
+
+.gateway-start-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: gateway-start-pulse 2s ease-out infinite;
+}
+
+/* ==========================================
+   FLOATING LOCATION CARD
+   ========================================== */
+
+.gateway-location-card {
+    position: absolute;
+
+    right: 0;
+    bottom: 5px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 185px;
+
+    padding: 12px 14px;
+
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 14px;
+
+    background: rgba(28, 28, 28, .88);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .25);
+
+    animation: gateway-card-float 5s ease-in-out infinite;
+}
+
+.gateway-location-icon {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: rgba(250, 182, 26, .13);
+    color: #FAB61A;
+}
+
+.gateway-location-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.gateway-location-card small {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #A3A3A3;
+
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: .8px;
+}
+
+.gateway-location-card strong {
+    display: block;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gateway-location-arrow {
+    width: 15px;
+    height: 15px;
+
+    margin-left: auto;
+
+    color: #FAB61A;
+}
+
+/* ==========================================
+   FLOOR SELECTOR
+   ========================================== */
+
+.gateway-controls {
+    position: relative;
+    z-index: 2;
+}
+
+.gateway-controls-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+.gateway-controls-heading span {
+    color: #E5E5E5;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gateway-controls-heading small {
+    color: #A3A3A3;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.gateway-floor-selector {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.gateway-floor-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 9px 5px;
+
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, .045);
+    color: #B5B5B5;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    transition:
+        background .25s,
+        color .25s,
+        border-color .25s,
+        transform .25s;
+}
+
+.gateway-floor-button svg {
+    width: 13px;
+    height: 13px;
+
+    flex-shrink: 0;
+}
+
+.gateway-floor-button:hover {
+    border-color: rgba(250, 182, 26, .5);
+    color: #FAB61A;
+
+    transform: translateY(-2px);
+}
+
+.gateway-floor-button.is-active {
+    border-color: #FAB61A;
+
+    background: #FAB61A;
+    color: #171717;
+
+    box-shadow: 0 5px 20px rgba(250, 182, 26, .12);
+}
+
+/* ==========================================
+   HERO FOOTER
+   ========================================== */
+
+.gateway-hero-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 22px;
+    padding-top: 17px;
+
+    border-top: 1px solid rgba(255, 255, 255, .09);
+}
+
+.gateway-hero-footer>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #A3A3A3;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.gateway-hero-footer>div svg {
+    width: 15px;
+    height: 15px;
+
+    color: #FAB61A;
+}
+
+.gateway-motion-button {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+
+    background: transparent;
+    color: #B5B5B5;
+}
+
+.gateway-motion-button:hover {
+    color: #FAB61A;
+}
+
+.gateway-motion-button svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* ==========================================
+   RIGHT LOGIN PANEL
+   ========================================== */
+
+.campus-gateway .student-login-panel {
+    position: relative;
+
+    padding: 48px;
+
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(250, 182, 26, .045),
+            transparent 45%),
+        var(--surface);
+}
+
+.campus-gateway .student-form-wrapper {
+    max-width: 375px;
+
+    animation: gateway-form-enter 1s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.campus-gateway .student-form-icon {
+    position: relative;
+
+    width: 62px;
+    height: 62px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid rgba(250, 182, 26, .25);
+    border-radius: 19px;
+
+    background: var(--accent);
+
+    transition:
+        transform .4s,
+        background .4s,
+        color .4s;
+}
+
+.campus-gateway .student-form-icon svg {
+    width: 32px;
+    height: 32px;
+
+    stroke-width: 1.6;
+}
+
+.campus-gateway .student-form-icon::after {
+    content: "";
+
+    position: absolute;
+    inset: -5px;
+
+    border: 1px solid rgba(250, 182, 26, .2);
+    border-radius: 23px;
+
+    pointer-events: none;
+}
+
+.campus-gateway .student-form-heading h2 {
+    font-size: clamp(30px, 3vw, 38px);
+    letter-spacing: -1.8px;
+}
+
+.campus-gateway .student-form-heading p {
+    margin-top: 10px;
+}
+
+.campus-gateway .student-field {
+    margin-bottom: 22px;
+}
+
+.campus-gateway .student-input-wrapper input {
+    height: 56px;
+
+    border-radius: 13px;
+
+    background: var(--background);
+
+    transition:
+        border-color .25s,
+        box-shadow .25s,
+        background .25s;
+}
+
+.campus-gateway .student-input-wrapper input:focus {
+    background: var(--input);
+
+    border-color: #FAB61A;
+
+    box-shadow: 0 0 0 4px rgba(250, 182, 26, .12);
+}
+
+.campus-gateway .student-input-icon {
+    transition: color .25s;
+}
+
+.campus-gateway .student-input-wrapper:focus-within .student-input-icon {
+    color: #B17A00;
+}
+
+.dark .campus-gateway .student-input-wrapper:focus-within .student-input-icon {
+    color: #FAB61A;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+   ========================================== */
+
+.campus-gateway .student-submit {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 56px;
+
+    border-radius: 13px;
+
+    background: #FAB61A;
+
+    box-shadow: 0 6px 20px rgba(250, 182, 26, .15);
+
+    transition:
+        transform .25s,
+        background .25s,
+        box-shadow .25s;
+}
+
+.campus-gateway .student-submit::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    top: 0;
+    left: -80%;
+
+    width: 40%;
+    height: 100%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .35),
+            transparent);
+
+    transform: skewX(-20deg);
+
+    animation: gateway-button-shine 6s infinite;
+}
+
+.campus-gateway .student-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background: #FFC337;
+
+    box-shadow: 0 10px 25px rgba(250, 182, 26, .25);
+}
+
+.campus-gateway .student-submit:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+.campus-gateway .student-submit svg {
+    transition: transform .25s;
+}
+
+.campus-gateway .student-submit:hover:not(:disabled) svg {
+    transform: translateX(4px);
+}
+
+/* ==========================================
+   SECURITY INDICATOR
+   ========================================== */
+
+.gateway-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 18px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.gateway-security svg {
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   AUTHENTICATION STATES
+   ========================================== */
+
+.gateway-hero[data-state="loading"] .gateway-route-line {
+    animation-duration: .35s;
+}
+
+.gateway-hero[data-state="loading"] .gateway-status-dot {
+    animation-duration: .6s;
+}
+
+.campus-gateway .student-form-wrapper.is-error {
+    animation: gateway-shake .4s ease both;
+}
+
+.campus-gateway .student-form-icon.is-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-border);
+
+    animation: gateway-success .5s ease both;
+}
+
+.campus-gateway .student-submit.is-success {
+    background: #15803D;
+    color: #FFFFFF;
+
+    opacity: 1;
+
+    box-shadow: 0 6px 20px rgba(21, 128, 61, .2);
+}
+
+.campus-gateway .student-submit.is-success::before {
+    display: none;
+}
+
+.gateway-hero[data-state="success"] .gateway-route-line {
+    stroke-dasharray: none;
+    animation: none;
+}
+
+.gateway-hero[data-state="success"] .gateway-location-card {
+    border-color: rgba(250, 182, 26, .65);
+}
+
+/* ==========================================
+   ANIMATION CONTROLS
+   ========================================== */
+
+.gateway-hero.motion-paused *,
+.gateway-hero.motion-paused *::before,
+.gateway-hero.motion-paused *::after {
+    animation-play-state: paused !important;
+}
+
+.gateway-hero.motion-paused .gateway-map {
+    transform: none !important;
+}
+
+/* ==========================================
+   KEYFRAMES
+   ========================================== */
+
+@keyframes gateway-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes gateway-content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gateway-form-enter {
+
+    0%,
+    15% {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gateway-grid-drift {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 36px 36px;
+    }
+}
+
+@keyframes gateway-ambient {
+
+    0%,
+    100% {
+        opacity: .65;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes gateway-status-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .45;
+    }
+}
+
+@keyframes gateway-route-flow {
+    to {
+        stroke-dashoffset: -34;
+    }
+}
+
+@keyframes gateway-pin-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes gateway-start-pulse {
+    0% {
+        opacity: .9;
+        transform: scale(.7);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+@keyframes gateway-card-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes gateway-button-shine {
+
+    0%,
+    70% {
+        left: -80%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+@keyframes gateway-shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-5px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes gateway-success {
+    0% {
+        transform: scale(.8);
+    }
+
+    60% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .campus-gateway .student-login-main {
+        padding: 24px;
+    }
+
+    .campus-gateway .gateway-hero {
+        padding: 30px 25px 22px;
+    }
+
+    .campus-gateway .student-login-panel {
+        padding: 35px;
+    }
+
+    .gateway-floor-button {
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .gateway-floor-button svg {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .campus-gateway .student-login-container {
+        grid-template-columns: 1fr;
+
+        max-width: 480px;
+        min-height: auto;
+
+        border-radius: 24px;
+    }
+
+    .campus-gateway .gateway-hero {
+        display: flex;
+
+        padding: 25px 24px 20px;
+    }
+
+    .campus-gateway .gateway-heading h1 {
+        font-size: 32px;
+        letter-spacing: -1.5px;
+    }
+
+    .campus-gateway .gateway-heading p {
+        font-size: 12px;
+    }
+
+    .gateway-map-stage {
+        margin: 18px 0 10px;
+    }
+
+    .gateway-map {
+        max-width: 330px;
+    }
+
+    .gateway-location-card {
+        min-width: 150px;
+
+        padding: 9px 10px;
+        gap: 8px;
+    }
+
+    .gateway-location-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .gateway-location-card small {
+        font-size: 7px;
+    }
+
+    .gateway-location-card strong {
+        font-size: 11px;
+    }
+
+    .gateway-floor-button {
+        min-height: 38px;
+    }
+
+    .gateway-hero-footer {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .campus-gateway .student-login-panel {
+        padding: 32px 26px;
+    }
+
+    .campus-gateway .student-form-wrapper {
+        max-width: none;
+    }
+
+    .campus-gateway .student-login-main {
+        padding: 16px;
+    }
+
+    .campus-gateway .student-input-wrapper input {
+        font-size: 16px;
+    }
+
+    .campus-gateway .student-form-heading h2 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .campus-gateway .student-login-header {
+        padding: 16px 12px;
+    }
+
+    .campus-gateway .student-logo {
+        width: 48px;
+    }
+
+    .campus-gateway .student-brand-text strong {
+        font-size: 14px;
+    }
+
+    .campus-gateway .gateway-hero {
+        padding: 22px 18px 18px;
+    }
+
+    .campus-gateway .gateway-heading h1 {
+        font-size: 28px;
+    }
+
+    .gateway-floor-selector {
+        gap: 5px;
+    }
+
+    .campus-gateway .student-login-panel {
+        padding: 28px 20px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .campus-gateway *,
+    .campus-gateway *::before,
+    .campus-gateway *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .campus-gateway .gateway-map {
+        transform: none !important;
+    }
+}

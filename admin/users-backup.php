@@ -18,6 +18,8 @@ $adminPageTitle = at('users');
 
 $umTranslations = [
 
+    'method_not_allowed' => ['Method not allowed.', 'Kaedah permintaan tidak dibenarkan.'],
+    'invalid_status' => ['Invalid status.', 'Status tidak sah.'],
     'title' => ['User Management', 'Pengurusan Pengguna'],
 
     'description' => [
@@ -339,7 +341,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             http_response_code(400);
 
-            exit('Invalid status.');
+            exit(e(um('invalid_status')));
         }
 
         try {
@@ -442,7 +444,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         http_response_code(405);
 
-        exit('Method not allowed.');
+        exit(e(um('method_not_allowed')));
     }
 }
 
@@ -2094,8 +2096,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ) {
 
                 throw new Error(
-                    data.message
-                    || translations.loadError
+                    translations.loadError
                 );
             }
 
@@ -2207,8 +2208,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             showError(
-                error.message
-                || translations.loadError
+                translations.loadError
             );
 
         } finally {

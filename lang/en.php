@@ -2,7 +2,7 @@
 
 return [
     // General
-    'app_name' => 'FCNFLS',
+    'app_name' => APP_NAME,
     'home' => 'Home',
     'facilities' => 'Facilities',
     'interactive_map' => 'Interactive Map',
@@ -81,7 +81,7 @@ return [
     'copyright' => 'All rights reserved.',
 
     // Homepage - original design
-    'home_meta_description' => 'FCNFLS helps the FTMK community discover lecture rooms, laboratories, and navigate campus with ease.',
+    'home_meta_description' => APP_NAME . ' helps the FTMK community discover lecture rooms, laboratories, and navigate campus with ease.',
     'home_badge' => 'Your campus, made easier.',
     'home_heading_first' => 'Find your way.',
     'home_heading_second' => 'Explore with ease.',
@@ -138,7 +138,7 @@ return [
 
 
     // Facility Details - bilingual page
-    'details_meta_description' => 'View facility information and floor location in FCNFLS.',
+    'details_meta_description' => 'View facility information and floor location in ' . APP_NAME . '.',
     'details_not_found_description' => 'The facility you\'re looking for doesn\'t exist or may have been removed.',
     'details_facility_number' => 'Facility',
     'details_intro' => 'Explore facility information, floor location, and navigation options.',

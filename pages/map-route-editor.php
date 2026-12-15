@@ -3,11 +3,12 @@
  * FCNFLS - Level 1 Navigation Graph Editor
  * 2 Route Detection Methods:
  *   1. Manual Insert
- *   2. OCR Room Recognition - Tesseract.js (http://localhost/dashboard/FCNFLS/ocr-test.php)
+ *   2. OCR Room Recognition - Tesseract.js (http://localhost/dashboard/FTMK-wayfinder/ocr-test.php)
  * Saves connected nodes & edges directly to /data/floow-1-navigation.json.
  */
 
 $baseDir = dirname(__DIR__);
+require_once $baseDir . '/config/app.php';
 $svgFile = $baseDir . '/assets/images/maps/floor-1.svg';
 $dataDir = $baseDir . '/data';
 $jsonFile = $dataDir . '/floow-1-navigation.json';
@@ -98,18 +99,15 @@ if (preg_match(
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FCNFLS | Navigation Route Editor</title>
+<title><?= e(APP_NAME) ?> | Navigation Route Editor</title>
 
-<<<<<<< HEAD
 <!-- FCNFLS Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
     <link rel="apple-touch-icon"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
-=======
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
->>>>>>> f05862aae845c213fe194eddfb08d7be5902e852
 
 <style>
 * {
@@ -408,7 +406,7 @@ hr {
 <body>
 <main>
 
-<h1>FCNFLS · Level 1 Route Editor</h1>
+<h1><?= e(APP_NAME) ?> · Level 1 Route Editor</h1>
 
 <p>
     Point-to-point navigation restricted to <code>#F5E9DC</code> floor area &amp; avoiding buildings,
@@ -515,7 +513,7 @@ hr {
 
             <a
                 class="link-btn"
-                href="http://localhost/dashboard/FCNFLS/ocr-test.php"
+                href="<?= e($baseUrl) ?>ocr-test.php"
                 target="_blank"
                 rel="noopener"
             >

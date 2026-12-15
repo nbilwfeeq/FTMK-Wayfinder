@@ -421,7 +421,7 @@ if (!$isListAjax):
     <div>
 
         <p class="admin-eyebrow">
-            FCNFLS · <?= e(at('management')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('management')) ?>
         </p>
 
         <h1 class="admin-page-title">

@@ -40,7 +40,7 @@ $logoutConfirm = $language === 'ms'
     >
 
     <title>
-        <?= e($adminPageTitle) ?> | FCNFLS Admin
+        <?= e($adminPageTitle) ?> | <?= e(APP_NAME) ?> Admin
     </title>
 
     <!-- FCNFLS Favicon -->

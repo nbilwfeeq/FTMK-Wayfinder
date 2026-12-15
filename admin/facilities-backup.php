@@ -14,6 +14,7 @@ $adminPageTitle = at('facilities');
 // ==========================================
 
 $fmTranslations = [
+    'method_not_allowed' => ['Method not allowed.', 'Kaedah permintaan tidak dibenarkan.'],
     'title' => ['Facility Management', 'Pengurusan Fasiliti'],
     'description' => [
         'Manage and maintain campus facility information.',
@@ -241,7 +242,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         http_response_code(405);
 
-        exit('Method not allowed.');
+        exit(e(fm('method_not_allowed')));
     }
 
     $result = $service->validate(
@@ -1797,8 +1798,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ) {
 
                 throw new Error(
-                    data.message
-                    || translations.loadError
+                    translations.loadError
                 );
             }
 
@@ -1902,8 +1902,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             showError(
-                error.message
-                || translations.loadError
+                translations.loadError
             );
 
         } finally {

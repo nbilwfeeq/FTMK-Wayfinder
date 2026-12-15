@@ -554,7 +554,7 @@ require __DIR__ . '/includes/header.php';
 }
 
 .profile-cover::after {
-    content: "FCNFLS";
+    content: attr(data-brand);
     position: absolute;
     right: 25px;
     bottom: 15px;
@@ -927,7 +927,7 @@ require __DIR__ . '/includes/header.php';
         <div>
 
             <p class="admin-eyebrow">
-                FCNFLS · <?= e(at('system')) ?>
+                <?= e(APP_NAME) ?> · <?= e(at('system')) ?>
             </p>
 
             <h1 class="admin-page-title">
@@ -950,7 +950,7 @@ require __DIR__ . '/includes/header.php';
 
             <section class="admin-card profile-overview">
 
-                <div class="profile-cover"></div>
+                <div class="profile-cover" data-brand="<?= e(APP_NAME) ?>"></div>
 
                 <div class="profile-overview-body">
 

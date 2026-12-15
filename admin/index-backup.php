@@ -135,6 +135,26 @@ function dt(string $key): string
         ?? $key;
 }
 
+// Translate known audit labels for display only; preserve unknown stored values.
+function dashboardAuditLabel(string $value): string
+{
+    global $language;
+    if ($language !== 'ms') return $value;
+    $labels = [
+        'create' => 'Tambah', 'created' => 'Ditambah',
+        'update' => 'Kemas kini', 'updated' => 'Dikemas kini',
+        'edit' => 'Sunting', 'delete' => 'Padam',
+        'login' => 'Log masuk', 'logout' => 'Log keluar',
+        'activate' => 'Aktifkan', 'deactivate' => 'Nyahaktifkan',
+        'facility' => 'Fasiliti', 'facilities' => 'Fasiliti',
+        'user' => 'Pengguna', 'users' => 'Pengguna',
+        'profile' => 'Profil', 'settings' => 'Tetapan',
+        'navigation' => 'Navigasi', 'dashboard' => 'Papan Pemuka',
+        'reports' => 'Laporan', 'analytics' => 'Analitik Data',
+    ];
+    return $labels[strtolower(trim($value))] ?? $value;
+}
+
 // ==========================================
 // DATE RANGE FILTER
 // ==========================================
@@ -403,7 +423,7 @@ require __DIR__ . '/includes/header.php';
 
         <p class="admin-eyebrow">
 
-            FCNFLS · <?= e(at('workspace')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('workspace')) ?>
 
         </p>
 
@@ -1061,13 +1081,13 @@ require __DIR__ . '/includes/header.php';
 
                                 <td>
 
-                                    <?= e($activity['action']) ?>
+                                    <?= e(dashboardAuditLabel((string) $activity['action'])) ?>
 
                                 </td>
 
                                 <td>
 
-                                    <?= e($activity['module']) ?>
+                                    <?= e(dashboardAuditLabel((string) $activity['module'])) ?>
 
                                 </td>
 

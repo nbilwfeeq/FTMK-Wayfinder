@@ -195,7 +195,7 @@ $logoutConfirm = $language === 'ms'
 
                     <div class="admin-breadcrumb">
 
-                        <span>Admin</span>
+                        <span><?= e($language === 'ms' ? 'Pentadbir' : 'Admin') ?></span>
 
                         <i data-lucide="chevron-right"></i>
 

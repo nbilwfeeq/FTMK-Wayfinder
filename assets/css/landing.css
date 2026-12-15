@@ -2212,3 +2212,28 @@ html.dark .landing-map-rooms {
         translate: none;
     }
 }
+/* Phase 4B: compact journey, larger touch targets and safe-area spacing */
+@media (max-width: 640px) {
+ .landing-page { --lp-rail-left: 12px; --lp-bottom-height: calc(64px + env(safe-area-inset-bottom, 0px)); }
+ .landing-scene { padding: 42px 16px 48px 32px; }
+ .landing-checkpoint { top: 42px; }
+ .landing-hero { min-height: auto; }
+ .landing-hero-grid { gap: 20px; }
+ .landing-hero-title { font-size: clamp(30px, 9vw, 52px); }
+ .landing-section-title, .landing-arrive-title { font-size: clamp(30px, 8.5vw, 48px); overflow-wrap: anywhere; }
+ .landing-eyebrow { margin-bottom: 16px; }
+ .landing-description { margin-top: 16px; }
+ .landing-actions { margin-top: 22px; gap: 12px; }
+ .landing-button { min-height: 48px; font-size: 14px; text-align: center; }
+ .landing-campus-visual { margin-top: 0; }
+ .landing-visual-header, .landing-visual-footer { flex-wrap: wrap; font-size: 10px; }
+ .landing-stat > span { font-size: 11px; overflow-wrap: anywhere; }
+ .landing-tile h3 { font-size: 13px; overflow-wrap: anywhere; }
+ .landing-search-field { padding-inline: 10px; }
+ .landing-search-links { flex-wrap: wrap; }
+ .landing-suggestion { padding: 10px 4px; gap: 8px; min-height: 48px; }
+ .landing-bottom-bar { display: grid; grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr); gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+ .landing-bottom-next { position: static; transform: none; width: 44px; height: 44px; }
+ .landing-bottom-left, .landing-bottom-right { font-size: 10px; letter-spacing: 0; min-width: 0; overflow-wrap: anywhere; }
+ .landing-bottom-right { justify-content: flex-end; flex-wrap: wrap; }
+}

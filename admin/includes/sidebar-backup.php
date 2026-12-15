@@ -78,7 +78,7 @@ $navigation = [
 <aside
     id="admin-sidebar"
     class="admin-sidebar"
-    aria-label="Admin navigation"
+    aria-label="<?= e($language === 'ms' ? 'Navigasi pentadbir' : 'Admin navigation') ?>"
 >
 
     <!-- Branding -->

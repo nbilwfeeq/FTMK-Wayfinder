@@ -2,7 +2,7 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
 
-$baseUrl = '/dashboard/FCNFLS/';
+$baseUrl = '/dashboard/FTMK-wayfinder/';
 
 $floorInput = filter_input(INPUT_GET, 'floor', FILTER_VALIDATE_INT);
 $selectedFloor = in_array($floorInput, [1, 2, 3, 4], true)
@@ -14,6 +14,8 @@ $facilityId = ($facilityInput !== false && $facilityInput !== null && $facilityI
     ? $facilityInput
     : null;
 
+$navigationMode = ($_GET['mode'] ?? '') === 'navigation';
+$destination = isset($_GET['destination']) && is_string($_GET['destination']) && preg_match('/^F[1-4]_n[0-9]+$/D', $_GET['destination']) ? $_GET['destination'] : '';
 $isMalay = $language === 'ms';
 
 $labels = [
@@ -32,8 +34,8 @@ $labels = [
         : 'Drag the map to move around. Use the zoom buttons or mouse wheel for a closer look.',
     'navigation' => $isMalay ? 'Navigasi Dalaman' : 'Indoor Navigation',
     'navigationInfo' => $isMalay
-        ? 'Pemilihan bilik dan laluan navigasi akan diaktifkan selepas koordinat spatial dipadankan dengan pelan rasmi.'
-        : 'Room selection and route navigation will be enabled after spatial coordinates are mapped to the official plans.',
+        ? 'Gunakan Navigasi dalaman untuk mengimbas papan tanda bilik dan mencari laluan.'
+        : 'Use Indoor navigation to scan a room sign and find a route.',
     'browse' => $isMalay ? 'Lihat Kemudahan' : 'Browse Facilities',
     'mapNotFound' => $isMalay
         ? 'Imej pelan lantai tidak dapat dimuatkan. Sila semak fail dalam folder maps.'
@@ -66,9 +68,9 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?php echo e($labels['title']); ?> | FCNFLS</title>
+    <title><?php echo e($labels['title']); ?> | <?= e(APP_NAME) ?></title>
 
-    <!-- FCNFLS Favicon -->
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
@@ -179,7 +181,7 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
 
         <div class="mb-5 inline-flex items-center gap-2 rounded-full bg-ftmk-yellow/15 px-4 py-2 text-xs font-semibold text-[#A36B00] dark:text-ftmk-yellow">
             <i data-lucide="map-pinned" class="h-4 w-4"></i>
-            FCNFLS
+            <?= e(APP_NAME) ?>
         </div>
 
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
@@ -192,6 +194,26 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
 
     </section>
 
+    <section class="mx-auto max-w-7xl px-5 pb-8 sm:px-8 lg:px-12">
+        <div class="flex flex-wrap gap-3" aria-label="Map mode">
+            <?php foreach (['plans' => ($isMalay ? 'Pelan lantai' : 'Explore floor plans'), 'navigation' => ($isMalay ? 'Navigasi dalaman' : 'Indoor navigation')] as $mode => $label): ?>
+                <a class="rounded-xl border px-4 py-3 text-sm font-semibold <?= ($navigationMode === ($mode === 'navigation')) ? 'bg-ftmk-yellow text-ftmk-black' : 'bg-white' ?>" href="<?= e($baseUrl . 'pages/map.php?' . http_build_query(['mode'=>$mode,'floor'=>$selectedFloor,'facility'=>$facilityId,'destination'=>$destination])) ?>"><?= e($label) ?></a>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php if ($navigationMode): ?>
+        <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
+            <iframe id="indoor-frame" title="Indoor navigation" src="<?= e($baseUrl . 'indoor-navigation.php?' . http_build_query(['destination'=>$destination,'floor'=>$selectedFloor,'lang'=>$language])) ?>" style="width:100%;min-height:650px;border:0;border-radius:18px;display:block" ></iframe>
+        </section>
+        <script>
+        window.addEventListener('message', event => {
+            const frame = document.getElementById('indoor-frame');
+            if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== 'fcnfls-height') return;
+            const height = Number(event.data.height);
+            if (Number.isFinite(height)) frame.style.height = Math.max(650, Math.min(12000, height + 8)) + 'px';
+        });
+        </script>
+    <?php else: ?>
     <!-- Main Map Layout -->
     <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
 
@@ -352,23 +374,6 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
                             draggable="false"
                         >
 
-                        <div id="map-coordinate-panel"
-                            class="absolute bottom-4 left-4 z-10 rounded-xl border border-white/15 bg-[#181818]/95 px-4 py-3 text-xs text-white shadow-lg"
-                            style="pointer-events: none;">
-
-                            <div class="font-semibold text-ftmk-yellow">
-                                Room Coordinate Picker
-                            </div>
-
-                            <div class="mt-1">
-                                X: <span id="map-coordinate-x">—</span>
-                                &nbsp; Y: <span id="map-coordinate-y">—</span>
-                            </div>
-
-                            <div class="mt-1 text-white/60">
-                                Click the center of a room
-                            </div>
-                        </div>
 
                     </div>
 
@@ -411,6 +416,7 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
         </div>
 
     </section>
+    <?php endif; ?>
 
 </main>
 

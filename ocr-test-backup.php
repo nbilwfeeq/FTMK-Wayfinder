@@ -103,6 +103,19 @@ body{background:#131b17}header{border-bottom:1px solid var(--border);padding-bot
 .mf-transition-caption { font:600 10px system-ui,sans-serif; fill:#f4c44e; paint-order:stroke; stroke:#171c19; stroke-width:3px; }
 @media(prefers-reduced-motion:reduce) { .mf-transition-flow { animation:none; } }
 
+
+.route-preferences { margin: 12px 0; border: 0; padding: 0; }
+.route-preferences legend { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.route-preferences label { display:flex; gap:9px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; cursor:pointer; }
+.route-preferences label:has(input:checked) { border-color:var(--gold); background:#f4c44e12; }
+.route-preferences input { accent-color:var(--gold); }
+.route-preferences strong { display:block; color:#fff; }
+#route-summary { border-top:1px solid var(--border); margin-top:14px; padding-top:12px; }
+#route-summary ol { padding-left:22px; font-size:13px; }
+#route-summary li { margin:8px 0; }
+.walk-direction { animation:walk-direction 1.2s ease-in-out infinite alternate; }
+@keyframes walk-direction { from {opacity:.45} to {opacity:1} }
+@media(prefers-reduced-motion:reduce) { .walk-direction {animation:none;opacity:1} }
 </style></head><body><div class="container">
     <!-- EXISTING NAVBAR -->
 
@@ -111,7 +124,11 @@ body{background:#131b17}header{border-bottom:1px solid var(--border);padding-bot
 <nav class="steps" aria-label="Navigation steps"><div class="step active">01 · Identify location</div><div class="step" id="step2">02 · Choose destination</div><div class="step" id="step3">03 · Get directions</div></nav>
 <main class="layout"><aside class="sidebar">
 <section class="card"><h2>1. Where are you?</h2><p>Upload a clear photo of a nearby room sign.</p><label for="imageInput">Room sign photo</label><input type="file" id="imageInput" accept="image/*"><img id="preview" alt="Uploaded room sign"><button id="scanButton" disabled>Locate from room sign</button><p id="status" aria-live="polite">Choose a photo to begin.</p><progress id="progressBar" value="0" max="100" aria-label="Recognition progress"></progress><div class="location"><span class="muted">Detected location</span><strong id="roomName">Not identified yet</strong><span id="floorLevel">--</span></div><p id="matchStatus" aria-live="polite"></p></section>
-<section class="card"><h2>2. Where are you going?</h2><label for="destinationSelect">Destination</label><select id="destinationSelect" disabled><option value="">Choose a destination</option></select><button id="routeButton" disabled>Find my path</button><p id="routeStatus" aria-live="polite"></p></section>
+<section class="card"><h2>2. Where are you going?</h2><label for="destinationSelect">Destination</label><select id="destinationSelect" disabled><option value="">Choose a destination</option></select><fieldset class="route-preferences"><legend>Route preference</legend>
+<label><input type="radio" name="route-preference" value="shortest" checked><span><strong>Recommended</strong>Lowest route cost</span></label>
+<label><input type="radio" name="route-preference" value="lift"><span><strong>Lift only</strong>Avoid stairs between floors</span></label>
+<label><input type="radio" name="route-preference" value="stairs"><span><strong>Stairs only</strong>Avoid lift transfers</span></label>
+</fieldset><button id="routeButton" disabled>Find my path</button><p id="routeStatus" aria-live="polite"></p><section id="route-summary" hidden aria-live="polite"></section></section>
 <details class="card"><summary>Technical details</summary><p>Recognized text</p><div id="recognizedText">No text recognized yet.</div><div class="result-row">Node ID <strong id="nodeId">--</strong></div><div class="result-row">SVG X <strong id="coordinateX">--</strong></div><div class="result-row">SVG Y <strong id="coordinateY">--</strong></div></details>
 </aside><section class="navigation-map-section"><div class="map-header"><div><h2>Explore the faculty</h2><p id="viewer-caption">Level 1 · Indoor navigation</p></div><div class="map-actions"><button class="secondary" id="reset-map-view" type="button">Overview</button><button class="secondary" id="clear-route" type="button">Clear route</button></div></div>
 
@@ -193,7 +210,7 @@ body{background:#131b17}header{border-bottom:1px solid var(--border);padding-bot
 </div>
 
 <div id="map-container"><?= $svgMarkup ?></div><div class="map-legend"><span><i class="dot" style="background:#087f75;border:1px solid white"></i>Starting location</span><span><i class="dot" style="background:#a23b58"></i>Destination</span><span><i class="route-key"></i>Follow the gold trail</span></div><p class="map-tip">Identify your location, select a destination, then follow the highlighted route. Numbered checkpoints mark selected turns, not live progress. Your location is based on the scanned sign, not live tracking.</p><section id="checkpoint-panel" class="checkpoint-panel" hidden><h2>Route checkpoints</h2><p class="muted">Select a point to inspect it. This does not update your location.</p><div id="checkpoint-buttons" class="checkpoint-buttons"></div><p id="checkpoint-info" aria-live="polite"></p></section></section></main></div>
-<script src="navigation-update/js/routing.js?v=4"></script>
+<script src="navigation-update/js/routing.js?v=5"></script>
 <script>
 
 const imageInput = document.getElementById("imageInput");
@@ -421,6 +438,9 @@ function addCheckpointButton(label, description) {
 }
 
 function clearRoute() {
+    const summary = document.getElementById("route-summary");
+    summary.hidden = true;
+    summary.replaceChildren();
     activeTransitions = [];
     transitionOverlay.replaceChildren();
 
@@ -799,6 +819,13 @@ destinationSelect.addEventListener("change", () => {
 });
 
 
+function routePreference() {
+    return document.querySelector('input[name="route-preference"]:checked')?.value || "shortest";
+}
+document.querySelectorAll('input[name="route-preference"]').forEach(input => {
+    input.addEventListener("change", clearRoute);
+});
+
 // Generate route when Show Route button is clicked
 routeButton.addEventListener("click", () => {
 
@@ -820,18 +847,15 @@ routeButton.addEventListener("click", () => {
 
     }
 
-    // Generate route using routing.js (Dijkstra)
-    const route = findRoute(
-        currentNode.id,
-        destinationId,
-        savedNavigationData
-    );
+    clearRoute();
+    const preference = routePreference();
+    const route = findRoute(currentNode.id, destinationId, savedNavigationData, preference);
 
     // Check whether a route exists
     if (route.length === 0) {
 
         routeStatus.textContent =
-            "No walking route is available to this destination. Please choose another location.";
+            preference === "shortest" ? "No walking route is available to this destination." : `No ${preference === "lift" ? "lift-only" : "stairs-only"} route is available. Try another preference.`;
 
         return;
 
@@ -1154,6 +1178,25 @@ function displayMultiFloorRoute(segments) {
 
         }
 
+        // Direction chevrons follow each actual walking edge.
+        for (let i = 1; i < segment.nodes.length; i++) {
+            const a = segment.nodes[i - 1], b = segment.nodes[i];
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const length = Math.hypot(dx, dy);
+            if (length < 18) continue;
+            const count = Math.max(1, Math.floor(length / 42));
+            for (let j = 1; j <= count; j++) {
+                const t = j / (count + 1);
+                const arrow = svgElement("path", {
+                    d: "M -4 -3 L 2 0 L -4 3", fill: "none", stroke: "#342B17",
+                    "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round",
+                    class: "walk-direction",
+                    transform: `translate(${Number(a.x)+dx*t} ${Number(a.y)+dy*t}) rotate(${Math.atan2(dy,dx)*180/Math.PI})`
+                });
+                arrow.style.animationDelay = `${-j * .15}s`;
+                group.appendChild(arrow);
+            }
+        }
         if (segment.nodes.length === 1) {
             const point = segment.nodes[0];
             group.appendChild(svgElement("circle", {cx: point.x, cy: point.y, r: 6, fill: "#F4C44E"}));
@@ -1170,7 +1213,11 @@ function displayMultiFloorRoute(segments) {
         const color = isLast ? "#A23B58" : "#3575BF";
         const connector = end.type === "stairs" ? "STAIRS" : "LIFT";
 
-        marker.appendChild(svgElement("circle", {
+        if (isLast) {
+            const pin = svgElement("g", {transform:`translate(${end.x} ${end.y})`});
+            pin.append(svgElement("path", {d:"M0 0 C-5 -7 -13 -14 -13 -23 A13 13 0 0 1 13 -23 C13 -14 5 -7 0 0Z", fill:color, stroke:"white", "stroke-width":2}), svgElement("circle", {cx:0,cy:-23,r:4,fill:"white"}));
+            marker.appendChild(pin);
+        } else marker.appendChild(svgElement("circle", {
             cx: end.x,
             cy: end.y,
             r: 8,
@@ -1181,7 +1228,7 @@ function displayMultiFloorRoute(segments) {
 
         const label = svgElement("text", {
             x: end.x,
-            y: end.y - 14,
+            y: end.y - (isLast ? 40 : 14),
             class: "map-label",
             stroke: color
         });
@@ -1224,7 +1271,34 @@ function displayMultiFloorRoute(segments) {
         return `Level ${segment.floor}: follow the gold path to ${name}, then go ${direction} to Level ${nextFloor}.`;
     });
     instructions.push(`Level ${segments.at(-1).floor}: follow the gold path to your destination.`);
-    routeStatus.textContent = instructions.join(" ");
+    const merged = [];
+    const key = n => String(n.label || n.type).replace(/\s*[-–—]?\s*level\s*\d+\s*$/i, "").trim();
+    activeTransitions.forEach((t, i) => {
+        const previous = merged.at(-1);
+        const direction = Math.sign(t.to.floor - t.from.floor);
+        if (previous && previous.type === t.type && previous.name.toLowerCase() === key(t.from).toLowerCase() && previous.endId === t.from.id && previous.direction === direction) {
+            previous.to = t.to.floor;
+            previous.endId = t.to.id;
+        } else {
+            merged.push({name:key(t.from), type:t.type, from:t.from.floor, to:t.to.floor, endId:t.to.id, direction});
+        }
+    });
+    const concise = merged.map(t => `Level ${t.from}: follow the gold path to ${t.name}, then go ${t.direction > 0 ? "up" : "down"} to Level ${t.to}.`);
+    concise.push(instructions.at(-1));
+    routeStatus.textContent = concise.join(" ");
+    const summary = document.getElementById("route-summary");
+    const heading = document.createElement("h2");
+    heading.textContent = "Route summary";
+    const meta = document.createElement("p");
+    const methods = [...new Set(activeTransitions.map(t => t.type === "lift" ? "Lift" : "Stairs"))];
+    meta.textContent = `${methods.join(" + ") || "Walking"} · ${activeTransitions.length} floor transfer(s)`;
+    const list = document.createElement("ol");
+    const start = segments[0].nodes[0], end = segments.at(-1).nodes.at(-1);
+    for (const text of [`Start: ${start.label} — Level ${start.floor}`, ...concise.slice(0,-1), `Destination: ${end.label} — Level ${end.floor}`]) {
+        const li = document.createElement("li"); li.textContent = text; list.appendChild(li);
+    }
+    summary.replaceChildren(heading, meta, list);
+    summary.hidden = false;
     checkpointPanel.hidden = false;
     segments.forEach((segment, index) => {
         const description = instructions[index];

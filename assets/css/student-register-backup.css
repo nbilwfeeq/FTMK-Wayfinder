@@ -1,0 +1,354 @@
+/* ==========================================
+   FCNFLS - STUDENT REGISTRATION
+   ========================================== */
+
+.register-main {
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-bottom: 40px;
+}
+
+.register-container {
+    grid-template-columns: 0.9fr 1.1fr;
+    max-width: 1120px;
+    min-height: 720px;
+    overflow: visible;
+}
+
+/* ==========================================
+   HERO PANEL
+   ========================================== */
+
+.register-hero {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    min-height: 650px;
+    border-radius: 27px 0 0 27px;
+}
+
+.register-hero h1 {
+    max-width: 380px;
+    font-size: clamp(36px, 4vw, 46px);
+}
+
+/* ==========================================
+   REGISTRATION PANEL
+   ========================================== */
+
+.register-panel {
+    align-items: flex-start;
+    padding: 45px 48px;
+}
+
+.register-form-wrapper {
+    max-width: 460px;
+}
+
+.register-form-wrapper .student-form-heading {
+    margin-bottom: 30px;
+}
+
+.register-form-wrapper .student-field {
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   SECTION HEADINGS
+   ========================================== */
+
+.register-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.register-section-heading svg {
+    width: 18px;
+    height: 18px;
+    color: #A36B00;
+}
+
+.dark .register-section-heading svg {
+    color: var(--primary);
+}
+
+.register-section-heading h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.register-section-divider {
+    padding-top: 26px;
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+}
+
+/* ==========================================
+   FIELD HINTS
+   ========================================== */
+
+.register-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.register-hint[data-state="success"] {
+    color: var(--success-text);
+}
+
+.register-hint[data-state="error"] {
+    color: var(--error-text);
+}
+
+#matrix_no {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   GENERATED EMAIL
+   ========================================== */
+
+.register-readonly input {
+    background: var(--hover);
+    color: var(--muted);
+    font-size: 12px;
+    cursor: default;
+}
+
+.register-readonly-icon {
+    position: absolute;
+    right: 15px;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+/* ==========================================
+   COURSE SELECT
+   ========================================== */
+
+.register-select-wrapper select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+
+    padding: 0 42px 0 44px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--input);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.register-select-wrapper select:invalid {
+    color: var(--muted);
+}
+
+.register-select-wrapper select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(250, 182, 26, 0.15);
+}
+
+.register-select-wrapper option {
+    color: var(--text);
+    background: var(--surface);
+}
+
+.register-select-icon {
+    position: absolute;
+    right: 15px;
+    width: 17px;
+    height: 17px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+/* ==========================================
+   PASSWORD STRENGTH
+   ========================================== */
+
+.register-strength {
+    margin-top: 12px;
+}
+
+.register-strength-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.register-strength-heading strong {
+    font-weight: 700;
+}
+
+.register-strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.register-strength-bars span {
+    height: 4px;
+    border-radius: 10px;
+    background: var(--border);
+    transition: background 0.2s;
+}
+
+.register-strength[data-level="1"] .register-strength-bars span.active {
+    background: #EF4444;
+}
+
+.register-strength[data-level="2"] .register-strength-bars span.active {
+    background: #F59E0B;
+}
+
+.register-strength[data-level="3"] .register-strength-bars span.active {
+    background: #84CC16;
+}
+
+.register-strength[data-level="4"] .register-strength-bars span.active {
+    background: #22C55E;
+}
+
+.register-strength[data-level="1"] strong {
+    color: var(--error-text);
+}
+
+.register-strength[data-level="2"] strong {
+    color: #B77900;
+}
+
+.register-strength[data-level="3"] strong,
+.register-strength[data-level="4"] strong {
+    color: var(--success-text);
+}
+
+.dark .register-strength[data-level="2"] strong {
+    color: #FBBF24;
+}
+
+/* ==========================================
+   VALIDATION STATES
+   ========================================== */
+
+.student-input-wrapper input[data-invalid="true"],
+.register-select-wrapper select[data-invalid="true"] {
+    border-color: #EF4444;
+}
+
+.student-input-wrapper input[data-valid="true"] {
+    border-color: #22C55E;
+}
+
+.register-error-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.register-error-list li {
+    margin-top: 5px;
+}
+
+#student-register-form[aria-busy="true"] {
+    opacity: 0.8;
+}
+
+#student-register-form .student-submit {
+    margin-top: 12px;
+}
+
+#register-feedback:focus {
+    outline: none;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .register-panel {
+        padding: 35px 30px;
+    }
+
+    .register-hero {
+        padding: 35px 28px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .register-container {
+        grid-template-columns: 1fr;
+        max-width: 580px;
+        min-height: auto;
+        overflow: hidden;
+    }
+
+    .register-hero {
+        display: none;
+    }
+
+    .register-panel {
+        padding: 38px 32px;
+    }
+
+    .register-form-wrapper {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .register-main {
+        padding: 20px 16px;
+    }
+
+    .register-panel {
+        padding: 28px 22px;
+    }
+
+    .register-select-wrapper select {
+        font-size: 16px;
+    }
+
+    .register-readonly input {
+        font-size: 12px;
+    }
+
+    .register-section-heading h3 {
+        font-size: 13px;
+    }
+
+    .register-hint {
+        font-size: 11px;
+    }
+}

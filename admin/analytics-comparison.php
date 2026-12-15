@@ -459,7 +459,7 @@ if ($exportFormat !== '') {
 
     // FILE NAME
 
-    $filename = 'fcnfls-comparison-'
+    $filename = 'ftmk-wayfinder-comparison-'
         . $filters['dataset']
         . '-'
         . date('Y-m-d');
@@ -469,7 +469,7 @@ if ($exportFormat !== '') {
     ReportExportService::download(
         $exportFormat,
         $filename,
-        ($language === 'ms' ? 'Laporan Perbandingan Tempoh FCNFLS' : 'FCNFLS Period Comparison Report'),
+        ($language === 'ms' ? 'Laporan Perbandingan Tempoh ' . APP_NAME : APP_NAME . ' Period Comparison Report'),
         $metadata,
         $headers,
         $exportRows
@@ -535,7 +535,7 @@ require __DIR__ . '/includes/header.php';
     <div>
 
         <p class="admin-eyebrow">
-            FCNFLS · <?= e(at('insights')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('insights')) ?>
         </p>
 
         <h1 class="admin-page-title">

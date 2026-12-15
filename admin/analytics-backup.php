@@ -319,27 +319,27 @@ if ($exportFormat !== '') {
         $error !== null
     ) {
         http_response_code(400);
-        exit('Invalid analytics configuration.');
+        exit(($language === 'ms' ? 'Konfigurasi analitik tidak sah.' : 'Invalid analytics configuration.'));
     }
 
     require_once __DIR__
         . '/services/ReportExportService.php';
 
     $metadata = [
-        'Dataset' => ax($filters['dataset']),
-        'Data Source' => $result['source'] === 'demo'
-            ? 'DEMO - Simulated Data'
-            : 'Live Database',
-        'Group By' => ax($filters['group']),
-        'Displayed Groups' => count($chartRows)
+        ($language === 'ms' ? 'Set Data' : 'Dataset') => ax($filters['dataset']),
+        ($language === 'ms' ? 'Sumber Data' : 'Data Source') => $result['source'] === 'demo'
+            ? ($language === 'ms' ? 'DEMO - Data Simulasi' : 'DEMO - Simulated Data')
+            : ($language === 'ms' ? 'Pangkalan Data Sebenar' : 'Live Database'),
+        ($language === 'ms' ? 'Kumpul Mengikut' : 'Group By') => ax($filters['group']),
+        ($language === 'ms' ? 'Kumpulan Dipaparkan' : 'Displayed Groups') => count($chartRows)
     ];
 
     $headers = [
-        'Dataset',
-        'Source',
-        'Group',
-        'Total',
-        'Percentage (%)'
+        ($language === 'ms' ? 'Set Data' : 'Dataset'),
+        ($language === 'ms' ? 'Sumber' : 'Source'),
+        ($language === 'ms' ? 'Kumpulan' : 'Group'),
+        ($language === 'ms' ? 'Jumlah' : 'Total'),
+        ($language === 'ms' ? 'Peratusan (%)' : 'Percentage (%)')
     ];
 
     $rows = [];
@@ -365,7 +365,7 @@ if ($exportFormat !== '') {
     ReportExportService::download(
         $exportFormat,
         $filename,
-        'FCNFLS Data Analytics Report',
+        ($language === 'ms' ? 'Laporan Analitik Data FCNFLS' : 'FCNFLS Data Analytics Report'),
         $metadata,
         $headers,
         $rows
@@ -487,7 +487,7 @@ require __DIR__ . '/includes/header.php';
                             : 'Export PDF' ?>
                     </span>
 
-                    <small>PDF Document (.pdf)</small>
+                    <small><?= $language === 'ms' ? 'Dokumen PDF (.pdf)' : 'PDF Document (.pdf)' ?></small>
 
                 </div>
 
@@ -512,7 +512,7 @@ require __DIR__ . '/includes/header.php';
                             : 'Export CSV' ?>
                     </span>
 
-                    <small>CSV File (.csv)</small>
+                    <small><?= $language === 'ms' ? 'Fail CSV (.csv)' : 'CSV File (.csv)' ?></small>
 
                 </div>
 
@@ -936,7 +936,7 @@ require __DIR__ . '/includes/header.php';
                         >
                             <?= $limit === 0
                                 ? e(ax('all'))
-                                : 'Top ' . $limit ?>
+                                : ($language === 'ms' ? 'Teratas ' : 'Top ') . $limit ?>
                         </option>
 
                     <?php endforeach; ?>
@@ -1199,7 +1199,7 @@ require __DIR__ . '/includes/header.php';
                                         : 'Export PDF' ?>
                                 </span>
 
-                                <small>PDF Document (.pdf)</small>
+                                <small><?= $language === 'ms' ? 'Dokumen PDF (.pdf)' : 'PDF Document (.pdf)' ?></small>
 
                             </div>
 
@@ -1224,7 +1224,7 @@ require __DIR__ . '/includes/header.php';
                                         : 'Export CSV' ?>
                                 </span>
 
-                                <small>CSV File (.csv)</small>
+                                <small><?= $language === 'ms' ? 'Fail CSV (.csv)' : 'CSV File (.csv)' ?></small>
 
                             </div>
 
@@ -1379,7 +1379,10 @@ $javascriptConfig = [
 
     'groupOptions' => $groupOptions,
 
-    'valueLabel' => ax('value')
+    'valueLabel' => ax('value'),
+    'chartError' => $language === 'ms'
+        ? 'Carta gagal dimuatkan. Hasil analisis masih tersedia dalam jadual.'
+        : 'Chart library could not be loaded. Analysis results remain available in the table.'
 ];
 
 ?>

@@ -741,6 +741,8 @@ $msUrl = fcnflsNavbarLanguageUrl('ms');
         }
     }
 
+@media(max-width:767px){#site-header nav{padding-inline:12px;gap:8px}#site-header nav>a{gap:8px}#site-header nav>a>span{width:64px}#site-header nav>a>div{padding-left:8px}#site-header nav>a>div>span:first-child{font-size:14px;overflow-wrap:anywhere}#site-header nav>a>div>span:last-child{font-size:8px}#mobile-menu{overscroll-behavior:contain}}
+@media(min-width:768px) and (max-width:1023px){#site-header nav{padding-inline:16px;gap:8px}#site-header nav>a>span{width:56px}#site-header nav>a{gap:6px}#site-header nav>a>div{padding-left:6px}#site-header nav>a>div>span:first-child{font-size:13px}#site-header nav>a>div>span:last-child{display:none}#site-header nav>div{gap:8px}}
 </style>
 
 <header
@@ -781,7 +783,7 @@ $msUrl = fcnflsNavbarLanguageUrl('ms');
             <div class="min-w-0 border-l border-gray-200 pl-3">
 
                 <span class="block text-[16px] font-bold leading-tight tracking-tight text-ftmk-black">
-                    FCNFLS
+                    <?= e(APP_NAME) ?>
                 </span>
 
                 <span class="block max-w-[155px] truncate text-[9px] font-medium tracking-[0.07em] text-ftmk-grey sm:max-w-none">

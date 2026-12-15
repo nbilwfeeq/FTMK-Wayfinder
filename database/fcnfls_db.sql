@@ -301,8 +301,8 @@ CREATE TABLE `system_settings` (
 --
 
 INSERT INTO `system_settings` (`setting_id`, `setting_key`, `setting_value`, `description`, `updated_by`, `updated_at`) VALUES
-(1, 'system_name', 'FTMK Campus Navigation and Facility Locator System', 'Official system name', NULL, '2026-11-26 14:46:39'),
-(2, 'system_acronym', 'FCNFLS', 'System acronym', NULL, '2026-11-26 14:46:39'),
+(1, 'system_name', 'FTMK Wayfinder', 'Official system name', NULL, '2026-11-26 14:46:39'),
+(2, 'system_acronym', 'FTMK-WF', 'System acronym', NULL, '2026-11-26 14:46:39'),
 (3, 'default_language', 'en', 'Default system language', NULL, '2026-11-26 14:46:39'),
 (4, 'default_theme', 'light', 'Default system theme', NULL, '2026-11-26 14:46:39'),
 (5, 'analytics_mode', 'demo', 'Analytics activity data source: demo or live', NULL, '2026-11-26 14:46:39'),

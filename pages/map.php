@@ -2,7 +2,7 @@
 <?php
 require_once __DIR__ . '/../config/app.php';
 
-$baseUrl = '/dashboard/FCNFLS/';
+$baseUrl = '/dashboard/FTMK-wayfinder/';
 
 $floorInput = filter_input(INPUT_GET, 'floor', FILTER_VALIDATE_INT);
 $selectedFloor = in_array($floorInput, [1, 2, 3, 4], true)
@@ -30,8 +30,8 @@ $labels = [
     'zoomOut' => $isMalay ? 'Zum Keluar' : 'Zoom Out',
     'resetView' => $isMalay ? 'Set Semula Paparan' : 'Reset View',
     'instructions' => $isMalay
-        ? 'Seret peta untuk bergerak. Gunakan butang zum atau roda tetikus untuk melihat dengan lebih dekat.'
-        : 'Drag the map to move around. Use the zoom buttons or mouse wheel for a closer look.',
+        ? 'Seret peta untuk bergerak. Cubit dengan dua jari atau gunakan butang zum atau roda tetikus untuk melihat dengan lebih dekat.'
+        : 'Drag the map to move around. Pinch with two fingers or use the zoom buttons or mouse wheel for a closer look.',
     'navigation' => $isMalay ? 'Navigasi Dalaman' : 'Indoor Navigation',
     'navigationInfo' => $isMalay
         ? 'Gunakan Navigasi dalaman untuk mengimbas papan tanda bilik dan mencari laluan.'
@@ -68,9 +68,9 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?php echo e($labels['title']); ?> | FCNFLS</title>
+    <title><?php echo e($labels['title']); ?> | <?= e(APP_NAME) ?></title>
 
-    <!-- FCNFLS Favicon -->
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
@@ -159,14 +159,15 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
 
         @media (max-width: 640px) {
             #map-viewport {
-                height: 440px;
+                height: clamp(260px, 85vw, 440px);
             }
 
             .map-control-button {
-                width: 38px;
-                height: 38px;
+                width: 44px;
+                height: 44px;
             }
         }
+    @media(max-width:640px){.map-page-section{padding-left:12px;padding-right:12px}#indoor-frame{border-radius:12px!important}.map-mode-links>a{flex:1;text-align:center;min-width:0}.map-mode-links{gap:8px}}
     </style>
 </head>
 
@@ -181,7 +182,7 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
 
         <div class="mb-5 inline-flex items-center gap-2 rounded-full bg-ftmk-yellow/15 px-4 py-2 text-xs font-semibold text-[#A36B00] dark:text-ftmk-yellow">
             <i data-lucide="map-pinned" class="h-4 w-4"></i>
-            FCNFLS
+            <?= e(APP_NAME) ?>
         </div>
 
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
@@ -195,14 +196,14 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
     </section>
 
     <section class="mx-auto max-w-7xl px-5 pb-8 sm:px-8 lg:px-12">
-        <div class="flex flex-wrap gap-3" aria-label="Map mode">
+        <div class="map-mode-links flex flex-wrap gap-3" aria-label="Map mode">
             <?php foreach (['plans' => ($isMalay ? 'Pelan lantai' : 'Explore floor plans'), 'navigation' => ($isMalay ? 'Navigasi dalaman' : 'Indoor navigation')] as $mode => $label): ?>
                 <a class="rounded-xl border px-4 py-3 text-sm font-semibold <?= ($navigationMode === ($mode === 'navigation')) ? 'bg-ftmk-yellow text-ftmk-black' : 'bg-white' ?>" href="<?= e($baseUrl . 'pages/map.php?' . http_build_query(['mode'=>$mode,'floor'=>$selectedFloor,'facility'=>$facilityId,'destination'=>$destination])) ?>"><?= e($label) ?></a>
             <?php endforeach; ?>
         </div>
     </section>
     <?php if ($navigationMode): ?>
-        <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
+        <section class="map-page-section mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
             <iframe id="indoor-frame" title="Indoor navigation" src="<?= e($baseUrl . 'indoor-navigation.php?' . http_build_query(['destination'=>$destination,'floor'=>$selectedFloor,'lang'=>$language])) ?>" style="width:100%;min-height:650px;border:0;border-radius:18px;display:block" ></iframe>
         </section>
         <script>
@@ -215,7 +216,7 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
         </script>
     <?php else: ?>
     <!-- Main Map Layout -->
-    <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
+    <section class="map-page-section mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
 
         <div class="grid gap-6 lg:grid-cols-[270px_minmax(0,1fr)]">
 
@@ -424,7 +425,7 @@ $mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
 
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script src="<?php echo e($baseUrl); ?>assets/js/app.js"></script>
-<script src="<?php echo e($baseUrl); ?>assets/js/map.js"></script>
+<script src="<?php echo e($baseUrl); ?>assets/js/map.js?v=4a"></script>
 
 </body>
 </html>

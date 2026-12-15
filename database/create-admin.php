@@ -23,7 +23,7 @@ $email = 'b032510053@gmail.com';
 
 echo PHP_EOL;
 echo "==========================================" . PHP_EOL;
-echo " FCNFLS - ADMINISTRATOR ACCOUNT SETUP" . PHP_EOL;
+echo " FTMK Wayfinder - ADMINISTRATOR ACCOUNT SETUP" . PHP_EOL;
 echo "==========================================" . PHP_EOL;
 echo PHP_EOL;
 

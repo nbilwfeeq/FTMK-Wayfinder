@@ -1633,3 +1633,45 @@ html.dark .analytics-export-info small {
         max-width: calc(100vw - 32px);
     }
 }
+
+/* FTMK Wayfinder - Phase 4C mobile admin layout */
+@media (max-width: 1023px) {
+    .admin-sidebar, .admin-layout.sidebar-collapsed .admin-sidebar {
+        width: min(280px, calc(100vw - 48px));
+        visibility: hidden;
+    }
+    .admin-layout.sidebar-open .admin-sidebar { visibility: visible; }
+    .admin-sidebar .admin-navigation { min-height: 0; overscroll-behavior: contain; }
+    .admin-sidebar .admin-brand-text { min-width: 0; white-space: normal; }
+    .admin-sidebar .admin-brand-text h2 { font-size: 17px; overflow-wrap: anywhere; }
+    .admin-main, .admin-content { min-width: 0; }
+    .admin-table-wrapper { max-width: 100%; overscroll-behavior-x: contain; }
+}
+@media (max-width: 640px) {
+    .admin-header { padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+    .admin-header .admin-header-right { gap: 6px; flex-wrap: wrap; }
+    .admin-header .admin-icon-button { width: 44px; height: 44px; }
+    .admin-language-toggle { padding: 2px; gap: 2px; }
+    .admin-language-toggle a { min-width: 36px; height: 40px; }
+    .admin-profile-link { min-height: 44px; min-width: 44px; justify-content: center; }
+    .admin-content { padding: 18px 12px; }
+    .admin-dashboard-heading { gap: 14px; margin-bottom: 18px; }
+    .admin-dashboard-filter .admin-select { font-size: 16px; min-height: 44px; }
+    .admin-dashboard-heading > div { min-width: 0; }
+    .admin-page-title, .admin-card-title, .admin-page-description { overflow-wrap: anywhere; }
+    .admin-dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .admin-dashboard-kpis .admin-card { padding: 12px; }
+    .admin-dashboard-kpis .admin-card > div { flex-wrap: wrap; }
+    .admin-dashboard-kpis .admin-data-badge { white-space: normal; overflow-wrap: anywhere; }
+    .admin-dashboard-kpis .admin-stat-value { font-size: clamp(20px, 6vw, 28px); overflow-wrap: anywhere; }
+    .admin-card { padding: 16px; }
+    .admin-card-header > div { min-width: 0; }
+    .admin-chart-container { min-width: 0; height: 240px; }
+    .admin-doughnut-wrapper { height: 210px; }
+    .admin-chart-legend { gap: 10px; }
+    .admin-dev-notice { align-items: flex-start; margin-bottom: 18px; }
+    .admin-footer { padding: 18px 12px; flex-direction: column; gap: 6px; }
+}
+@media (max-width: 350px) {
+    .admin-dashboard-kpis { grid-template-columns: minmax(0, 1fr); }
+}

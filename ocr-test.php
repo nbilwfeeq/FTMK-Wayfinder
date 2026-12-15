@@ -18,7 +18,7 @@ $svgMarkup = file_get_contents($svgFile);
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>FCNFLS | NAVIGATE YOUR WAY</title>
+    <title><?= e(APP_NAME) ?> | NAVIGATE YOUR WAY</title>
     <!-- FCNFLS Favicon -->
     <link rel="icon" type="image/png" href="assets/images/branding/favicon.png">
     <link rel="apple-touch-icon" href="assets/images/branding/favicon.png">
@@ -120,7 +120,7 @@ body{background:#131b17}header{border-bottom:1px solid var(--border);padding-bot
     <!-- EXISTING NAVBAR -->
 
 <?php //include __DIR__ . '/includes/navbar.php'; ?>
-<header><!--<img src="assets/images/branding/ftmk-white.png" alt="Description of the image" width="200" height="100"><!--<div class="brand" aria-hidden="true">W</div>--><div><h1>FCNFLS</h1><p>MULTI-FLOOR NAVIGATION</p></div></header>
+<header><!--<img src="assets/images/branding/ftmk-white.png" alt="Description of the image" width="200" height="100"><!--<div class="brand" aria-hidden="true">W</div>--><div><h1><?= e(APP_NAME) ?></h1><p>MULTI-FLOOR NAVIGATION</p></div></header>
 <nav class="steps" aria-label="Navigation steps"><div class="step active">01 · Identify location</div><div class="step" id="step2">02 · Choose destination</div><div class="step" id="step3">03 · Get directions</div></nav>
 <main class="layout"><aside class="sidebar">
 <section class="card"><h2>1. Where are you?</h2><p>Upload a clear photo of a nearby room sign.</p><label for="imageInput">Room sign photo</label><input type="file" id="imageInput" accept="image/*"><img id="preview" alt="Uploaded room sign"><button id="scanButton" disabled>Locate from room sign</button><p id="status" aria-live="polite">Choose a photo to begin.</p><progress id="progressBar" value="0" max="100" aria-label="Recognition progress"></progress><div class="location"><span class="muted">Detected location</span><strong id="roomName">Not identified yet</strong><span id="floorLevel">--</span></div><p id="matchStatus" aria-live="polite"></p></section>

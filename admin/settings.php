@@ -31,8 +31,8 @@ $stTranslations = [
     ],
 
     'general_description' => [
-        'Manage the identity and basic configuration of FCNFLS.',
-        'Urus identiti dan konfigurasi asas FCNFLS.'
+        'Manage the identity and basic configuration of ' . APP_NAME . '.',
+        'Urus identiti dan konfigurasi asas ' . APP_NAME . '.'
     ],
 
     'system_name' => [
@@ -116,8 +116,8 @@ $stTranslations = [
     ],
 
     'allow_registration_hint' => [
-        'Allow new students to register for an FCNFLS account.',
-        'Benarkan pelajar baharu mendaftar akaun FCNFLS.'
+        'Allow new students to register for a ' . APP_NAME . ' account.',
+        'Benarkan pelajar baharu mendaftar akaun ' . APP_NAME . '.'
     ],
 
     'registration_pending' => [
@@ -800,7 +800,7 @@ require __DIR__ . '/includes/header.php';
     <div>
 
         <p class="admin-eyebrow">
-            FCNFLS · <?= e(at('system')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('system')) ?>
         </p>
 
         <h1 class="admin-page-title">

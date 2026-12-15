@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     const root = document.documentElement;
+    const sidebar = document.getElementById("admin-sidebar");
 
     const desktopMedia = window.matchMedia(
         "(min-width: 1024px)"
@@ -70,6 +71,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "sidebar-open"
             );
 
+        if (sidebar) {
+            sidebar.inert = !desktopMedia.matches && !expanded;
+        }
         sidebarToggle?.setAttribute(
             "aria-expanded",
             String(expanded)
@@ -135,7 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closeMobileSidebar() {
 
+        const wasOpen = layout?.classList.contains("sidebar-open");
         layout?.classList.remove("sidebar-open");
+        if (wasOpen && !desktopMedia.matches) sidebarToggle?.focus();
 
         updateSidebarState();
     }
@@ -151,6 +157,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             closeMobileSidebar();
 
+        }
+    });
+
+    sidebar?.addEventListener("click", event => {
+        if (!desktopMedia.matches && event.target.closest("a[href]")) {
+            closeMobileSidebar();
         }
     });
 

@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@source "../pages";
+@source "../includes";
+@source "../index.php";
+
+/* Tailwind v4: enables dark: utilities on any future components. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --color-ftmk-yellow: #FAB61A;
+    --color-ftmk-black: #000000;
+    --color-ftmk-grey: #3A3B3C;
+    --color-ftmk-white: #FFFFFF;
+    --color-primary: #FAB61A;
+    --color-primary-hover: #E5A20D;
+    --color-foreground: #000000;
+    --color-surface: #FFFFFF;
+    --color-surface-muted: #F5F5F7;
+    --color-apple-bg: #F5F5F7;
+    --color-apple-text: #000000;
+    --color-apple-blue: #FAB61A;
+}
+
+:root {
+    color-scheme: light;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: #FAB61A;
+    color: #111111;
+}
+
+/* Dark palette: keep brand yellow unchanged. */
+html.dark {
+    color-scheme: dark;
+    background: #141414;
+}
+
+html.dark body {
+    background: #141414;
+    color: #F7F7F7;
+}
+
+/* Compatibility for existing pages using fixed Tailwind utility classes.
+   Avoid affecting the intentionally dark footer. */
+html.dark :where(body, main, section, article, aside, div):is([class~="bg-[#f5f5f7]"], [class~="bg-[#F5F5F7]"], [class~="bg-apple-bg"]) {
+    background-color: #141414;
+}
+
+html.dark :where(header, nav, main, section, article, aside, div, form, span, a):is([class~="bg-white"], [class~="bg-white/85"], [class~="bg-white/95"]) {
+    background-color: #242424;
+}
+
+html.dark :where(section, article, aside, div, input, select):is([class~="bg-[#f5f5f7]"], [class~="bg-[#F5F5F7]"]) {
+    background-color: #303030;
+}
+
+html.dark :where(header, div, section, article, aside):is([class~="bg-[#FFF4D6]"]) {
+    background-color: #46371B;
+}
+
+html.dark :where(div, span):is([class~="bg-ftmk-yellow/20"], [class~="bg-ftmk-yellow/15"]) {
+    background-color: rgba(250, 182, 26, 0.18);
+}
+
+html.dark :where(input, select, textarea) {
+    color: #F7F7F7;
+    background-color: #303030;
+}
+
+html.dark :where(input, textarea)::placeholder {
+    color: #A9A9A9;
+}
+
+html.dark :where(body, main, section, article, aside, div, p, h1, h2, h3, span, a, button, label):is([class~="text-ftmk-black"], [class~="text-apple-text"]) {
+    color: #F7F7F7;
+}
+
+html.dark :where(body, main, section, article, aside, div, p, h1, h2, h3, span, a, label):is([class~="text-ftmk-grey"]) {
+    color: #B8B8B8;
+}
+
+html.dark :where(div, span, a, input, select, section, article):is([class~="border-gray-100"], [class~="border-gray-200"], [class~="border-black/5"], [class~="border-black/10"]) {
+    border-color: #414141;
+}
+
+html.dark :where(a, button):is([class~="hover:bg-gray-100"]):hover {
+    background-color: #393939;
+}
+
+html.dark :where(a, button):is([class~="hover:text-ftmk-black"]):hover {
+    color: #FFFFFF;
+}
+
+/* Explicitly retain legible text on brand-yellow and black action buttons. */
+html.dark :where(a, button, span, div):is([class~="bg-ftmk-yellow"], [class~="bg-primary"], [class~="hover:bg-ftmk-yellow"]:hover) {
+    color: #111111;
+}
+
+html.dark :where(a, button, div):is([class~="bg-ftmk-black"]) {
+    background-color: #FAB61A;
+    color: #111111;
+}
+
+html.dark :where(a, button):is([class~="bg-ftmk-black"]) :where(svg, i) {
+    color: inherit;
+}
+
+html.dark footer,
+html.dark footer :where(a, p, h3, span) {
+    /* footer remains its original dark design */
+}
+
+/* Theme toggle controls: shared navbar component. */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, .1);
+    color: #111;
+    background: #F5F5F7;
+    transition: background-color .2s, color .2s;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: #FAB61A;
+}
+
+html.dark .theme-toggle {
+    background: #303030;
+    color: #FAB61A;
+    border-color: #4A4A4A;
+}
+
+html.dark .theme-toggle:hover {
+    background: #46371B;
+}
+
+.theme-icon-moon {
+    display: block;
+}
+
+.theme-icon-sun {
+    display: none;
+}
+
+html.dark .theme-icon-moon {
+    display: none;
+}
+
+html.dark .theme-icon-sun {
+    display: block;
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-animate {
+    animation: heroFadeUp 800ms ease both;
+}
+
+.feature-card {
+    transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .06);
+}
+
+html.dark .feature-card:hover {
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .hero-animate {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .feature-card {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   FCNFLS - HOMEPAGE DARK CARD CONTRAST
+   ========================================== */
+
+/* Give the Discover section a distinct background */
+html.dark #discover {
+    background-color: #242424 !important;
+}
+
+/* Only the two large Discover cards */
+html.dark #discover .feature-card {
+    background-color: #171717 !important;
+    border: 1px solid #3A3A3A !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Subtle hover effect */
+html.dark #discover .feature-card:hover {
+    background-color: #1D1D1D !important;
+    border-color: rgba(250, 182, 26, 0.45) !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Make the two card titles readable */
+html.dark #discover .feature-card h3 {
+    color: #FFFFFF !important;
+}
+
+/* Keep descriptions soft but visible */
+html.dark #discover .feature-card p:not(.uppercase) {
+    color: #B8B8B8 !important;
+}
+
+/* Highlight category labels */
+html.dark #discover .feature-card p.uppercase {
+    color: #FAB61A !important;
+}
+
+/* Icon background */
+html.dark #discover .feature-card .bg-white {
+    background-color: #303030 !important;
+    color: #FAB61A !important;
+}
+
+/* Circular arrow */
+html.dark #discover .feature-card .rounded-full {
+    border-color: #555555 !important;
+    color: #FFFFFF !important;
+}
+
+/* Outer search container */
+html.dark #hero-search-form {
+    background-color: #242424 !important;
+    border-color: #3A3A3A !important;
+}
+
+/* Search input blends with outer container */
+html.dark #hero-search-form input[type="search"] {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #FFFFFF !important;
+    outline: none !important;
+    appearance: none;
+}
+
+/* Placeholder */
+html.dark #hero-search-form input[type="search"]::placeholder {
+    color: #AFAFAF !important;
+    opacity: 1;
+}
+
+/* Search icon */
+html.dark #hero-search-form>svg,
+html.dark #hero-search-form>i {
+    color: #AFAFAF !important;
+}
+
+/* Search button stays yellow */
+html.dark #hero-search-form button[type="submit"] {
+    background-color: #FAB61A !important;
+    color: #111111 !important;
+}
+
+/* ==========================================
+   FCNFLS - FACILITIES DARK MODE FIX
+   Search Bar + Facility Type Pill
+   ========================================== */
+
+/* Search box outer container */
+html.dark #facility-search-box {
+    background-color: #303030 !important;
+    border-color: #484848 !important;
+}
+
+/* Input blends seamlessly with search container */
+html.dark #facility-search-box input,
+html.dark #facility-search-box input[type="search"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #FFFFFF !important;
+    outline: none !important;
+}
+
+/* Placeholder remains readable */
+html.dark #facility-search-box input::placeholder {
+    color: #AFAFAF !important;
+    opacity: 1;
+}
+
+/* Search icon */
+html.dark #facility-search-box svg {
+    color: #AFAFAF !important;
+}
+
+/* Yellow focus border */
+html.dark #facility-search-box:focus-within {
+    border-color: #FAB61A !important;
+}
+
+/* Facility type pills */
+html.dark .facility-type-pill {
+    background-color: #383838 !important;
+    color: #F5F5F5 !important;
+    border: 1px solid #505050;
+}
+
+/* Light mode: preserve original pill styling */
+html:not(.dark) .facility-type-pill {
+    background-color: #F5F5F7;
+    color: #3A3B3C;
+}

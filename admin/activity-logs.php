@@ -1499,7 +1499,7 @@ html.dark .log-badge-red {
 
         <p class="admin-eyebrow">
 
-            FCNFLS · <?= e(at('system')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('system')) ?>
 
         </p>
 

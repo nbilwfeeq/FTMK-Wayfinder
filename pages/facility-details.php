@@ -4,7 +4,7 @@
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
 
-$page = 'FCNFLS | ' . t('facility_details');
+$page = APP_NAME . ' | ' . t('facility_details');
 
 // Validate facility ID
 $facilityId = filter_input(
@@ -97,7 +97,7 @@ if ($facility !== null) {
         $capacityLabel = (int) $facility['capacity'] . ' ' . t('seats');
     }
 
-    $page = 'FCNFLS | ' . $facilityName;
+    $page = APP_NAME . ' | ' . $facilityName;
     require_once __DIR__ . '/../includes/facility-navigation.php';
     $floorNo = (int) $facility['floor_no'];
     $floorSvg = 'assets/images/maps/floor-' . $floorNo . '.svg';
@@ -121,7 +121,7 @@ if ($facility !== null) {
 
     <title><?php echo e($page); ?></title>
 
-    <!-- FCNFLS Favicon -->
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
@@ -151,7 +151,7 @@ if ($facility !== null) {
 
 </head>
 
-<body class="overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
+<body class="wf-details overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
@@ -248,8 +248,13 @@ if ($facility !== null) {
 
                 </div>
 
+                <a class="wf-mobile-directions" href="<?= e($navigationUrl) ?>">
+                    <i data-lucide="navigation" aria-hidden="true"></i>
+                    <?= e($language === 'ms' ? 'Dapatkan arah' : 'Get directions') ?>
+                </a>
+
                 <!-- Details Layout -->
-                <div class="grid items-start gap-6 lg:grid-cols-12">
+                <div class="wf-detail-layout grid items-start gap-6 lg:grid-cols-12">
 
                     <!-- Main Details -->
                     <div class="space-y-6 lg:col-span-8">
@@ -278,7 +283,7 @@ if ($facility !== null) {
 
                             </div>
 
-                            <div class="grid gap-4 sm:grid-cols-2">
+                            <div class="wf-detail-facts grid gap-4 sm:grid-cols-2">
 
                                 <!-- <?php echo e(t('facility_type')); ?> -->
                                 <div class="rounded-2xl bg-[#f5f5f7] p-5">
@@ -433,7 +438,7 @@ if ($facility !== null) {
                     <aside class="space-y-6 lg:col-span-4">
 
                         <!-- Navigation Card -->
-                        <section class="rounded-[28px] bg-[#FFF4D6] p-6 sm:p-8">
+                        <section class="wf-directions-card rounded-[28px] bg-[#FFF4D6] p-6 sm:p-8">
 
                             <div class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-white">
 

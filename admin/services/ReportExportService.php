@@ -34,7 +34,7 @@ final class ReportExportService
             '/[^a-zA-Z0-9_-]/',
             '-',
             $filename
-        ) ?: 'fcnfls-report';
+        ) ?: 'ftmk-wayfinder-report';
 
         switch ($format) {
 
@@ -271,7 +271,7 @@ final class ReportExportService
             ''
         );
 
-        $brandCells[0] = 'FCNFLS';
+        $brandCells[0] = self::safeCell(APP_NAME);
 
         $writer->addRow(
             Row::fromValues(
@@ -400,6 +400,7 @@ final class ReportExportService
     ): void {
 
         $safeTitle = self::escape($title);
+        $safeBrand = self::escape(APP_NAME);
 
         $generatedAt = self::escape(
             self::generatedAt()
@@ -580,7 +581,7 @@ final class ReportExportService
     <div class="brand">
 
         <div class="brand-name">
-            FCNFLS
+            {$safeBrand}
         </div>
 
         <div class="brand-description">
@@ -625,7 +626,7 @@ final class ReportExportService
     </table>
 
     <div class="footer">
-        FCNFLS Administration System |
+        {$safeBrand} Administration System |
         Universiti Teknikal Malaysia Melaka
     </div>
 

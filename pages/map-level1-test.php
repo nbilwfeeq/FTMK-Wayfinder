@@ -79,7 +79,7 @@ function level1Json($value) {
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>FCNFLS | Level 1 Interactive Map</title>
+    <title><?= e(APP_NAME) ?> | Level 1 Interactive Map</title>
 
     <!-- FCNFLS Favicon -->
     <link rel="icon" type="image/png"
@@ -274,7 +274,7 @@ function level1Json($value) {
 
 <main class="wrap">
 
-    <h1>FCNFLS · Level 1 Interactive Map</h1>
+    <h1><?= e(APP_NAME) ?> · Level 1 Interactive Map</h1>
 
     <p>
         Select a room or facility on the map to view

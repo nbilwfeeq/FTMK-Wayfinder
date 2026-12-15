@@ -2,7 +2,7 @@
 
 return [
     // General
-    'app_name' => 'FCNFLS',
+    'app_name' => APP_NAME,
     'home' => 'Laman Utama',
     'facilities' => 'Fasiliti',
     'interactive_map' => 'Peta Interaktif',
@@ -81,7 +81,7 @@ return [
     'copyright' => 'Hak cipta terpelihara.',
 
     // Laman utama - reka bentuk asal
-    'home_meta_description' => 'FCNFLS membantu komuniti FTMK mencari bilik kuliah, makmal dan menavigasi kampus dengan mudah.',
+    'home_meta_description' => APP_NAME . ' membantu komuniti FTMK mencari bilik kuliah, makmal dan menavigasi kampus dengan mudah.',
     'home_badge' => 'Kampus anda, kini lebih mudah.',
     'home_heading_first' => 'Cari laluan anda.',
     'home_heading_second' => 'Terokai dengan mudah.',
@@ -138,7 +138,7 @@ return [
 
 
     // Facility Details - bilingual page
-    'details_meta_description' => 'Lihat maklumat fasiliti dan lokasi aras dalam FCNFLS.',
+    'details_meta_description' => 'Lihat maklumat fasiliti dan lokasi aras dalam ' . APP_NAME . '.',
     'details_not_found_description' => 'Fasiliti yang anda cari tidak wujud atau mungkin telah dipadam.',
     'details_facility_number' => 'Fasiliti',
     'details_intro' => 'Terokai maklumat fasiliti, lokasi aras dan pilihan navigasi.',

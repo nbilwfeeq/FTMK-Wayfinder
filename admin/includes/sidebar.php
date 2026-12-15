@@ -89,7 +89,7 @@ $navigation = [
         </div>
 
         <div class="admin-brand-text">
-            <h2>FCNFLS</h2>
+            <h2><?= e(APP_NAME) ?></h2>
             <p><?= e(at('admin_console')) ?></p>
         </div>
 
@@ -165,7 +165,7 @@ $navigation = [
         </a>
 
         <div class="admin-sidebar-version">
-            FCNFLS · v1.0.0
+            <?= e(APP_NAME) ?> · v1.0.0
         </div>
 
     </div>

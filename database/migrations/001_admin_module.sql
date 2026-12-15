@@ -137,12 +137,12 @@ INSERT IGNORE INTO system_settings
 VALUES
 (
     'system_name',
-    'FTMK Campus Navigation and Facility Locator System',
+    'FTMK Wayfinder',
     'Official system name'
 ),
 (
     'system_acronym',
-    'FCNFLS',
+    'FTMK-WF',
     'System acronym'
 ),
 (

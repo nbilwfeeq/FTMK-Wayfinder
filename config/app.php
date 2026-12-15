@@ -7,7 +7,10 @@
 require_once __DIR__ . '/session.php';
 
 // Base URL for the project.
-$baseUrl = '/dashboard/FCNFLS/';
+$baseUrl = '/dashboard/FTMK-wayfinder/';
+
+// Public-facing system name. Keep technical paths unchanged.
+define('APP_NAME', 'FTMK Wayfinder');
 
 // Supported languages.
 $supportedLanguages = ['en', 'ms'];
@@ -57,7 +60,7 @@ if (!function_exists('languageUrl')) {
         }
 
         $requestUri = $_SERVER['REQUEST_URI']
-            ?? '/dashboard/FCNFLS/';
+            ?? '/dashboard/FTMK-wayfinder/';
 
         $path = parse_url(
             $requestUri,
@@ -76,7 +79,7 @@ if (!function_exists('languageUrl')) {
             || str_starts_with($path, '//')
         ) {
 
-            $path = '/dashboard/FCNFLS/';
+            $path = '/dashboard/FTMK-wayfinder/';
         }
 
         $params = [];

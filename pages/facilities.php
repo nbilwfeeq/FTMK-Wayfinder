@@ -4,7 +4,7 @@
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
 
-$page = 'FCNFLS | ' . t('facilities');
+$page = APP_NAME . ' | ' . t('facilities');
 
 // Read and validate URL filters
 $search = trim(is_string($_GET['search'] ?? null) ? $_GET['search'] : '');
@@ -173,7 +173,7 @@ function pageUrl($number, $search, $type, $floor)
 
     <title><?php echo e($page); ?></title>
 
-    <!-- FCNFLS Favicon -->
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
@@ -203,7 +203,7 @@ function pageUrl($number, $search, $type, $floor)
 
 </head>
 
-<body class="overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
+<body class="wf-directory overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
@@ -237,7 +237,7 @@ function pageUrl($number, $search, $type, $floor)
             </div>
 
             <!-- Summary Statistics -->
-            <div class="mb-8 grid grid-cols-3 gap-3 sm:gap-5">
+            <div class="wf-directory-stats mb-8 grid grid-cols-3 gap-3 sm:gap-5">
 
                 <?php
                 $statCards = [
@@ -268,7 +268,7 @@ function pageUrl($number, $search, $type, $floor)
             </div>
 
             <!-- Search and Filters -->
-            <div class="mb-10 rounded-[26px] border border-black/5 bg-white p-5 shadow-sm sm:p-7">
+            <div class="wf-directory-filters mb-10 rounded-[26px] border border-black/5 bg-white p-5 shadow-sm sm:p-7">
 
                 <form action="facilities.php" method="GET">
 
@@ -481,7 +481,7 @@ function pageUrl($number, $search, $type, $floor)
 
                         
                         <article
-                            class="group relative flex flex-col rounded-[26px] border border-black/5 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ftmk-yellow hover:shadow-[0_18px_45px_rgba(0,0,0,0.07)] focus-within:ring-2 focus-within:ring-ftmk-yellow"
+                            class="wf-facility-card group relative flex flex-col rounded-[26px] border border-black/5 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ftmk-yellow hover:shadow-[0_18px_45px_rgba(0,0,0,0.07)] focus-within:ring-2 focus-within:ring-ftmk-yellow"
                         >
 
 

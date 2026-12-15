@@ -7,9 +7,9 @@ final class SettingsService
 
     public const DEFAULTS = [
         'system_name' =>
-            'FTMK Campus Navigation and Facility Locator System',
+            'FTMK Wayfinder',
 
-        'system_acronym' => 'FCNFLS',
+        'system_acronym' => 'FTMK-WF',
         'default_language' => 'en',
         'default_theme' => 'light',
         'analytics_mode' => 'demo',

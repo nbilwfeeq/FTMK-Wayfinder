@@ -14,18 +14,18 @@ $footerQuickLinks = [
 ];
 ?>
 
-<footer class="bg-[#111111] text-white">
+<footer class="wf-public-footer bg-[#111111] text-white">
     <div class="mx-auto max-w-7xl px-5 pt-16 pb-8 sm:px-8 sm:pt-20 lg:px-12">
         <!-- Main Footer Content -->
-        <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div class="wf-footer-grid grid gap-12 lg:grid-cols-12 lg:gap-8">
             <!-- Brand Information -->
-            <div class="lg:col-span-5">
+            <div class="wf-footer-brand lg:col-span-5">
                 <a href="<?php echo e($footerBaseUrl); ?>index.php" class="inline-flex items-center gap-3">
                     <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-ftmk-yellow text-ftmk-black">
                         <i data-lucide="map-pinned" class="h-6 w-6"></i>
                     </div>
                     <div>
-                        <span class="block text-xl font-bold tracking-tight">FCNFLS</span>
+                        <span class="block text-xl font-bold tracking-tight"><?= e(APP_NAME) ?></span>
                         <span class="block text-[10px] font-medium tracking-[0.1em] text-white/50">FTMK CAMPUS NAVIGATION</span>
                     </div>
                 </a>
@@ -91,7 +91,7 @@ $footerQuickLinks = [
         </div>
         <!-- Bottom Footer -->
         <div class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; <?php echo date('Y'); ?> FCNFLS. <?php echo e(t('footer_rights_reserved')); ?></p>
+            <p>&copy; <?php echo date('Y'); ?> <?= e(APP_NAME) ?>. <?php echo e(t('footer_rights_reserved')); ?></p>
             <p><?php echo e(t('footer_designed_for')); ?></p>
         </div>
     </div>

@@ -4,7 +4,7 @@
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
 
-$page = 'FCNFLS | ' . t('facility_details');
+$page = APP_NAME . ' | ' . t('facility_details');
 
 // Validate facility ID
 $facilityId = filter_input(
@@ -53,6 +53,11 @@ if ($facility === null) {
     http_response_code(404);
 }
 
+$hasSvg = false;
+$floorSvg = '';
+$node = null;
+$floorNo = 0;
+$navigationUrl = $baseUrl . 'pages/map.php?mode=navigation';
 $facilityName = '';
 $locationDescription = '';
 $typeLabel = '';
@@ -92,7 +97,7 @@ if ($facility !== null) {
         $capacityLabel = (int) $facility['capacity'] . ' ' . t('seats');
     }
 
-    $page = 'FCNFLS | ' . $facilityName;
+    $page = APP_NAME . ' | ' . $facilityName;
     require_once __DIR__ . '/../includes/facility-navigation.php';
     $floorNo = (int) $facility['floor_no'];
     $floorSvg = 'assets/images/maps/floor-' . $floorNo . '.svg';
@@ -116,7 +121,7 @@ if ($facility !== null) {
 
     <title><?php echo e($page); ?></title>
 
-    <!-- FCNFLS Favicon -->
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
@@ -399,7 +404,7 @@ if ($facility !== null) {
                                 </div>
 
                                 <p class="mt-4 text-xs text-ftmk-grey">
-                                    <?php echo e(t('floor')); ?> plan for <?php echo e($floorLabel); ?>.
+                                    <?php echo e(sprintf(t('details_floor_plan_for'), $floorLabel)); ?>
                                 </p>
 
                             <?php else: ?>

@@ -24,8 +24,8 @@ $loginTranslations = [
     'portal' => ['User Portal', 'Portal Pengguna'],
     'welcome' => ['Welcome back.', 'Selamat kembali.'],
     'description' => [
-        'Sign in to your FCNFLS account.',
-        'Log masuk ke akaun FCNFLS anda.'
+        'Sign in to your ' . APP_NAME . ' account.',
+        'Log masuk ke akaun ' . APP_NAME . ' anda.'
     ],
     'hero_title' => [
         'Your campus. Within reach.',
@@ -287,9 +287,9 @@ $notice = is_string($reason)
 
     <meta name="robots" content="noindex, nofollow">
 
-    <title><?= e(sl('sign_in')) ?> | FCNFLS</title>
+    <title><?= e(sl('sign_in')) ?> | <?= e(APP_NAME) ?></title>
 
-    <!-- FCNFLS Favicon -->
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
@@ -377,7 +377,7 @@ $notice = is_string($reason)
 
             <div class="student-brand-text">
 
-                <strong>FCNFLS</strong>
+                <strong><?= e(APP_NAME) ?></strong>
 
                 <span>FTMK CAMPUS NAVIGATION</span>
 
@@ -1020,8 +1020,8 @@ $notice = is_string($reason)
 
                             <span>
                                 <?= $language === 'ms'
-                                    ? 'Log masuk dengan akaun FCNFLS anda'
-                                    : 'Sign in with your FCNFLS account' ?>
+                                    ? 'Log masuk dengan akaun ' . APP_NAME . ' anda'
+                                    : 'Sign in with your ' . APP_NAME . ' account' ?>
                             </span>
 
                         </div>
@@ -1074,7 +1074,7 @@ $notice = is_string($reason)
     <footer class="student-login-footer">
 
         <p>
-            &copy; <?= date('Y') ?> FCNFLS.
+            &copy; <?= date('Y') ?> <?= e(APP_NAME) ?>.
             Universiti Teknikal Malaysia Melaka.
         </p>
 

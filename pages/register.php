@@ -31,8 +31,8 @@ $registerTranslations = [
     ],
 
     'description' => [
-        'Join FCNFLS and explore your campus with ease.',
-        'Sertai FCNFLS dan terokai kampus anda dengan mudah.'
+        'Join ' . APP_NAME . ' and explore your campus with ease.',
+        'Sertai ' . APP_NAME . ' dan terokai kampus anda dengan mudah.'
     ],
 
     'hero_title' => [
@@ -41,8 +41,8 @@ $registerTranslations = [
     ],
 
     'hero_description' => [
-        'Discover a smarter way to navigate FTMK with your own FCNFLS account.',
-        'Terokai cara yang lebih pintar untuk menavigasi FTMK dengan akaun FCNFLS anda.'
+        'Discover a smarter way to navigate FTMK with your own ' . APP_NAME . ' account.',
+        'Terokai cara yang lebih pintar untuk menavigasi FTMK dengan akaun ' . APP_NAME . ' anda.'
     ],
 
     'feature_explore' => [
@@ -483,10 +483,10 @@ $registrationEnabled = $registrationService->isEnabled();
     <meta name="robots" content="noindex, nofollow">
 
     <title>
-        <?= e(sr('portal')) ?> | FCNFLS
+        <?= e(sr('portal')) ?> | <?= e(APP_NAME) ?>
     </title>
 
-    <!-- FCNFLS Favicon -->
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png"
         href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
@@ -576,7 +576,7 @@ $registrationEnabled = $registrationService->isEnabled();
 
             <div class="student-brand-text">
 
-                <strong>FCNFLS</strong>
+                <strong><?= e(APP_NAME) ?></strong>
 
                 <span>FTMK CAMPUS NAVIGATION</span>
 
@@ -1193,7 +1193,7 @@ $registrationEnabled = $registrationService->isEnabled();
     <footer class="student-login-footer">
 
         <p>
-            &copy; <?= date('Y') ?> FCNFLS.
+            &copy; <?= date('Y') ?> <?= e(APP_NAME) ?>.
             Universiti Teknikal Malaysia Melaka.
         </p>
 

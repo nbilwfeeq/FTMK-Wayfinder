@@ -233,6 +233,7 @@ $logTranslations = [
         'Export',
         'Eksport'
     ],
+    'action_failed_login' => ['Failed Login', 'Log Masuk Gagal'],
     'action_download' => [
         'Download',
         'Muat Turun'

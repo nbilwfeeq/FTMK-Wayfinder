@@ -12,14 +12,14 @@ $svgMarkup = file_get_contents($svgFile);
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= e($language) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>FCNFLS | NAVIGATE YOUR WAY</title>
-    <!-- FCNFLS Favicon -->
+    <title><?= e(APP_NAME) ?> | <?= e(t("nav_indoor")) ?></title>
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png" href="assets/images/branding/favicon.png">
     <link rel="apple-touch-icon" href="assets/images/branding/favicon.png">
 
@@ -118,76 +118,82 @@ body{background:#131b17}header{border-bottom:1px solid var(--border);padding-bot
 @media(prefers-reduced-motion:reduce) { .walk-direction {animation:none;opacity:1} }
 
 body{background:transparent}.container{padding:12px;max-width:none}html:not(.dark){color-scheme:light;--panel:#fff;--border:#dedee2;--muted:#51545a}html:not(.dark) body{color:#171717}html:not(.dark) .location,html:not(.dark) .map-legend{background:#f5f5f7}html:not(.dark) .route-preferences strong{color:#171717}html:not(.dark) input[type=file],html:not(.dark) select{background:#f5f5f7;color:#171717}html:not(.dark) #status,html:not(.dark) #routeStatus{color:#805600}html:not(.dark) .success{color:#087444!important}html:not(.dark) .step.active{color:#171717}html:not(.dark) .campus-preview{color:#fff}html:not(.dark) #mf-controls label{color:#51545a}
+
+/* Mobile layout: preserve desktop map and graph coordinates. */
+.camera-picker{display:none}
+@media(max-width:800px){
+.container{padding:8px}.layout,.sidebar{min-width:0;gap:12px}.card,.navigation-map-section{padding:12px;border-radius:14px}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.step{min-width:0;padding:8px 5px;font-size:11px;overflow-wrap:anywhere}.mf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mf-tabs button{width:100%;padding:8px 4px}.mf-tabs button:first-child{grid-column:1/-1}.map-actions button{flex:1}.map-zoom-tools{gap:6px}.map-zoom-tools .muted{flex-basis:100%}.map-legend{gap:8px;font-size:12px}.route-preferences label{min-height:48px}select,input[type=file]{font-size:16px;min-width:0;max-width:100%}#mf-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#mf-controls label{min-width:0}#mf-controls button{grid-column:1/-1;width:100%}.mf-stage{aspect-ratio:0.9}.campus-heading{font-size:9px;gap:6px}.campus-preview{padding:8px;flex-wrap:wrap}.campus-preview button{flex:1}.camera-picker{display:block;margin:8px 0}.mf-transition-label{font-size:10px}.mf-transition-caption{font-size:9px}#map-container,.level2-canvas,.level3-canvas,.level4-canvas{min-height:230px}.checkpoint-buttons button{min-height:44px}
+}
 </style></head><body><div class="container">
     <!-- EXISTING NAVBAR -->
 
 <?php //include __DIR__ . '/includes/navbar.php'; ?>
 
-<nav class="steps" aria-label="Navigation steps"><div class="step active">01 · Identify location</div><div class="step" id="step2">02 · Choose destination</div><div class="step" id="step3">03 · Get directions</div></nav>
+<nav class="steps" aria-label="<?= e(t('nav_3')) ?>"><div class="step active">01 · <?= e(t("nav_0")) ?></div><div class="step" id="step2">02 · <?= e(t("nav_1")) ?></div><div class="step" id="step3">03 · <?= e(t("nav_2")) ?></div></nav>
 <main class="layout"><aside class="sidebar">
-<section class="card"><h2>1. Where are you?</h2><p>Upload a clear photo of a nearby room sign.</p><label for="imageInput">Room sign photo</label><input type="file" id="imageInput" accept="image/*"><img id="preview" alt="Uploaded room sign"><button id="scanButton" disabled>Locate from room sign</button><p id="status" aria-live="polite">Choose a photo to begin.</p><progress id="progressBar" value="0" max="100" aria-label="Recognition progress"></progress><div class="location"><span class="muted">Detected location</span><strong id="roomName">Not identified yet</strong><span id="floorLevel">--</span></div><p id="matchStatus" aria-live="polite"></p></section>
-<section class="card"><h2>2. Where are you going?</h2><label for="destinationSelect">Destination</label><select id="destinationSelect" disabled><option value="">Choose a destination</option></select><fieldset class="route-preferences"><legend>Route preference</legend>
-<label><input type="radio" name="route-preference" value="shortest" checked><span><strong>Recommended</strong>Lowest route cost</span></label>
-<label><input type="radio" name="route-preference" value="lift"><span><strong>Lift only</strong>Avoid stairs between floors</span></label>
-<label><input type="radio" name="route-preference" value="stairs"><span><strong>Stairs only</strong>Avoid lift transfers</span></label>
-</fieldset><button id="routeButton" disabled>Find my path</button><p id="routeStatus" aria-live="polite"></p><section id="route-summary" hidden aria-live="polite"></section></section>
-<details class="card"><summary>Technical details</summary><p>Recognized text</p><div id="recognizedText">No text recognized yet.</div><div class="result-row">Node ID <strong id="nodeId">--</strong></div><div class="result-row">SVG X <strong id="coordinateX">--</strong></div><div class="result-row">SVG Y <strong id="coordinateY">--</strong></div></details>
-</aside><section class="navigation-map-section"><div class="map-header"><div><h2>Explore the faculty</h2><p id="viewer-caption">Level 1 · Indoor navigation</p></div><div class="map-actions"><button class="secondary" id="reset-map-view" type="button">Overview</button><button class="secondary" id="clear-route" type="button">Clear route</button></div></div>
+<section class="card"><h2><?= e(t('nav_4')) ?></h2><p><?= e(t('nav_5')) ?></p><label for="imageInput"><?= e(t('nav_6')) ?></label><input type="file" id="imageInput" accept="image/*"><button type="button" class="secondary camera-picker" id="camera-picker"><?= e($language === "ms" ? "Ambil gambar" : "Take photo") ?></button><input type="file" id="camera-input" accept="image/*" capture="environment" hidden><img id="preview" alt="<?= e(t('nav_7')) ?>"><button id="scanButton" disabled><?= e(t('nav_8')) ?></button><p id="status" aria-live="polite"><?= e(t('nav_9')) ?></p><progress id="progressBar" value="0" max="100" aria-label="<?= e(t('nav_10')) ?>"></progress><div class="location"><span class="muted"><?= e(t('nav_11')) ?></span><strong id="roomName"><?= e(t('nav_12')) ?></strong><span id="floorLevel">--</span></div><p id="matchStatus" aria-live="polite"></p></section>
+<section class="card"><h2><?= e(t('nav_13')) ?></h2><label for="destinationSelect"><?= e(t('nav_14')) ?></label><select id="destinationSelect" disabled><option value=""><?= e(t('nav_15')) ?></option></select><fieldset class="route-preferences"><legend><?= e(t('nav_16')) ?></legend>
+<label><input type="radio" name="route-preference" value="shortest" checked><span><strong><?= e(t('nav_17')) ?></strong><?= e(t('nav_18')) ?></span></label>
+<label><input type="radio" name="route-preference" value="lift"><span><strong><?= e(t('nav_19')) ?></strong><?= e(t('nav_20')) ?></span></label>
+<label><input type="radio" name="route-preference" value="stairs"><span><strong><?= e(t('nav_21')) ?></strong><?= e(t('nav_22')) ?></span></label>
+</fieldset><button id="routeButton" disabled><?= e(t('nav_23')) ?></button><p id="routeStatus" aria-live="polite"></p><section id="route-summary" hidden aria-live="polite"></section></section>
+<details class="card"><summary><?= e(t('nav_24')) ?></summary><p><?= e(t('nav_25')) ?></p><div id="recognizedText"><?= e(t('nav_26')) ?></div><div class="result-row"><?= e(t("nav_27")) ?> <strong id="nodeId">--</strong></div><div class="result-row">SVG X <strong id="coordinateX">--</strong></div><div class="result-row">SVG Y <strong id="coordinateY">--</strong></div></details>
+</aside><section class="navigation-map-section"><div class="map-header"><div><h2><?= e(t('nav_28')) ?></h2><p id="viewer-caption"><?= e(t("level")) ?> 1 · <?= e(t("nav_indoor")) ?></p></div><div class="map-actions"><button class="secondary" id="reset-map-view" type="button"><?= e(t('nav_29')) ?></button><button class="secondary" id="clear-route" type="button"><?= e(t('nav_30')) ?></button></div></div>
 
 <!--button level 1-4-->
-<div class="mf-tabs" aria-label="Map view">
+<div class="mf-tabs" aria-label="<?= e(t('nav_32')) ?>">
 
     <button type="button" data-view="3d">
-        3D overview
+        <?= e(t("nav_31")) ?>
     </button>
 
     <button type="button" data-view="1" aria-pressed="true">
-        Level 1
+        <?= e(t("level")) ?> 1
     </button>
 
     <button type="button" data-view="2">
-        Level 2
+        <?= e(t("level")) ?> 2
     </button>
 
     <button type="button" data-view="3">
-        Level 3
+        <?= e(t("level")) ?> 3
     </button>
 
     <button type="button" data-view="4">
-        Level 4
+        <?= e(t("level")) ?> 4
     </button>
 
 </div>
-<div class="map-zoom-tools" id="map-zoom-tools"><button type="button" class="secondary" id="zoom-minus" aria-label="Zoom out">−</button><output id="zoom-percent">100%</output><button type="button" class="secondary" id="zoom-plus" aria-label="Zoom in">+</button><button type="button" class="secondary" id="zoom-fit">Fit map</button><span class="muted">Scroll or pinch to zoom · Drag to move</span></div><div id="mf-controls" hidden><label>Rotation <input id="mf-rotation" type="range" min="-35" max="35" value="-12"></label><label>Tilt <input id="mf-tilt" type="range" min="20" max="65" value="48"></label><label>Zoom <input id="mf-zoom" type="range" min="60" max="110" value="85"></label><label>Floor gap <input id="mf-gap" type="range" min="10" max="20" value="16"></label><button type="button" id="mf-reset" class="secondary">Reset 3D</button></div><div id="mf-overview" hidden>
-    <div class="campus-heading"><strong>◇ CAMPUS VISUALIZATION</strong><span>FTMK · 01–04</span></div>
+<div class="map-zoom-tools" id="map-zoom-tools"><button type="button" class="secondary" id="zoom-minus" aria-label="<?= e(t('nav_33')) ?>">−</button><output id="zoom-percent">100%</output><button type="button" class="secondary" id="zoom-plus" aria-label="<?= e(t('nav_34')) ?>">+</button><button type="button" class="secondary" id="zoom-fit"><?= e(t('nav_35')) ?></button><span class="muted"><?= e(t('nav_36')) ?></span></div><div id="mf-controls" hidden><label><?= e(t("nav_37")) ?> <input id="mf-rotation" type="range" min="-35" max="35" value="-12"></label><label><?= e(t("nav_38")) ?> <input id="mf-tilt" type="range" min="20" max="65" value="48"></label><label><?= e(t("nav_39")) ?> <input id="mf-zoom" type="range" min="60" max="110" value="85"></label><label><?= e(t("nav_40")) ?> <input id="mf-gap" type="range" min="10" max="20" value="16"></label><button type="button" id="mf-reset" class="secondary"><?= e(t('nav_41')) ?></button></div><div id="mf-overview" hidden>
+    <div class="campus-heading"><strong>◇ <?= e(t("nav_42")) ?></strong><span>FTMK · 01–04</span></div>
     <div class="mf-stage">
         <?php for ($level = 1; $level <= 4; $level++): ?>
             <button class="mf-floor" type="button" data-preview-floor="<?= $level ?>"
-                    style="--floor:<?= $level ?>" aria-label="Highlight Level <?= $level ?>" aria-pressed="false">
-                <img src="assets/images/maps/floor-<?= $level ?>.svg" alt="Level <?= $level ?> floor plan">
+                    style="--floor:<?= $level ?>" aria-label="Highlight <?= e(t("level")) ?> <?= $level ?>" aria-pressed="false">
+                <img src="assets/images/maps/floor-<?= $level ?>.svg" alt="<?= e(t("level")) ?> <?= $level ?> floor plan">
             </button>
             <span class="campus-floor-label" data-floor-label="<?= $level ?>" style="--floor:<?= $level ?>">0<?= $level ?></span>
         <?php endfor; ?>
         <svg id="mf-transition-overlay" class="mf-transition-overlay" aria-hidden="true"></svg>
     </div>
     <div class="campus-preview">
-        <div><small id="campus-preview-caption">FLOOR PREVIEW</small><strong id="campus-preview-level">Level 1</strong></div>
-        <button type="button" id="campus-open-floor">Open 2D map</button>
+        <div><small id="campus-preview-caption"><?= e(t('nav_43')) ?></small><strong id="campus-preview-level"><?= e(t("level")) ?> 1</strong></div>
+        <button type="button" id="campus-open-floor"><?= e(t('nav_45')) ?></button>
     </div>
-    <div class="campus-levels" aria-label="Explore levels">
+    <div class="campus-levels" aria-label="<?= e(t('nav_46')) ?>">
         <?php for ($level = 1; $level <= 4; $level++): ?>
-            <button type="button" data-preview-floor="<?= $level ?>" aria-pressed="false">Level <?= $level ?></button>
+            <button type="button" data-preview-floor="<?= $level ?>" aria-pressed="false"><?= e(t('nav_73')) ?><?= $level ?></button>
         <?php endfor; ?>
     </div>
 </div>
-<div id="mf-level2" hidden><div class="level2-canvas"><svg viewBox="0 0 1140 665" aria-label="Level 2 floor plan"><image href="assets/images/maps/floor-2.svg" width="1140" height="665"/></svg></div><p>Follow the highlighted route on Level 2.</p></div>
+<div id="mf-level2" hidden><div class="level2-canvas"><svg viewBox="0 0 1140 665" aria-label="<?= e(sprintf(t("details_floor_plan_alt"), t("level") . " 2")) ?>"><image href="assets/images/maps/floor-2.svg" width="1140" height="665"/></svg></div><p><?= e(t("nav_follow2")) ?></p></div>
 
 
 <!-- LEVEL 3 FLOOR PLAN -->
 <div id="mf-level3" hidden>
     <div class="level3-canvas">
         <svg viewBox="0 0 1140 665"
-             aria-label="Level 3 floor plan">
+             aria-label="<?= e(sprintf(t("details_floor_plan_alt"), t("level") . " 3")) ?>">
 
             <image href="assets/images/maps/floor-3.svg"
                    width="1140"
@@ -201,7 +207,7 @@ body{background:transparent}.container{padding:12px;max-width:none}html:not(.dar
 <div id="mf-level4" hidden>
     <div class="level4-canvas">
         <svg viewBox="0 0 1140 665"
-             aria-label="Level 4 floor plan">
+             aria-label="<?= e(sprintf(t("details_floor_plan_alt"), t("level") . " 4")) ?>">
 
             <image href="assets/images/maps/floor-4.svg"
                    width="1140"
@@ -211,9 +217,14 @@ body{background:transparent}.container{padding:12px;max-width:none}html:not(.dar
     </div>
 </div>
 
-<div id="map-container"><?= $svgMarkup ?></div><div class="map-legend"><span><i class="dot" style="background:#087f75;border:1px solid white"></i>Starting location</span><span><i class="dot" style="background:#a23b58"></i>Destination</span><span><i class="route-key"></i>Follow the gold trail</span></div><p class="map-tip">Identify your location, select a destination, then follow the highlighted route. Numbered checkpoints mark selected turns, not live progress. Your location is based on the scanned sign, not live tracking.</p><section id="checkpoint-panel" class="checkpoint-panel" hidden><h2>Route checkpoints</h2><p class="muted">Select a point to inspect it. This does not update your location.</p><div id="checkpoint-buttons" class="checkpoint-buttons"></div><p id="checkpoint-info" aria-live="polite"></p></section></section></main></div>
+<div id="map-container"><?= $svgMarkup ?></div><div class="map-legend"><span><i class="dot" style="background:#087f75;border:1px solid white"></i><?= e(t('nav_47')) ?></span><span><i class="dot" style="background:#a23b58"></i><?= e(t('nav_14')) ?></span><span><i class="route-key"></i><?= e(t('nav_48')) ?></span></div><p class="map-tip"><?= e(t('nav_49')) ?></p><section id="checkpoint-panel" class="checkpoint-panel" hidden><h2><?= e(t('nav_50')) ?></h2><p class="muted"><?= e(t('nav_51')) ?></p><div id="checkpoint-buttons" class="checkpoint-buttons"></div><p id="checkpoint-info" aria-live="polite"></p></section></section></main></div>
 <script src="navigation-update/js/routing.js?v=5"></script>
 <script>
+const navMalay = <?= json_encode($language === "ms") ?>;
+const navDict = <?= json_encode(["Identify location" => t("nav_0"), "Choose destination" => t("nav_1"), "Get directions" => t("nav_2"), "Navigation steps" => t("nav_3"), "1. Where are you?" => t("nav_4"), "Upload a clear photo of a nearby room sign." => t("nav_5"), "Room sign photo" => t("nav_6"), "Uploaded room sign" => t("nav_7"), "Locate from room sign" => t("nav_8"), "Choose a photo to begin." => t("nav_9"), "Recognition progress" => t("nav_10"), "Detected location" => t("nav_11"), "Not identified yet" => t("nav_12"), "2. Where are you going?" => t("nav_13"), "Destination" => t("nav_14"), "Choose a destination" => t("nav_15"), "Route preference" => t("nav_16"), "Recommended" => t("nav_17"), "Lowest route cost" => t("nav_18"), "Lift only" => t("nav_19"), "Avoid stairs between floors" => t("nav_20"), "Stairs only" => t("nav_21"), "Avoid lift transfers" => t("nav_22"), "Find my path" => t("nav_23"), "Technical details" => t("nav_24"), "Recognized text" => t("nav_25"), "No text recognized yet." => t("nav_26"), "Node ID" => t("nav_27"), "Explore the faculty" => t("nav_28"), "Overview" => t("nav_29"), "Clear route" => t("nav_30"), "3D overview" => t("nav_31"), "Map view" => t("nav_32"), "Zoom out" => t("nav_33"), "Zoom in" => t("nav_34"), "Fit map" => t("nav_35"), "Scroll or pinch to zoom · Drag to move" => t("nav_36"), "Rotation" => t("nav_37"), "Tilt" => t("nav_38"), "Zoom" => t("nav_39"), "Floor gap" => t("nav_40"), "Reset 3D" => t("nav_41"), "CAMPUS VISUALIZATION" => t("nav_42"), "FLOOR PREVIEW" => t("nav_43"), "NAVIGATION PREVIEW" => t("nav_44"), "Open 2D map" => t("nav_45"), "Explore levels" => t("nav_46"), "Starting location" => t("nav_47"), "Follow the gold trail" => t("nav_48"), "Identify your location, select a destination, then follow the highlighted route. Numbered checkpoints mark selected turns, not live progress. Your location is based on the scanned sign, not live tracking." => t("nav_49"), "Route checkpoints" => t("nav_50"), "Select a point to inspect it. This does not update your location." => t("nav_51"), "3D overview · Explore all floors" => t("nav_52"), "Image ready for recognition." => t("nav_53"), "Matching room found. Confirm that this is your location." => t("nav_54"), "Preparing to identify your location..." => t("nav_55"), "Identifying your location... " => t("nav_56"), "No text detected." => t("nav_57"), "Searching navigation data..." => t("nav_58"), "Location identified. Choose your destination next." => t("nav_59"), "Multiple matching rooms found. " => t("nav_60"), "Please upload a clearer sign." => t("nav_61"), "No matching room found." => t("nav_62"), "Try a clearer photo showing the full room name." => t("nav_63"), "Unable to identify your location. Please try again." => t("nav_64"), "No walking route is available to this destination." => t("nav_65"), "Route ready. Follow the gold path to your destination." => t("nav_66"), "YOU ARE HERE" => t("nav_67"), "DESTINATION" => t("nav_68"), "Route summary" => t("nav_69"), "Walking" => t("nav_70"), "Lift" => t("nav_71"), "Stairs" => t("nav_72"), "Level " => t("nav_73"), "-- Select Destination --" => t("nav_74")], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+const tr = text => navDict[text] ?? text;
+const displayConnector = name => navMalay ? String(name).replace(/\bStairs\b/gi,"Tangga").replace(/\bLift\b/gi,"Lif").replace(/\bLevel\b/gi,"Aras") : name;
+
 
 const imageInput = document.getElementById("imageInput");
 const scanButton = document.getElementById("scanButton");
@@ -221,6 +232,17 @@ const preview = document.getElementById("preview");
 const status = document.getElementById("status");
 const progressBar = document.getElementById("progressBar");
 
+const cameraInput = document.getElementById("camera-input");
+const cameraPicker = document.getElementById("camera-picker");
+cameraPicker.addEventListener("click", () => cameraInput.click());
+cameraInput.addEventListener("change", () => {
+    if (!cameraInput.files.length || imageInput.disabled) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(cameraInput.files[0]);
+    imageInput.files = transfer.files;
+    imageInput.dispatchEvent(new Event("change"));
+    cameraInput.value = "";
+});
 let previewURL = null;
 let currentNode = null;
 let savedNavigationData = null;
@@ -303,8 +325,8 @@ function setMapView(view) {
     // Update viewer caption
     document.getElementById("viewer-caption").textContent =
         view === "3d"
-            ? "3D overview · Explore all floors"
-            : `Level ${view} · Indoor navigation`;
+            ? tr("3D overview · Explore all floors")
+            : `${tr("Level ")}${view} · ${navMalay ? "Navigasi dalaman" : "Indoor navigation"}`;
 }
 // 3D overview controls and floor selection
 let previewFloor = 1;
@@ -352,9 +374,9 @@ function drawFloorTransitions() {
         const lx = Math.max(8, Math.min(w-8, mx + (right ? 13 : -13)));
         const ly = Math.max(15, Math.min(h-22, my-5));
         const label = svgElement("text", {x:lx,y:ly,class:"mf-transition-label","text-anchor":right?"start":"end"});
-        label.textContent = `${index+1}. ${name}`;
+        label.textContent = `${index+1}. ${displayConnector(name)}`;
         const caption = svgElement("text", {x:lx,y:ly+13,class:"mf-transition-caption","text-anchor":right?"start":"end"});
-        caption.textContent = `${to.floor > from.floor ? "Up" : "Down"} to Level ${to.floor}`;
+        caption.textContent = navMalay ? `${to.floor > from.floor ? "Naik" : "Turun"} ke Aras ${to.floor}` : `${to.floor > from.floor ? "Up" : "Down"} to Level ${to.floor}`;
         group.append(label,caption);
         transitionOverlay.append(group);
     });
@@ -387,9 +409,9 @@ function selectPreviewFloor(floor) {
     document.querySelectorAll("[data-floor-label]").forEach(label => {
         label.classList.toggle("is-active", Number(label.dataset.floorLabel) === previewFloor);
     });
-    document.getElementById("campus-preview-level").textContent = `Level ${previewFloor}`;
+    document.getElementById("campus-preview-level").textContent = `${tr("Level ")}${previewFloor}`;
     document.getElementById("campus-preview-caption").textContent =
-        getFloorSvg(previewFloor)?.querySelector("#navigation-route, .multi-route") ? "NAVIGATION PREVIEW" : "FLOOR PREVIEW";
+        getFloorSvg(previewFloor)?.querySelector("#navigation-route, .multi-route") ? tr("NAVIGATION PREVIEW") : tr("FLOOR PREVIEW");
 }
 
 document.querySelectorAll("[data-view]").forEach(button => {
@@ -473,7 +495,7 @@ function clearRoute() {
 function resetLocationState() {
     currentNode = null;
     savedNavigationData = null;
-    destinationSelect.innerHTML = '<option value="">Choose a destination</option>';
+    destinationSelect.innerHTML = `<option value="">${tr("Choose a destination")}</option>`;
     destinationSelect.disabled = true;
     routeButton.disabled = true;
     [1, 2, 3, 4].forEach(floor => getFloorSvg(floor)?.querySelector("#user-location")?.remove());
@@ -499,7 +521,7 @@ imageInput.addEventListener("change", function () {
     resetLocationState();
     clearLocation();
     if (!file) {
-        status.textContent = "Choose a photo to begin.";
+        status.textContent = tr("Choose a photo to begin.");
         preview.style.display = "none";
         scanButton.disabled = true;
         return;
@@ -511,7 +533,7 @@ imageInput.addEventListener("change", function () {
     preview.style.display = "block";
 
     scanButton.disabled = false;
-    status.textContent = "Image ready for recognition.";
+    status.textContent = tr("Image ready for recognition.");
 
     clearLocation();
 });
@@ -537,12 +559,12 @@ function clearLocation() {
         "coordinateX",
         "coordinateY"
     ].forEach(id => {
-        document.getElementById(id).textContent = id === "roomName" ? "Not identified yet" : "--";
+        document.getElementById(id).textContent = id === "roomName" ? tr("Not identified yet") : "--";
     });
 
     document.getElementById("matchStatus").textContent = "";
     document.getElementById("recognizedText").textContent =
-        "No text recognized yet.";
+        tr("No text recognized yet.");
 
     progressBar.value = 0;
 }
@@ -567,7 +589,7 @@ async function loadNavigationData() {
             if (!response.ok) {
 
                 throw new Error(
-                    `Unable to load Level ${floor}: HTTP ${response.status}`
+                    `Unable to load ${tr("Level ")}${floor}: HTTP ${response.status}`
                 );
 
             }
@@ -581,12 +603,12 @@ async function loadNavigationData() {
             ) {
 
                 throw new Error(
-                    `Invalid navigation data for Level ${floor}`
+                    `Invalid navigation data for ${tr("Level ")}${floor}`
                 );
 
             }
 
-            console.log(`Level ${floor} loaded:`, data);
+            console.log(`${tr("Level ")}${floor} loaded:`, data);
 
             return data;
 
@@ -661,7 +683,7 @@ function displayLocation(node, floor) {
         .textContent = node.label;
 
     document.getElementById("floorLevel")
-        .textContent = "Level " + floor;
+        .textContent = tr("Level ") + floor;
 
     document.getElementById("nodeId")
         .textContent = node.id;
@@ -676,7 +698,7 @@ function displayLocation(node, floor) {
         document.getElementById("matchStatus");
 
     matchStatus.textContent =
-        "Matching room found. Confirm that this is your location.";
+        tr("Matching room found. Confirm that this is your location.");
 
     matchStatus.className = "success";
 }
@@ -686,7 +708,7 @@ scanButton.addEventListener("click", async function () {
     resetLocationState();
 
     destinationSelect.innerHTML =
-        '<option value="">-- Select Destination --</option>';
+        `<option value="">${tr("-- Select Destination --")}</option>`;
 
     routeButton.disabled = true;
     routeStatus.textContent = "";
@@ -702,8 +724,9 @@ scanButton.addEventListener("click", async function () {
 
     scanButton.disabled = true;
     imageInput.disabled = true;
+    cameraPicker.disabled = true;
 
-    status.textContent = "Preparing to identify your location...";
+    status.textContent = tr("Preparing to identify your location...");
 
     try {
 
@@ -726,7 +749,7 @@ scanButton.addEventListener("click", async function () {
                         progressBar.value = percentage;
 
                         status.textContent =
-                            "Identifying your location... " +
+                            tr("Identifying your location... ") +
                             percentage + "%";
                     }
                 }
@@ -739,9 +762,9 @@ scanButton.addEventListener("click", async function () {
         const recognizedText = result.data.text;
 
         document.getElementById("recognizedText")
-            .textContent = recognizedText || "No text detected.";
+            .textContent = recognizedText || tr("No text detected.");
 
-        status.textContent = "Searching navigation data...";
+        status.textContent = tr("Searching navigation data...");
 
         // Match recognized text with saved nodes
         const matches = findMatchingNodes(
@@ -763,15 +786,15 @@ scanButton.addEventListener("click", async function () {
         setMapView(String(currentNode.floor));
         showUserLocation(currentNode);
 
-            status.textContent = "Location identified. Choose your destination next.";
+            status.textContent = tr("Location identified. Choose your destination next.");
             destinationSelect.disabled = false;
             document.getElementById("step2").classList.add("active");
 
         } else if (matches.length > 1) {
 
             status.textContent =
-                "Multiple matching rooms found. " +
-                "Please upload a clearer sign.";
+                tr("Multiple matching rooms found. ") +
+                tr("Please upload a clearer sign.");
 
             document.getElementById("matchStatus")
                 .textContent = matches
@@ -781,18 +804,18 @@ scanButton.addEventListener("click", async function () {
         } else {
 
             status.textContent =
-                "No matching room found.";
+                tr("No matching room found.");
 
             document.getElementById("matchStatus")
                 .textContent =
-                    "Try a clearer photo showing the full room name.";
+                    tr("Try a clearer photo showing the full room name.");
         }
 
         progressBar.value = 100;
 
     } catch (error) {
 
-        status.textContent = "Unable to identify your location. Please try again.";
+        status.textContent = tr("Unable to identify your location. Please try again.");
 
         console.error(error);
 
@@ -808,6 +831,7 @@ scanButton.addEventListener("click", async function () {
 
         scanButton.disabled = false;
         imageInput.disabled = false;
+        cameraPicker.disabled = false;
     }
 });
 //automatically enable Show Route button depending on wether the current location & destination have been selected
@@ -857,7 +881,7 @@ routeButton.addEventListener("click", () => {
     if (route.length === 0) {
 
         routeStatus.textContent =
-            preference === "shortest" ? "No walking route is available to this destination." : `No ${preference === "lift" ? "lift-only" : "stairs-only"} route is available. Try another preference.`;
+            preference === "shortest" ? tr("No walking route is available to this destination.") : navMalay ? `Tiada laluan ${preference === "lift" ? "lif sahaja" : "tangga sahaja"} tersedia. Cuba pilihan lain.` : `No ${preference === "lift" ? "lift-only" : "stairs-only"} route is available. Try another preference.`;
 
         return;
 
@@ -865,7 +889,7 @@ routeButton.addEventListener("click", () => {
 
     // Display generated route
     routeStatus.textContent =
-        "Route ready. Follow the gold path to your destination.";
+        tr("Route ready. Follow the gold path to your destination.");
     document.getElementById("step3").classList.add("active");
 
     console.log("Current location:", currentNode.id);
@@ -880,6 +904,9 @@ routeButton.addEventListener("click", () => {
     console.log("Floor route segments:", segments);
 
     displayMultiFloorRoute(segments);
+    if (matchMedia("(max-width:800px)").matches) {
+        requestAnimationFrame(() => document.querySelector(".navigation-map-section").scrollIntoView({block:"start",behavior:"auto"}));
+    }
 
 });
 
@@ -1030,14 +1057,14 @@ function showUserLocation(node) {
     for (const [k,v] of Object.entries({cx:node.x,cy:node.y,r:2.5,fill:"white"})) center.setAttribute(k,v);
     const ring=svgElement("circle",{cx:node.x,cy:node.y,r:12,fill:"#087F75",class:"beacon-ring"});
     const label=svgElement("text",{x:node.x,y:Number(node.y)-13,class:"map-label",stroke:"#087F75"});
-    label.textContent="YOU ARE HERE";
+    label.textContent=tr("YOU ARE HERE");
     locationGroup.append(ring,marker,center,label);
     svg.appendChild(locationGroup);
 }
 function populateDestinations(navigationData) {
 
     destinationSelect.innerHTML =
-        '<option value="">-- Select Destination --</option>';
+        `<option value="">${tr("-- Select Destination --")}</option>`;
 
     const rooms = navigationData.nodes.filter(node => node.type === "door" && node.label && node.id !== currentNode?.id);
 
@@ -1050,7 +1077,7 @@ function populateDestinations(navigationData) {
         const option = document.createElement("option");
 
         option.value = room.id;
-        option.textContent = `${room.label} — Level ${room.floor}`;
+        option.textContent = `${room.label} — ${tr("Level ")}${room.floor}`;
         destinationSelect.appendChild(option);
 
     });
@@ -1238,8 +1265,8 @@ function displayMultiFloorRoute(segments) {
         });
 
         label.textContent = isLast
-            ? "DESTINATION"
-            : `TAKE ${connector} TO LEVEL ${segments[index + 1].floor}`;
+            ? tr("DESTINATION")
+            : navMalay ? `GUNA ${connector === "STAIRS" ? "TANGGA" : "LIF"} KE ARAS ${segments[index + 1].floor}` : `TAKE ${connector} TO LEVEL ${segments[index + 1].floor}`;
 
         marker.appendChild(label);
 
@@ -1272,9 +1299,9 @@ function displayMultiFloorRoute(segments) {
         const nextFloor = segments[index + 1].floor;
         const direction = nextFloor > segment.floor ? "up" : "down";
         const name = end.label || (end.type === "stairs" ? "stairs" : "lift");
-        return `Level ${segment.floor}: follow the gold path to ${name}, then go ${direction} to Level ${nextFloor}.`;
+        return navMalay ? `Aras ${segment.floor}: ikuti laluan emas ke ${displayConnector(name)}, kemudian ${direction === "up" ? "naik" : "turun"} ke Aras ${nextFloor}.` : `Level ${segment.floor}: follow the gold path to ${name}, then go ${direction} to Level ${nextFloor}.`;
     });
-    instructions.push(`Level ${segments.at(-1).floor}: follow the gold path to your destination.`);
+    instructions.push(navMalay ? `Aras ${segments.at(-1).floor}: ikuti laluan emas ke destinasi anda.` : `Level ${segments.at(-1).floor}: follow the gold path to your destination.`);
     const merged = [];
     const key = n => String(n.label || n.type).replace(/\s*[-–—]?\s*level\s*\d+\s*$/i, "").trim();
     activeTransitions.forEach((t, i) => {
@@ -1287,18 +1314,18 @@ function displayMultiFloorRoute(segments) {
             merged.push({name:key(t.from), type:t.type, from:t.from.floor, to:t.to.floor, endId:t.to.id, direction});
         }
     });
-    const concise = merged.map(t => `Level ${t.from}: follow the gold path to ${t.name}, then go ${t.direction > 0 ? "up" : "down"} to Level ${t.to}.`);
+    const concise = merged.map(t => navMalay ? `Aras ${t.from}: ikuti laluan emas ke ${displayConnector(t.name)}, kemudian ${t.direction > 0 ? "naik" : "turun"} ke Aras ${t.to}.` : `${tr("Level ")}${t.from}: follow the gold path to ${displayConnector(t.name)}, then go ${t.direction > 0 ? "up" : "down"} to ${tr("Level ")}${t.to}.`);
     concise.push(instructions.at(-1));
     routeStatus.textContent = concise.join(" ");
     const summary = document.getElementById("route-summary");
     const heading = document.createElement("h2");
-    heading.textContent = "Route summary";
+    heading.textContent = tr("Route summary");
     const meta = document.createElement("p");
-    const methods = [...new Set(activeTransitions.map(t => t.type === "lift" ? "Lift" : "Stairs"))];
-    meta.textContent = `${methods.join(" + ") || "Walking"} · ${activeTransitions.length} floor transfer(s)`;
+    const methods = [...new Set(activeTransitions.map(t => t.type === "lift" ? tr("Lift") : tr("Stairs")))];
+    meta.textContent = `${methods.join(" + ") || tr("Walking")} · ${activeTransitions.length} ${navMalay ? "pertukaran aras" : "floor transfer(s)"}`;
     const list = document.createElement("ol");
     const start = segments[0].nodes[0], end = segments.at(-1).nodes.at(-1);
-    for (const text of [`Start: ${start.label} — Level ${start.floor}`, ...concise.slice(0,-1), `Destination: ${end.label} — Level ${end.floor}`]) {
+    for (const text of [`${navMalay ? "Mula" : "Start"}: ${start.label} — ${tr("Level ")}${start.floor}`, ...concise.slice(0,-1), `${tr("Destination")}: ${end.label} — ${tr("Level ")}${end.floor}`]) {
         const li = document.createElement("li"); li.textContent = text; list.appendChild(li);
     }
     summary.replaceChildren(heading, meta, list);
@@ -1308,7 +1335,7 @@ function displayMultiFloorRoute(segments) {
         const description = instructions[index];
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = `${index + 1}. Level ${segment.floor}`;
+        button.textContent = `${index + 1}. ${tr("Level ")}${segment.floor}`;
         button.addEventListener("click", () => {
             setMapView(String(segment.floor));
             checkpointInfo.textContent = description;
@@ -1405,7 +1432,7 @@ function drawRoute(route, navigationData) {
         const label=document.createElementNS(ns,"text");
         label.setAttribute("x",b.x); label.setAttribute("y",b.y);
         label.setAttribute("class","checkpoint-label"); label.textContent=++checkpoint;
-        const description="Checkpoint "+checkpoint+": "+(b.label ? b.label+" — " : "")+"follow the gold trail through this turn.";
+        const description=(navMalay ? "Titik laluan " : "Checkpoint ")+checkpoint+": "+(b.label ? b.label+" — " : "")+(navMalay ? "ikuti laluan emas melalui selekoh ini." : "follow the gold trail through this turn.");
         const index=addCheckpointButton(String(checkpoint).padStart(2,"0"),description);
         const hit=svgElement("g",{class:"checkpoint-hit",tabindex:0,role:"button","aria-label":description});
         hit.dataset.index=index;
@@ -1424,7 +1451,7 @@ function drawRoute(route, navigationData) {
     marker.append(svgElement("path",{d:"M0 0 C-4 -6 -10 -10 -10 -17 A10 10 0 0 1 10 -17 C10 -10 4 -6 0 0Z",fill:"#A23B58",stroke:"white","stroke-width":1.5}));
     marker.append(svgElement("path",{d:"M-3 -12 V-23 H5 L2 -20 L5 -17 H-3",fill:"none",stroke:"white","stroke-width":1.4,"stroke-linejoin":"round"}));
     const endLabel=svgElement("text",{x:0,y:-31,class:"map-label",stroke:"#A23B58"});
-    endLabel.textContent="DESTINATION"; marker.append(endLabel);
+    endLabel.textContent=tr("DESTINATION"); marker.append(endLabel);
     svg.appendChild(marker);
     addCheckpointButton("End","Destination: "+destination.label);
     selectCheckpoint(0,startDescription);

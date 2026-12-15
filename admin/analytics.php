@@ -357,7 +357,7 @@ if ($exportFormat !== '') {
         ];
     }
 
-    $filename = 'fcnfls-analytics-'
+    $filename = 'ftmk-wayfinder-analytics-'
         . $filters['dataset']
         . '-'
         . date('Y-m-d');
@@ -365,7 +365,7 @@ if ($exportFormat !== '') {
     ReportExportService::download(
         $exportFormat,
         $filename,
-        ($language === 'ms' ? 'Laporan Analitik Data FCNFLS' : 'FCNFLS Data Analytics Report'),
+        ($language === 'ms' ? 'Laporan Analitik Data ' . APP_NAME : APP_NAME . ' Data Analytics Report'),
         $metadata,
         $headers,
         $rows
@@ -412,7 +412,7 @@ require __DIR__ . '/includes/header.php';
     <div>
 
         <p class="admin-eyebrow">
-            FCNFLS · <?= e(at('insights')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('insights')) ?>
         </p>
 
         <h1 class="admin-page-title">

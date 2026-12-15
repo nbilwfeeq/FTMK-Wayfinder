@@ -683,7 +683,7 @@ if ($error === null) {
 
         $metadata = [
             rp('report_type') => rp($filters['report']),
-            'Data Source' => 'Live Database',
+            ($language === 'ms' ? 'Sumber Data' : 'Data Source') => ($language === 'ms' ? 'Pangkalan Data Sebenar' : 'Live Database'),
             rp('records') => count($rows)
         ];
 
@@ -712,8 +712,8 @@ if ($error === null) {
                     ? rp('all_statuses')
                     : rp($filters['status']);
 
-            $metadata['Classification'] =
-                'Confidential - Internal Use';
+            $metadata[($language === 'ms' ? 'Klasifikasi' : 'Classification')] =
+                ($language === 'ms' ? 'Sulit - Kegunaan Dalaman' : 'Confidential - Internal Use');
         }
 
     } catch (Throwable $exception) {
@@ -1216,7 +1216,7 @@ require __DIR__ . '/includes/header.php';
                         <?= $filters['format'] === 'pdf'
                             ? 'selected' : '' ?>
                     >
-                        PDF Document (.pdf)
+                        <?= $language === 'ms' ? 'Dokumen PDF (.pdf)' : 'PDF Document (.pdf)' ?>
                     </option>
 
                     <option
@@ -1232,7 +1232,7 @@ require __DIR__ . '/includes/header.php';
                         <?= $filters['format'] === 'csv'
                             ? 'selected' : '' ?>
                     >
-                        CSV File (.csv)
+                        <?= $language === 'ms' ? 'Fail CSV (.csv)' : 'CSV File (.csv)' ?>
                     </option>
 
                 </select>

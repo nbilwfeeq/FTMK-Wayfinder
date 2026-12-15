@@ -18,8 +18,8 @@ $svgMarkup = file_get_contents($svgFile);
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>FCNFLS | <?= e(t("nav_indoor")) ?></title>
-    <!-- FCNFLS Favicon -->
+    <title><?= e(APP_NAME) ?> | <?= e(t("nav_indoor")) ?></title>
+    <!-- Application Favicon -->
     <link rel="icon" type="image/png" href="assets/images/branding/favicon.png">
     <link rel="apple-touch-icon" href="assets/images/branding/favicon.png">
 
@@ -118,6 +118,26 @@ body{background:#131b17}header{border-bottom:1px solid var(--border);padding-bot
 @media(prefers-reduced-motion:reduce) { .walk-direction {animation:none;opacity:1} }
 
 body{background:transparent}.container{padding:12px;max-width:none}html:not(.dark){color-scheme:light;--panel:#fff;--border:#dedee2;--muted:#51545a}html:not(.dark) body{color:#171717}html:not(.dark) .location,html:not(.dark) .map-legend{background:#f5f5f7}html:not(.dark) .route-preferences strong{color:#171717}html:not(.dark) input[type=file],html:not(.dark) select{background:#f5f5f7;color:#171717}html:not(.dark) #status,html:not(.dark) #routeStatus{color:#805600}html:not(.dark) .success{color:#087444!important}html:not(.dark) .step.active{color:#171717}html:not(.dark) .campus-preview{color:#fff}html:not(.dark) #mf-controls label{color:#51545a}
+
+/* Mobile layout: preserve desktop map and graph coordinates. */
+.camera-picker{display:none}
+@media(max-width:800px){
+.container{padding:8px}.layout,.sidebar{min-width:0;gap:12px}.card,.navigation-map-section{padding:12px;border-radius:14px}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.step{min-width:0;padding:8px 5px;font-size:11px;overflow-wrap:anywhere}.mf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mf-tabs button{width:100%;padding:8px 4px}.mf-tabs button:first-child{grid-column:1/-1}.map-actions button{flex:1}.map-zoom-tools{gap:6px}.map-zoom-tools .muted{flex-basis:100%}.map-legend{gap:8px;font-size:12px}.route-preferences label{min-height:48px}select,input[type=file]{font-size:16px;min-width:0;max-width:100%}#mf-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#mf-controls label{min-width:0}#mf-controls button{grid-column:1/-1;width:100%}.mf-stage{aspect-ratio:0.9}.campus-heading{font-size:9px;gap:6px}.campus-preview{padding:8px;flex-wrap:wrap}.campus-preview button{flex:1}.camera-picker{display:block;margin:8px 0}.mf-transition-label{font-size:10px}.mf-transition-caption{font-size:9px}#map-container,.level2-canvas,.level3-canvas,.level4-canvas{min-height:230px}.checkpoint-buttons button{min-height:44px}
+}
+
+/* Mobile 2D viewport: explicit width prevents aspect-ratio/min-height overflow. */
+@media (max-width:800px) {
+  .layout { grid-template-columns:minmax(0,1fr); }
+  .sidebar,.navigation-map-section { width:100%; min-width:0; max-width:100%; }
+  #map-container,#mf-level2,#mf-level3,#mf-level4,
+  .level2-canvas,.level3-canvas,.level4-canvas { width:100%; max-width:100%; min-width:0; }
+  #map-container,.level2-canvas,.level3-canvas,.level4-canvas {
+    aspect-ratio:auto; height:clamp(230px,65vw,420px); min-height:0;
+  }
+  #map-container svg,.level2-canvas svg,.level3-canvas svg,.level4-canvas svg {
+    display:block; width:100%; max-width:100%; height:100%;
+  }
+}
 </style></head><body><div class="container">
     <!-- EXISTING NAVBAR -->
 
@@ -125,7 +145,7 @@ body{background:transparent}.container{padding:12px;max-width:none}html:not(.dar
 
 <nav class="steps" aria-label="<?= e(t('nav_3')) ?>"><div class="step active">01 · <?= e(t("nav_0")) ?></div><div class="step" id="step2">02 · <?= e(t("nav_1")) ?></div><div class="step" id="step3">03 · <?= e(t("nav_2")) ?></div></nav>
 <main class="layout"><aside class="sidebar">
-<section class="card"><h2><?= e(t('nav_4')) ?></h2><p><?= e(t('nav_5')) ?></p><label for="imageInput"><?= e(t('nav_6')) ?></label><input type="file" id="imageInput" accept="image/*"><img id="preview" alt="<?= e(t('nav_7')) ?>"><button id="scanButton" disabled><?= e(t('nav_8')) ?></button><p id="status" aria-live="polite"><?= e(t('nav_9')) ?></p><progress id="progressBar" value="0" max="100" aria-label="<?= e(t('nav_10')) ?>"></progress><div class="location"><span class="muted"><?= e(t('nav_11')) ?></span><strong id="roomName"><?= e(t('nav_12')) ?></strong><span id="floorLevel">--</span></div><p id="matchStatus" aria-live="polite"></p></section>
+<section class="card"><h2><?= e(t('nav_4')) ?></h2><p><?= e(t('nav_5')) ?></p><label for="imageInput"><?= e(t('nav_6')) ?></label><input type="file" id="imageInput" accept="image/*"><button type="button" class="secondary camera-picker" id="camera-picker"><?= e($language === "ms" ? "Ambil gambar" : "Take photo") ?></button><input type="file" id="camera-input" accept="image/*" capture="environment" hidden><img id="preview" alt="<?= e(t('nav_7')) ?>"><button id="scanButton" disabled><?= e(t('nav_8')) ?></button><p id="status" aria-live="polite"><?= e(t('nav_9')) ?></p><progress id="progressBar" value="0" max="100" aria-label="<?= e(t('nav_10')) ?>"></progress><div class="location"><span class="muted"><?= e(t('nav_11')) ?></span><strong id="roomName"><?= e(t('nav_12')) ?></strong><span id="floorLevel">--</span></div><p id="matchStatus" aria-live="polite"></p></section>
 <section class="card"><h2><?= e(t('nav_13')) ?></h2><label for="destinationSelect"><?= e(t('nav_14')) ?></label><select id="destinationSelect" disabled><option value=""><?= e(t('nav_15')) ?></option></select><fieldset class="route-preferences"><legend><?= e(t('nav_16')) ?></legend>
 <label><input type="radio" name="route-preference" value="shortest" checked><span><strong><?= e(t('nav_17')) ?></strong><?= e(t('nav_18')) ?></span></label>
 <label><input type="radio" name="route-preference" value="lift"><span><strong><?= e(t('nav_19')) ?></strong><?= e(t('nav_20')) ?></span></label>
@@ -226,6 +246,17 @@ const preview = document.getElementById("preview");
 const status = document.getElementById("status");
 const progressBar = document.getElementById("progressBar");
 
+const cameraInput = document.getElementById("camera-input");
+const cameraPicker = document.getElementById("camera-picker");
+cameraPicker.addEventListener("click", () => cameraInput.click());
+cameraInput.addEventListener("change", () => {
+    if (!cameraInput.files.length || imageInput.disabled) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(cameraInput.files[0]);
+    imageInput.files = transfer.files;
+    imageInput.dispatchEvent(new Event("change"));
+    cameraInput.value = "";
+});
 let previewURL = null;
 let currentNode = null;
 let savedNavigationData = null;
@@ -707,6 +738,7 @@ scanButton.addEventListener("click", async function () {
 
     scanButton.disabled = true;
     imageInput.disabled = true;
+    cameraPicker.disabled = true;
 
     status.textContent = tr("Preparing to identify your location...");
 
@@ -813,6 +845,7 @@ scanButton.addEventListener("click", async function () {
 
         scanButton.disabled = false;
         imageInput.disabled = false;
+        cameraPicker.disabled = false;
     }
 });
 //automatically enable Show Route button depending on wether the current location & destination have been selected
@@ -885,6 +918,9 @@ routeButton.addEventListener("click", () => {
     console.log("Floor route segments:", segments);
 
     displayMultiFloorRoute(segments);
+    if (matchMedia("(max-width:800px)").matches) {
+        requestAnimationFrame(() => document.querySelector(".navigation-map-section").scrollIntoView({block:"start",behavior:"auto"}));
+    }
 
 });
 

@@ -1,0 +1,2873 @@
+/* ==================================================
+   FCNFLS — STUDENT PROFILE
+   Your Campus Identity
+   ================================================== */
+
+
+/* ==================================================
+   01. DESIGN TOKENS
+   ================================================== */
+
+.sp-page {
+    --sp-primary: #FAB61A;
+    --sp-primary-hover: #E5A20D;
+
+    --sp-background: #F5F5F7;
+    --sp-surface: #FFFFFF;
+    --sp-surface-secondary: #F5F5F7;
+
+    --sp-text: #171717;
+    --sp-muted: #737373;
+    --sp-border: #E5E5E7;
+
+    --sp-accent: #FFF3D4;
+    --sp-accent-text: #946500;
+
+    --sp-input: #FAFAFA;
+    --sp-hover: #F0F0F2;
+
+    --sp-success: #15803D;
+    --sp-success-bg: #ECFDF3;
+
+    --sp-danger: #DC2626;
+    --sp-danger-bg: #FEF2F2;
+
+    --sp-shadow: 0 8px 35px rgba(0, 0, 0, .035);
+    --sp-shadow-hover: 0 16px 45px rgba(0, 0, 0, .07);
+
+    --sp-radius: 24px;
+    --sp-radius-small: 12px;
+
+    min-height: 100vh;
+    padding: 112px 0 72px;
+
+    background: var(--sp-background);
+    color: var(--sp-text);
+
+    font-family: "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* ==================================================
+   02. DARK MODE
+   ================================================== */
+
+html.dark .sp-page {
+    --sp-background: #141414;
+    --sp-surface: #1D1D1D;
+    --sp-surface-secondary: #252525;
+
+    --sp-text: #F7F7F7;
+    --sp-muted: #A3A3A3;
+    --sp-border: #353535;
+
+    --sp-accent: #382C12;
+    --sp-accent-text: #FAB61A;
+
+    --sp-input: #242424;
+    --sp-hover: #292929;
+
+    --sp-success: #4ADE80;
+    --sp-success-bg: #153322;
+
+    --sp-danger: #F87171;
+    --sp-danger-bg: #391C1C;
+
+    --sp-shadow: 0 8px 35px rgba(0, 0, 0, .15);
+    --sp-shadow-hover: 0 16px 45px rgba(0, 0, 0, .25);
+}
+
+.sp-page *,
+.sp-page *::before,
+.sp-page *::after {
+    box-sizing: border-box;
+}
+
+.sp-page [hidden] {
+    display: none !important;
+}
+
+.sp-page button,
+.sp-page input {
+    font: inherit;
+}
+
+.sp-page button {
+    cursor: pointer;
+}
+
+.sp-page button:disabled {
+    cursor: not-allowed;
+}
+
+.sp-page a {
+    text-decoration: none;
+}
+
+.sp-page svg {
+    flex-shrink: 0;
+}
+
+.sp-page :where(a, button, input):focus-visible {
+    outline: 2px solid var(--sp-primary);
+    outline-offset: 4px;
+}
+
+.sp-page section[id] {
+    scroll-margin-top: 100px;
+}
+
+
+/* ==================================================
+   03. MAIN CONTAINER
+   ================================================== */
+
+.sp-container {
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+
+/* ==================================================
+   04. BREADCRUMB
+   ================================================== */
+
+.sp-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-bottom: 32px;
+
+    color: var(--sp-muted);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sp-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--sp-muted);
+
+    transition: color .2s ease;
+}
+
+.sp-breadcrumb a:hover {
+    color: var(--sp-accent-text);
+}
+
+.sp-breadcrumb svg {
+    width: 14px;
+    height: 14px;
+}
+
+.sp-breadcrumb>svg {
+    width: 12px;
+    height: 12px;
+    opacity: .55;
+}
+
+.sp-breadcrumb [aria-current="page"] {
+    color: var(--sp-text);
+    font-weight: 600;
+}
+
+
+/* ==================================================
+   05. PAGE INTRODUCTION
+   ================================================== */
+
+.sp-intro {
+    margin-bottom: 36px;
+
+    animation: spFadeUp .65s ease both;
+}
+
+.sp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 15px;
+
+    color: var(--sp-accent-text);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.sp-live-dot {
+    position: relative;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--sp-primary);
+}
+
+.sp-live-dot::after {
+    content: "";
+
+    position: absolute;
+    inset: -4px;
+
+    border: 1px solid var(--sp-primary);
+    border-radius: 50%;
+
+    animation: spLivePulse 2.4s ease-out infinite;
+}
+
+.sp-intro h1 {
+    margin: 0;
+
+    color: var(--sp-text);
+
+    font-size: clamp(40px, 5.5vw, 72px);
+    font-weight: 800;
+
+    line-height: 1.06;
+    letter-spacing: -.065em;
+}
+
+.sp-intro p {
+    margin: 15px 0 0;
+
+    color: var(--sp-muted);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   06. STUDENT IDENTITY CARD
+   ================================================== */
+
+.sp-identity-card {
+    position: relative;
+
+    margin-bottom: 32px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--sp-border);
+    border-radius: 28px;
+
+    background: var(--sp-surface);
+
+    box-shadow: var(--sp-shadow);
+
+    animation: spFadeUp .8s .1s ease both;
+}
+
+
+/* ==================================================
+   07. ANIMATED NAVIGATION COVER
+   ================================================== */
+
+.sp-cover {
+    --sp-mouse-x: 0px;
+    --sp-mouse-y: 0px;
+
+    position: relative;
+
+    height: 240px;
+
+    isolation: isolate;
+    overflow: hidden;
+
+    color: #FAB61A;
+    background: #151515;
+}
+
+.sp-cover-grid {
+    position: absolute;
+    inset: -30px;
+
+    z-index: -1;
+
+    background-image:
+        linear-gradient(rgba(250, 182, 26, .075) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(250, 182, 26, .075) 1px,
+            transparent 1px);
+
+    background-size: 32px 32px;
+
+    transform: translate(var(--sp-mouse-x),
+            var(--sp-mouse-y));
+
+    transition: transform .25s ease-out;
+}
+
+.sp-cover-glow {
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(ellipse at 80% 45%,
+            rgba(250, 182, 26, .14),
+            transparent 48%),
+        linear-gradient(100deg,
+            rgba(0, 0, 0, .4),
+            transparent);
+
+    pointer-events: none;
+}
+
+.sp-cover-label {
+    position: absolute;
+
+    top: 28px;
+    left: 32px;
+
+    z-index: 4;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    color: #FFFFFF;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.sp-cover-label svg {
+    width: 20px;
+    height: 20px;
+
+    color: #FAB61A;
+}
+
+.sp-cover-label>span:last-child {
+    color: rgba(255, 255, 255, .55);
+}
+
+.sp-cover-divider {
+    width: 1px;
+    height: 16px;
+
+    background: rgba(255, 255, 255, .2);
+}
+
+.sp-cover-route {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    transform: translate(calc(var(--sp-mouse-x) * .4),
+            calc(var(--sp-mouse-y) * .4));
+
+    transition: transform .3s ease-out;
+}
+
+.sp-route-background {
+    color: rgba(250, 182, 26, .16);
+}
+
+.sp-route-animated {
+    color: #FAB61A;
+
+    stroke-dasharray: 90 240;
+
+    animation: spRouteTravel 8s linear infinite;
+
+    filter: drop-shadow(0 0 5px rgba(250, 182, 26, .5));
+}
+
+.sp-route-nodes circle {
+    fill: #FAB61A;
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: spNodePulse 3s ease-in-out infinite;
+}
+
+.sp-route-nodes circle:nth-child(2n) {
+    animation-delay: .5s;
+}
+
+.sp-route-nodes circle:nth-child(3n) {
+    animation-delay: 1s;
+}
+
+.sp-cover-location {
+    position: absolute;
+
+    right: 28px;
+    bottom: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: rgba(255, 255, 255, .65);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+}
+
+.sp-cover-location svg {
+    width: 14px;
+    height: 14px;
+
+    color: #FAB61A;
+}
+
+
+/* ==================================================
+   08. NAVIGATION RADAR
+   ================================================== */
+
+.sp-radar {
+    position: absolute;
+
+    top: 50%;
+    right: 9%;
+
+    width: 170px;
+    height: 170px;
+
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+}
+
+.sp-radar-ring {
+    position: absolute;
+
+    border: 1px solid rgba(250, 182, 26, .25);
+    border-radius: 50%;
+}
+
+.sp-radar-ring:nth-child(1) {
+    inset: 0;
+}
+
+.sp-radar-ring:nth-child(2) {
+    inset: 22px;
+}
+
+.sp-radar-ring:nth-child(3) {
+    inset: 44px;
+}
+
+.sp-radar-sweep {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(from 0deg,
+            transparent 0deg,
+            transparent 270deg,
+            rgba(250, 182, 26, .025) 290deg,
+            rgba(250, 182, 26, .22) 360deg);
+
+    animation: spRadarRotate 6s linear infinite;
+}
+
+.sp-radar>svg {
+    position: relative;
+
+    width: 32px;
+    height: 32px;
+
+    color: #FAB61A;
+
+    transform: rotate(-12deg);
+
+    filter: drop-shadow(0 0 12px rgba(250, 182, 26, .4));
+}
+
+
+/* ==================================================
+   09. IDENTITY CARD BODY
+   ================================================== */
+
+.sp-identity-body {
+    position: relative;
+
+    padding: 0 32px 30px;
+}
+
+.sp-identity-main {
+    display: flex;
+    align-items: flex-end;
+
+    gap: 24px;
+
+    padding-bottom: 28px;
+}
+
+.sp-avatar-wrapper {
+    position: relative;
+
+    flex-shrink: 0;
+
+    margin-top: -48px;
+}
+
+.sp-avatar {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 116px;
+    height: 116px;
+
+    overflow: hidden;
+
+    border: 5px solid var(--sp-surface);
+    border-radius: 50%;
+
+    background: #FAB61A;
+    color: #171717;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: -.05em;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.sp-avatar-wrapper:hover .sp-avatar {
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+}
+
+.sp-avatar img,
+.sp-picture-preview img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.sp-avatar-edit {
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    border: 3px solid var(--sp-surface);
+    border-radius: 50%;
+
+    background: #FAB61A;
+    color: #171717;
+
+    transition:
+        transform .2s ease,
+        background .2s ease;
+}
+
+.sp-avatar-edit:hover {
+    transform: scale(1.1);
+
+    background: #FFD064;
+}
+
+.sp-avatar-edit svg {
+    width: 15px;
+    height: 15px;
+}
+
+.sp-identity-details {
+    flex: 1;
+    min-width: 0;
+
+    padding-top: 20px;
+}
+
+.sp-identity-name-row {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.sp-identity-name-row h2 {
+    margin: 0;
+
+    color: var(--sp-text);
+
+    font-size: clamp(21px, 3vw, 30px);
+    font-weight: 750;
+
+    line-height: 1.3;
+    letter-spacing: -.045em;
+
+    overflow-wrap: anywhere;
+}
+
+.sp-identity-badge {
+    width: 22px;
+    height: 22px;
+
+    color: var(--sp-accent-text);
+}
+
+.sp-identity-details>p {
+    margin: 5px 0 0;
+
+    color: var(--sp-muted);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.sp-identity-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.sp-status-tag,
+.sp-course-tag {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 11px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sp-status-tag {
+    color: var(--sp-success);
+    background: var(--sp-success-bg);
+}
+
+.sp-status-tag>span {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.sp-course-tag {
+    color: var(--sp-accent-text);
+    background: var(--sp-accent);
+}
+
+.sp-course-tag svg {
+    width: 13px;
+    height: 13px;
+}
+
+
+/* ==================================================
+   10. STUDENT IDENTITY METADATA
+   ================================================== */
+
+.sp-identity-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid var(--sp-border);
+}
+
+.sp-meta-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.sp-meta-item+.sp-meta-item {
+    padding-left: 24px;
+
+    border-left: 1px solid var(--sp-border);
+}
+
+.sp-meta-item>span {
+    color: var(--sp-muted);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.sp-meta-item strong {
+    color: var(--sp-text);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: -.02em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   11. PROFILE WORKSPACE
+   ================================================== */
+
+.sp-workspace {
+    display: grid;
+
+    grid-template-columns: 260px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 28px;
+}
+
+.sp-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ==================================================
+   12. STICKY SIDEBAR
+   ================================================== */
+
+.sp-sidebar {
+    position: sticky;
+    top: 100px;
+
+    min-width: 0;
+
+    max-height: calc(100dvh - 120px);
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--sp-border) transparent;
+}
+
+.sp-sidebar-inner {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.sp-sidebar-title {
+    padding: 0 12px;
+
+    color: var(--sp-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.sp-section-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.sp-nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    min-height: 46px;
+    padding: 12px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    color: var(--sp-muted);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition:
+        color .2s ease,
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.sp-nav-link>svg:first-child {
+    width: 18px;
+    height: 18px;
+}
+
+.sp-nav-link>span {
+    flex: 1;
+}
+
+.sp-nav-arrow {
+    width: 13px;
+    height: 13px;
+
+    opacity: 0;
+
+    transform: translateX(-4px);
+
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+}
+
+.sp-nav-link:hover {
+    color: var(--sp-text);
+    background: var(--sp-hover);
+}
+
+.sp-nav-link:hover .sp-nav-arrow,
+.sp-nav-link.is-active .sp-nav-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sp-nav-link.is-active {
+    color: var(--sp-accent-text);
+
+    background: var(--sp-accent);
+
+    border-color: rgba(250, 182, 26, .18);
+
+    font-weight: 650;
+}
+
+.sp-nav-link.is-active::before {
+    content: "";
+
+    position: absolute;
+
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+
+    width: 3px;
+
+    border-radius: 4px;
+
+    background: #FAB61A;
+}
+
+
+/* ==================================================
+   13. ACCOUNT SUMMARY
+   ================================================== */
+
+.sp-account-summary {
+    padding: 20px;
+
+    border: 1px solid var(--sp-border);
+    border-radius: 20px;
+
+    background: var(--sp-surface);
+
+    box-shadow: var(--sp-shadow);
+}
+
+.sp-summary-icon {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin-bottom: 13px;
+
+    border-radius: 11px;
+
+    background: var(--sp-accent);
+    color: var(--sp-accent-text);
+}
+
+.sp-summary-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sp-account-summary h3 {
+    margin: 0 0 18px;
+
+    color: var(--sp-text);
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.sp-account-summary dl {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin: 0;
+}
+
+.sp-account-summary dl>div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.sp-account-summary dl>div+div {
+    padding-top: 13px;
+
+    border-top: 1px solid var(--sp-border);
+}
+
+.sp-account-summary dt {
+    color: var(--sp-muted);
+
+    font-size: 11px;
+}
+
+.sp-account-summary dd {
+    margin: 0;
+
+    color: var(--sp-text);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.6;
+}
+
+.sp-account-summary .sp-active-text {
+    color: var(--sp-success);
+}
+
+
+/* ==================================================
+   14. PROFILE PANELS
+   ================================================== */
+
+.sp-panel {
+    position: relative;
+
+    padding: 30px;
+
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius);
+
+    background: var(--sp-surface);
+
+    box-shadow: var(--sp-shadow);
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+
+    animation: spFadeUp .7s .15s ease both;
+}
+
+.sp-panel:hover {
+    box-shadow: var(--sp-shadow-hover);
+}
+
+.sp-panel:target {
+    border-color: rgba(250, 182, 26, .65);
+}
+
+.sp-panel-heading {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 28px;
+}
+
+.sp-panel-heading>div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-panel-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    background: var(--sp-accent);
+    color: var(--sp-accent-text);
+
+    transition: transform .3s ease;
+}
+
+.sp-panel:hover .sp-panel-icon {
+    transform: translateY(-2px);
+}
+
+.sp-panel-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.sp-panel-heading h2 {
+    margin: 0;
+
+    color: var(--sp-text);
+
+    font-size: 19px;
+    font-weight: 700;
+
+    letter-spacing: -.035em;
+    line-height: 1.4;
+}
+
+.sp-panel-heading p {
+    margin: 5px 0 0;
+
+    color: var(--sp-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sp-panel-number {
+    padding-top: 4px;
+
+    color: var(--sp-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: .1em;
+
+    opacity: .65;
+}
+
+
+/* ==================================================
+   15. FORM FIELDS
+   ================================================== */
+
+.sp-form {
+    margin: 0;
+}
+
+.sp-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 20px;
+}
+
+.sp-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.sp-field label {
+    color: var(--sp-text);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sp-field small {
+    color: var(--sp-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.sp-input-wrapper {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 50px;
+    padding: 0 14px;
+
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius-small);
+
+    background: var(--sp-input);
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.sp-input-wrapper>svg {
+    width: 17px;
+    height: 17px;
+
+    color: var(--sp-muted);
+
+    transition: color .2s ease;
+}
+
+.sp-input-wrapper:focus-within {
+    border-color: #FAB61A;
+
+    background: var(--sp-surface);
+
+    box-shadow: 0 0 0 4px rgba(250, 182, 26, .1);
+}
+
+.sp-input-wrapper:focus-within>svg {
+    color: var(--sp-accent-text);
+}
+
+.sp-input-wrapper input,
+html.dark .sp-input-wrapper input {
+    display: block;
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--sp-text);
+
+    outline: none;
+    box-shadow: none;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sp-input-wrapper input:focus-visible {
+    outline: none;
+}
+
+.sp-input-wrapper input::placeholder {
+    color: var(--sp-muted);
+}
+
+.sp-input-wrapper input:read-only {
+    opacity: .65;
+}
+
+.sp-form[aria-busy="true"] {
+    cursor: progress;
+}
+
+
+/* ==================================================
+   16. FORM BUTTONS
+   ================================================== */
+
+.sp-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 24px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--sp-border);
+}
+
+.sp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 43px;
+    padding: 11px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    line-height: 1.5;
+    text-align: center;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease,
+        opacity .2s ease;
+}
+
+.sp-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.sp-button:not(:disabled):active {
+    transform: scale(.97);
+}
+
+.sp-button:disabled {
+    opacity: .45;
+}
+
+.sp-button-primary {
+    color: #171717;
+    background: #FAB61A;
+}
+
+.sp-button-primary:not(:disabled):hover {
+    background: #E5A20D;
+
+    box-shadow: 0 6px 20px rgba(250, 182, 26, .22);
+
+    transform: translateY(-1px);
+}
+
+.sp-button-secondary {
+    border-color: var(--sp-border);
+
+    background: var(--sp-surface);
+    color: var(--sp-text);
+}
+
+.sp-button-secondary:not(:disabled):hover {
+    background: var(--sp-hover);
+
+    border-color: var(--sp-muted);
+}
+
+.sp-button-danger {
+    color: var(--sp-danger);
+    background: var(--sp-danger-bg);
+}
+
+.sp-button-danger:not(:disabled):hover {
+    border-color: var(--sp-danger);
+}
+
+.sp-button.is-loading {
+    pointer-events: none;
+}
+
+.sp-button.is-loading svg {
+    animation: spLoadingSpin .9s linear infinite;
+}
+
+
+/* ==================================================
+   17. PROFILE PICTURE EDITOR
+   ================================================== */
+
+.sp-picture-editor {
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+
+    padding: 24px;
+
+    border: 1px dashed var(--sp-border);
+    border-radius: 18px;
+
+    background: var(--sp-surface-secondary);
+
+    transition:
+        border-color .3s ease,
+        background .3s ease;
+}
+
+.sp-picture-editor:hover {
+    border-color: rgba(250, 182, 26, .7);
+}
+
+.sp-picture-editor.is-dragging {
+    border-color: #FAB61A;
+
+    background: var(--sp-accent);
+}
+
+.sp-picture-preview {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 96px;
+    height: 96px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border: 4px solid var(--sp-surface);
+    border-radius: 50%;
+
+    background: #FAB61A;
+    color: #171717;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    letter-spacing: -.04em;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+}
+
+.sp-picture-controls {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sp-picture-filename {
+    margin: 10px 0 0;
+
+    color: var(--sp-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+#sp-remove-picture-form {
+    margin-top: 12px;
+}
+
+#sp-remove-picture-form .sp-button {
+    min-height: 36px;
+    padding: 8px 12px;
+
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   18. ACADEMIC INFORMATION
+   ================================================== */
+
+.sp-academic-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.sp-academic-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-width: 0;
+    padding: 17px;
+
+    border: 1px solid var(--sp-border);
+    border-radius: 14px;
+
+    background: var(--sp-surface-secondary);
+
+    transition:
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.sp-academic-item:hover {
+    border-color: rgba(250, 182, 26, .4);
+
+    transform: translateY(-2px);
+}
+
+.sp-academic-item>svg:first-child {
+    width: 19px;
+    height: 19px;
+
+    margin-top: 2px;
+
+    color: var(--sp-accent-text);
+}
+
+.sp-academic-item>div {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-academic-item span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--sp-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.sp-academic-item strong {
+    display: block;
+
+    color: var(--sp-text);
+
+    font-size: 12px;
+    font-weight: 650;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.sp-academic-wide {
+    grid-column: 1 / -1;
+}
+
+.sp-readonly-icon {
+    width: 13px;
+    height: 13px;
+
+    margin-top: 4px;
+
+    color: var(--sp-muted);
+
+    opacity: .6;
+}
+
+
+/* ==================================================
+   19. INFORMATION NOTICES
+   ================================================== */
+
+.sp-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 14px 16px;
+
+    border: 1px solid rgba(250, 182, 26, .12);
+    border-radius: 12px;
+
+    background: var(--sp-accent);
+    color: var(--sp-accent-text);
+}
+
+.sp-notice svg {
+    width: 16px;
+    height: 16px;
+
+    margin-top: 2px;
+}
+
+.sp-notice p {
+    margin: 0;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   20. PASSWORD VISIBILITY
+   ================================================== */
+
+.sp-password-toggle {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--sp-muted);
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.sp-password-toggle:hover {
+    background: var(--sp-hover);
+    color: var(--sp-text);
+}
+
+.sp-password-toggle svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ==================================================
+   21. PASSWORD STRENGTH METER
+   ================================================== */
+
+.sp-password-meter {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 5px;
+
+    margin-top: 3px;
+}
+
+.sp-password-meter>span {
+    height: 4px;
+
+    border-radius: 999px;
+
+    background: var(--sp-border);
+
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.sp-password-meter[data-strength="1"]>span:nth-child(1) {
+    background: #EF4444;
+}
+
+.sp-password-meter[data-strength="2"]>span:nth-child(-n+2) {
+    background: #F59E0B;
+}
+
+.sp-password-meter[data-strength="3"]>span:nth-child(-n+3) {
+    background: #84CC16;
+}
+
+.sp-password-meter[data-strength="4"]>span {
+    background: #22C55E;
+}
+
+
+/* ==================================================
+   22. PREFERENCES
+   ================================================== */
+
+.sp-preference-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--sp-border);
+}
+
+.sp-preference-label {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--sp-text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sp-preference-label svg {
+    width: 18px;
+    height: 18px;
+
+    color: var(--sp-muted);
+}
+
+.sp-language-options {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+    padding: 4px;
+
+    border: 1px solid var(--sp-border);
+    border-radius: 11px;
+
+    background: var(--sp-surface-secondary);
+}
+
+.sp-language-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    color: var(--sp-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.sp-language-option:hover {
+    color: var(--sp-text);
+}
+
+.sp-language-option.is-active {
+    background: #FAB61A;
+    color: #171717;
+}
+
+.sp-appearance-row {
+    display: block;
+
+    border-bottom: none;
+}
+
+.sp-appearance-row .sp-preference-label {
+    margin-bottom: 18px;
+}
+
+
+/* ==================================================
+   23. VISUAL THEME SELECTOR
+   ================================================== */
+
+.sp-theme-options {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.sp-theme-option {
+    display: block;
+
+    min-width: 0;
+
+    padding: 9px;
+
+    overflow: hidden;
+
+    border: 2px solid var(--sp-border);
+    border-radius: 15px;
+
+    background: var(--sp-surface);
+    color: var(--sp-text);
+
+    text-align: left;
+
+    transition:
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.sp-theme-option:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--sp-shadow-hover);
+}
+
+.sp-theme-option.is-active,
+.sp-theme-option[aria-pressed="true"] {
+    border-color: #FAB61A;
+
+    box-shadow: 0 0 0 3px rgba(250, 182, 26, .1);
+}
+
+.sp-theme-preview {
+    position: relative;
+
+    height: 112px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--preview-border);
+    border-radius: 9px;
+
+    background: var(--preview-bg);
+}
+
+.sp-theme-light {
+    --preview-bg: #F5F5F7;
+    --preview-surface: #FFFFFF;
+    --preview-border: #E5E5E7;
+    --preview-line: #D4D4D8;
+}
+
+.sp-theme-dark {
+    --preview-bg: #141414;
+    --preview-surface: #252525;
+    --preview-border: #383838;
+    --preview-line: #525252;
+}
+
+.sp-preview-header {
+    position: relative;
+
+    height: 20px;
+
+    border-bottom: 1px solid var(--preview-border);
+
+    background: var(--preview-surface);
+}
+
+.sp-preview-header::before {
+    content: "";
+
+    position: absolute;
+
+    top: 6px;
+    left: 7px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 3px;
+
+    background: #FAB61A;
+}
+
+.sp-preview-header::after {
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+    right: 8px;
+
+    width: 24%;
+    height: 4px;
+
+    border-radius: 4px;
+
+    background: var(--preview-line);
+}
+
+.sp-preview-content {
+    display: flex;
+
+    height: calc(100% - 20px);
+
+    gap: 7px;
+    padding: 8px;
+}
+
+.sp-preview-sidebar {
+    position: relative;
+
+    width: 24%;
+
+    border: 1px solid var(--preview-border);
+    border-radius: 4px;
+
+    background: var(--preview-surface);
+}
+
+.sp-preview-sidebar::before {
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+    left: 5px;
+    right: 5px;
+
+    height: 6px;
+
+    border-radius: 3px;
+
+    background: #FAB61A;
+
+    box-shadow:
+        0 12px 0 var(--preview-line),
+        0 24px 0 var(--preview-line);
+}
+
+.sp-preview-main {
+    display: grid;
+
+    flex: 1;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 6px;
+}
+
+.sp-preview-main>span {
+    position: relative;
+
+    border: 1px solid var(--preview-border);
+    border-radius: 5px;
+
+    background: var(--preview-surface);
+}
+
+.sp-preview-main>span:first-child {
+    grid-column: 1 / -1;
+}
+
+.sp-preview-main>span::after {
+    content: "";
+
+    position: absolute;
+
+    top: 7px;
+    left: 7px;
+
+    width: 45%;
+    height: 4px;
+
+    border-radius: 4px;
+
+    background: var(--preview-line);
+}
+
+.sp-theme-caption {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 13px 3px 4px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sp-theme-caption svg {
+    width: 16px;
+    height: 16px;
+}
+
+.sp-theme-caption .sp-theme-check {
+    margin-left: auto;
+
+    color: var(--sp-accent-text);
+
+    opacity: 0;
+
+    transition: opacity .2s ease;
+}
+
+.sp-theme-option.is-active .sp-theme-check,
+.sp-theme-option[aria-pressed="true"] .sp-theme-check {
+    opacity: 1;
+}
+
+.sp-preference-notice {
+    margin: 0;
+
+    color: var(--sp-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   24. PROFILE END MARK
+   ================================================== */
+
+.sp-end-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 16px 0;
+
+    color: var(--sp-muted);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: .03em;
+}
+
+.sp-end-mark svg {
+    width: 16px;
+    height: 16px;
+
+    color: var(--sp-accent-text);
+}
+
+
+/* ==================================================
+   25. FLOATING TOAST NOTIFICATION
+   ================================================== */
+
+.sp-toast {
+    position: fixed;
+
+    right: 28px;
+    bottom: 28px;
+
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    width: max-content;
+    max-width: min(440px, calc(100vw - 40px));
+
+    padding: 15px;
+
+    border: 1px solid var(--sp-border);
+    border-radius: 16px;
+
+    background: var(--sp-surface);
+    color: var(--sp-text);
+
+    box-shadow: 0 16px 60px rgba(0, 0, 0, .15);
+
+    animation: spToastIn .35s ease both;
+}
+
+.sp-toast-icon {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: var(--sp-success-bg);
+    color: var(--sp-success);
+}
+
+.sp-toast-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.sp-toast[data-type="error"] .sp-toast-icon {
+    background: var(--sp-danger-bg);
+    color: var(--sp-danger);
+}
+
+.sp-toast[data-type="info"] .sp-toast-icon {
+    background: var(--sp-accent);
+    color: var(--sp-accent-text);
+}
+
+.sp-toast>p {
+    flex: 1;
+
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.6;
+}
+
+.sp-toast>button {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--sp-muted);
+}
+
+.sp-toast>button:hover {
+    background: var(--sp-hover);
+    color: var(--sp-text);
+}
+
+.sp-toast>button svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ==================================================
+   26. ANIMATION KEYFRAMES
+   ================================================== */
+
+@keyframes spFadeUp {
+    from {
+        opacity: 0;
+
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes spLivePulse {
+    0% {
+        opacity: .8;
+
+        transform: scale(.7);
+    }
+
+    75%,
+    100% {
+        opacity: 0;
+
+        transform: scale(1.8);
+    }
+}
+
+@keyframes spRouteTravel {
+    from {
+        stroke-dashoffset: 330;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes spNodePulse {
+
+    0%,
+    100% {
+        opacity: .65;
+
+        transform: scale(.85);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform: scale(1.2);
+    }
+}
+
+@keyframes spRadarRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spLoadingSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spToastIn {
+    from {
+        opacity: 0;
+
+        transform: translateY(18px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==================================================
+   27. DESKTOP RESPONSIVE
+   ================================================== */
+
+@media (min-width: 1440px) {
+
+    .sp-container {
+        max-width: 1320px;
+    }
+
+    .sp-workspace {
+        grid-template-columns: 280px minmax(0, 1fr);
+
+        gap: 32px;
+    }
+
+    .sp-panel {
+        padding: 34px;
+    }
+
+    .sp-cover {
+        height: 260px;
+    }
+}
+
+
+/* ==================================================
+   28. TABLET RESPONSIVE
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    .sp-container {
+        padding: 0 30px;
+    }
+
+    .sp-workspace {
+        grid-template-columns: 220px minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .sp-panel {
+        padding: 24px;
+    }
+
+    .sp-academic-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sp-preference-row:not(.sp-appearance-row) {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 14px;
+    }
+}
+
+
+/* ==================================================
+   29. SMALL TABLET RESPONSIVE
+   ================================================== */
+
+@media (max-width: 800px) {
+
+    .sp-page {
+        padding-top: 100px;
+    }
+
+    .sp-container {
+        padding: 0 24px;
+    }
+
+    .sp-workspace {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .sp-sidebar {
+        position: sticky;
+        top: 76px;
+
+        z-index: 20;
+
+        max-height: none;
+
+        padding: 10px 0;
+
+        overflow: visible;
+
+        background: var(--sp-background);
+    }
+
+    .sp-sidebar-inner {
+        display: block;
+    }
+
+    .sp-sidebar-title,
+    .sp-account-summary {
+        display: none;
+    }
+
+    .sp-section-nav {
+        flex-direction: row;
+
+        gap: 7px;
+
+        padding: 2px 0 6px;
+
+        overflow-x: auto;
+
+        scrollbar-width: thin;
+    }
+
+    .sp-nav-link {
+        flex-shrink: 0;
+
+        min-height: 40px;
+
+        padding: 10px 14px;
+
+        border-color: var(--sp-border);
+        border-radius: 999px;
+
+        background: var(--sp-surface);
+
+        white-space: nowrap;
+    }
+
+    .sp-nav-link.is-active::before,
+    .sp-nav-arrow {
+        display: none;
+    }
+
+    .sp-nav-link>svg:first-child {
+        width: 15px;
+        height: 15px;
+    }
+
+    .sp-page section[id] {
+        scroll-margin-top: 150px;
+    }
+
+    .sp-cover {
+        height: 200px;
+    }
+
+    .sp-radar {
+        right: 6%;
+
+        width: 140px;
+        height: 140px;
+    }
+
+    .sp-academic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sp-preference-row:not(.sp-appearance-row) {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+
+/* ==================================================
+   30. MOBILE RESPONSIVE
+   ================================================== */
+
+@media (max-width: 540px) {
+
+    .sp-page {
+        padding: 98px 0 40px;
+    }
+
+    .sp-container {
+        padding: 0 16px;
+    }
+
+    .sp-breadcrumb {
+        gap: 7px;
+
+        margin-bottom: 26px;
+
+        font-size: 10px;
+    }
+
+    .sp-intro {
+        margin-bottom: 26px;
+    }
+
+    .sp-intro h1 {
+        font-size: clamp(36px, 10vw, 48px);
+    }
+
+    .sp-intro p {
+        margin-top: 10px;
+
+        font-size: 13px;
+    }
+
+    .sp-eyebrow {
+        font-size: 9px;
+
+        letter-spacing: .12em;
+    }
+
+    .sp-identity-card {
+        margin-bottom: 16px;
+
+        border-radius: 21px;
+    }
+
+    .sp-cover {
+        height: 165px;
+    }
+
+    .sp-cover-label {
+        top: 20px;
+        left: 18px;
+
+        gap: 7px;
+
+        font-size: 8px;
+
+        letter-spacing: .07em;
+    }
+
+    .sp-cover-label svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .sp-cover-location {
+        right: 16px;
+        bottom: 14px;
+
+        font-size: 8px;
+    }
+
+    .sp-radar {
+        right: 7%;
+
+        width: 100px;
+        height: 100px;
+    }
+
+    .sp-radar-ring:nth-child(2) {
+        inset: 14px;
+    }
+
+    .sp-radar-ring:nth-child(3) {
+        inset: 28px;
+    }
+
+    .sp-radar>svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .sp-identity-body {
+        padding: 0 20px 23px;
+    }
+
+    .sp-identity-main {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 13px;
+
+        padding-bottom: 22px;
+    }
+
+    .sp-avatar-wrapper {
+        margin-top: -43px;
+    }
+
+    .sp-avatar {
+        width: 92px;
+        height: 92px;
+
+        border-width: 4px;
+
+        font-size: 29px;
+    }
+
+    .sp-avatar-edit {
+        width: 30px;
+        height: 30px;
+    }
+
+    .sp-avatar-edit svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .sp-identity-details {
+        width: 100%;
+
+        padding-top: 0;
+    }
+
+    .sp-identity-name-row h2 {
+        font-size: 22px;
+    }
+
+    .sp-identity-badge {
+        width: 18px;
+        height: 18px;
+    }
+
+    .sp-identity-meta {
+        grid-template-columns: 1.5fr 1fr 1fr;
+
+        gap: 10px;
+
+        padding-top: 18px;
+    }
+
+    .sp-meta-item+.sp-meta-item {
+        padding-left: 10px;
+    }
+
+    .sp-meta-item>span {
+        font-size: 8px;
+
+        letter-spacing: .03em;
+    }
+
+    .sp-meta-item strong {
+        font-size: 12px;
+    }
+
+    .sp-sidebar {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .sp-nav-link {
+        min-height: 38px;
+
+        padding: 9px 12px;
+
+        font-size: 11px;
+    }
+
+    .sp-content {
+        gap: 16px;
+    }
+
+    .sp-panel {
+        padding: 20px;
+
+        border-radius: 20px;
+    }
+
+    .sp-panel-heading {
+        gap: 12px;
+
+        margin-bottom: 23px;
+    }
+
+    .sp-panel-icon {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 12px;
+    }
+
+    .sp-panel-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .sp-panel-heading h2 {
+        font-size: 16px;
+    }
+
+    .sp-panel-heading p {
+        font-size: 11px;
+    }
+
+    .sp-panel-number {
+        font-size: 10px;
+    }
+
+    .sp-input-wrapper {
+        min-height: 50px;
+    }
+
+    .sp-input-wrapper input,
+    html.dark .sp-input-wrapper input {
+        font-size: 16px;
+    }
+
+    .sp-form-actions {
+        gap: 8px;
+
+        margin-top: 20px;
+        padding-top: 18px;
+    }
+
+    .sp-form-actions .sp-button {
+        flex: 1 1 130px;
+
+        min-height: 44px;
+
+        padding: 11px 13px;
+    }
+
+    .sp-picture-editor {
+        gap: 15px;
+
+        padding: 16px;
+    }
+
+    .sp-picture-preview {
+        width: 72px;
+        height: 72px;
+
+        font-size: 24px;
+    }
+
+    .sp-picture-controls .sp-button {
+        padding: 9px 12px;
+
+        font-size: 11px;
+    }
+
+    .sp-academic-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sp-academic-item {
+        padding: 15px;
+    }
+
+    .sp-preference-row:not(.sp-appearance-row) {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .sp-language-options {
+        display: flex;
+
+        width: 100%;
+    }
+
+    .sp-language-option {
+        flex: 1;
+
+        padding: 8px 10px;
+    }
+
+    .sp-theme-options {
+        gap: 9px;
+    }
+
+    .sp-theme-option {
+        padding: 6px;
+    }
+
+    .sp-theme-preview {
+        height: 90px;
+    }
+
+    .sp-theme-caption {
+        gap: 5px;
+
+        padding: 10px 2px 4px;
+
+        font-size: 10px;
+    }
+
+    .sp-theme-caption svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .sp-toast {
+        right: 16px;
+        bottom: 16px;
+
+        width: calc(100% - 32px);
+        max-width: none;
+    }
+}
+
+
+/* ==================================================
+   31. EXTRA SMALL MOBILE
+   ================================================== */
+
+@media (max-width: 360px) {
+
+    .sp-container {
+        padding: 0 12px;
+    }
+
+    .sp-panel {
+        padding: 16px;
+    }
+
+    .sp-panel-number {
+        display: none;
+    }
+
+    .sp-picture-editor {
+        flex-direction: column;
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .sp-picture-controls {
+        width: 100%;
+    }
+
+    .sp-cover-label {
+        letter-spacing: 0;
+    }
+
+    .sp-theme-caption {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ==================================================
+   32. REDUCED MOTION ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sp-page *,
+    .sp-page *::before,
+    .sp-page *::after {
+        animation: none !important;
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    .sp-cover-grid,
+    .sp-cover-route {
+        transform: none !important;
+    }
+
+    .sp-route-animated {
+        stroke-dashoffset: 0;
+    }
+
+    .sp-radar-sweep {
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   STUDENT PROFILE - JAVASCRIPT STATES
+   ========================================== */
+
+.sp-page [hidden] {
+    display: none !important;
+}
+
+/* Loading button */
+
+.sp-button.is-loading {
+    position: relative;
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.sp-button.is-loading>svg {
+    display: none;
+}
+
+.sp-button.is-loading::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: sp-button-spin 0.7s linear infinite;
+}
+
+@keyframes sp-button-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Drag and drop */
+
+.sp-picture-editor {
+    transition:
+        background-color 0.2s ease,
+        outline-color 0.2s ease;
+}
+
+.sp-picture-editor.is-dragging {
+    outline: 2px dashed #FAB61A;
+    outline-offset: 8px;
+    border-radius: 16px;
+    background-color: rgba(250, 182, 26, 0.06);
+}
+
+.sp-picture-editor.has-selection .sp-picture-preview {
+    box-shadow: 0 0 0 3px #FAB61A;
+}
+
+/* Toast notification states */
+
+.sp-toast.is-success .sp-toast-icon {
+    color: #16A34A;
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.sp-toast.is-error .sp-toast-icon {
+    color: #DC2626;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.sp-toast.is-warning .sp-toast-icon {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.dark .sp-toast.is-success .sp-toast-icon {
+    color: #4ADE80;
+}
+
+.dark .sp-toast.is-error .sp-toast-icon {
+    color: #F87171;
+}
+
+.dark .sp-toast.is-warning .sp-toast-icon {
+    color: #FBBF24;
+}
+
+/* Password meter */
+
+.sp-password-meter span {
+    transition: background-color 0.25s ease;
+}
+
+/* Interactive cover */
+
+.sp-cover-glow,
+.sp-cover-route {
+    transition: translate 0.35s ease-out;
+}
+
+/* Selected theme */
+
+.sp-theme-option.is-active {
+    border-color: #FAB61A;
+    box-shadow: 0 0 0 1px #FAB61A;
+}
+
+.sp-theme-option:not(.is-active) .sp-theme-check {
+    opacity: 0;
+}
+
+.sp-theme-option.is-active .sp-theme-check {
+    opacity: 1;
+    color: #FAB61A;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sp-cover-glow,
+    .sp-cover-route,
+    .sp-password-meter span,
+    .sp-picture-editor {
+        transition: none !important;
+    }
+
+}

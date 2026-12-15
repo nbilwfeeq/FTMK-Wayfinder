@@ -1,15 +1,5 @@
 <?php
 
-/*if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}*/
-
-$_SESSION['navigation_token'] ??= bin2hex(random_bytes(32));
-$floor = filter_var($_GET['floor'] ?? '1', FILTER_VALIDATE_INT);
-
-if (!in_array($floor, [1, 2, 3, 4], true)) {
-    $floor = 1;
-}
 require_once dirname(__DIR__, 2) . '/admin/includes/init.php';
 if (session_status() === PHP_SESSION_NONE) session_start();
 $floor = filter_var($_GET['floor'] ?? '1', FILTER_VALIDATE_INT);
@@ -37,17 +27,9 @@ if (preg_match(
     http_response_code(500);
     exit('Unsupported SVG content.');
 }
+$adminPageTitle = at('road');
 require dirname(__DIR__, 2) . '/admin/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FCNFLS Wayfinder Studio</title>
-    <!-- FCNFLS Favicon -->
-    <link rel="icon" type="image/png" href="../../assets/images/branding/favicon.png">
-    <link rel="apple-touch-icon" href="../../assets/images/branding/favicon.png">
 <style>
 * {
     box-sizing: border-box;
@@ -58,7 +40,7 @@ body {
     color: #f5f5f5;
     font-family: Arial, sans-serif;
 }
-main {
+.route-editor-main {
     max-width: 1500px;
     margin: auto;
     padding: 22px;
@@ -206,7 +188,7 @@ hr {
 }
 
 :root{color-scheme:dark;--gold:#f4c44e;--panel:#202b25;--muted:#b8c8bb;--border:#39483e}
-body{background:#131b17;color:#f5f5ef;font-family:system-ui,Arial,sans-serif}main{max-width:1600px;padding:24px}h1{font-size:28px}p{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}.studio-header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}.studio-header p{margin:5px 0}.floor-tag{border:1px solid var(--border);padding:10px 16px;border-radius:8px;font-size:13px}.layout{grid-template-columns:minmax(0,1fr) 320px;gap:18px}.workspace,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;min-width:0}.toolbar{margin:0;gap:6px}.tool-group{display:flex;flex-wrap:wrap;gap:6px}.tool-group button{flex:1;white-space:nowrap}.tool-caption{font-size:11px;color:var(--muted);letter-spacing:.1em;margin:0 0 8px;text-transform:uppercase}.toolbar button,button,select,input{background:#29382f;border-color:#46594b;border-radius:8px}button:hover{background:#3a4d40}button.active,#save-graph{background:var(--gold);color:#172019;border-color:var(--gold);font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.guide{margin:14px 0;padding:12px 14px;border-left:3px solid var(--gold);background:#17231c;border-radius:0 8px 8px 0}.guide strong{display:block;color:var(--gold);font-size:13px}.guide p{margin:5px 0;font-size:13px;color:#f5f5ef}.map-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.map-bar h2{font-size:16px;margin:0}.zoom-tools{display:flex;gap:6px;align-items:center}.zoom-tools button{padding:7px 12px}#viewport{height:clamp(400px,65vh,780px);min-height:0;cursor:default;border-radius:10px}.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.panel h2{font-size:18px}.panel h3{font-size:14px;margin:0 0 8px}.panel label{color:var(--muted)}.panel input,.panel select{min-width:0}.panel hr{border-color:var(--border)}#selection-info{background:#17231c;padding:12px;border-radius:8px;line-height:1.6}.status{color:var(--gold)}#counts{margin:0;font-size:12px;color:var(--muted)}details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:13px}.danger-tool{color:#ffb7bf}.small{line-height:1.6}.save-note{font-size:12px;color:var(--muted)}@media(max-width:900px){main{padding:12px}.layout{grid-template-columns:1fr}#viewport{height:55vh;min-height:300px}.studio-header{margin-bottom:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+body{background:#131b17;color:#f5f5ef;font-family:system-ui,Arial,sans-serif}.route-editor-main{max-width:1600px;padding:24px}h1{font-size:28px}p{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}.studio-header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}.studio-header p{margin:5px 0}.floor-tag{border:1px solid var(--border);padding:10px 16px;border-radius:8px;font-size:13px}.layout{grid-template-columns:minmax(0,1fr) 320px;gap:18px}.workspace,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;min-width:0}.toolbar{margin:0;gap:6px}.tool-group{display:flex;flex-wrap:wrap;gap:6px}.tool-group button{flex:1;white-space:nowrap}.tool-caption{font-size:11px;color:var(--muted);letter-spacing:.1em;margin:0 0 8px;text-transform:uppercase}.toolbar button,button,select,input{background:#29382f;border-color:#46594b;border-radius:8px}button:hover{background:#3a4d40}button.active,#save-graph{background:var(--gold);color:#172019;border-color:var(--gold);font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.guide{margin:14px 0;padding:12px 14px;border-left:3px solid var(--gold);background:#17231c;border-radius:0 8px 8px 0}.guide strong{display:block;color:var(--gold);font-size:13px}.guide p{margin:5px 0;font-size:13px;color:#f5f5ef}.map-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}.map-bar h2{font-size:16px;margin:0}.zoom-tools{display:flex;gap:6px;align-items:center}.zoom-tools button{padding:7px 12px}#viewport{height:clamp(400px,65vh,780px);min-height:0;cursor:default;border-radius:10px}.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.panel h2{font-size:18px}.panel h3{font-size:14px;margin:0 0 8px}.panel label{color:var(--muted)}.panel input,.panel select{min-width:0}.panel hr{border-color:var(--border)}#selection-info{background:#17231c;padding:12px;border-radius:8px;line-height:1.6}.status{color:var(--gold)}#counts{margin:0;font-size:12px;color:var(--muted)}details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:13px}.danger-tool{color:#ffb7bf}.small{line-height:1.6}.save-note{font-size:12px;color:var(--muted)}@media(max-width:900px){.route-editor-main{padding:12px}.layout{grid-template-columns:1fr}#viewport{height:55vh;min-height:300px}.studio-header{margin-bottom:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 #graph-overlay .node:hover .node-halo,#graph-overlay .node:focus-visible .node-halo{stroke:#594000;stroke-width:2;opacity:1} #graph-overlay .node:focus-visible{outline:none}
 .node-label{pointer-events:none}.node-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0;color:#c3d0c5;font-size:13px}.node-tools select{padding:6px}.node-tools input{max-width:240px}.node-tools button{padding:7px 12px}
@@ -215,70 +197,72 @@ body{background:#131b17;color:#f5f5ef;font-family:system-ui,Arial,sans-serif}mai
 :root{color-scheme:light;--gold:#ffb719;--panel:#fff;--muted:#68717d;--border:#e1e1e5;--ink:#15171a}
 body{background:#f3f3f5;color:var(--ink);font-family:Arial,system-ui,sans-serif;font-size:14px}
 .admin-bar{background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:20px 3%;gap:12px;min-height:76px}.breadcrumbs{display:flex;align-items:center;gap:14px;color:var(--muted)}.breadcrumbs strong{color:var(--ink)}.admin-brand{font-size:12px;font-weight:700;color:#986000;letter-spacing:.08em}
-main{max-width:none;padding:32px 2.85%}.studio-header{margin-bottom:28px}.studio-header h1{font-size:36px;letter-spacing:-1.3px;margin:12px 0}.eyebrow{color:#986000;letter-spacing:.15em}.floor-tag{background:white;color:var(--ink);border-radius:12px}.layout{grid-template-columns:minmax(0,1fr) 320px;gap:16px}.workspace,.panel{background:white;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:none}.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.summary-card{background:white;border:1px solid var(--border);border-radius:20px;padding:24px}.summary-icon{width:44px;height:44px;border-radius:14px;background:#fff0cc;color:#986000;display:grid;place-items:center;margin-bottom:18px}.summary-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.summary-card p{margin:0 0 8px}.summary-card strong{font-size:34px;line-height:1.2;color:var(--ink)}
+.route-editor-main{max-width:none;padding:32px 2.85%}.studio-header{margin-bottom:28px}.studio-header h1{font-size:36px;letter-spacing:-1.3px;margin:12px 0}.eyebrow{color:#986000;letter-spacing:.15em}.floor-tag{background:white;color:var(--ink);border-radius:12px}.layout{grid-template-columns:minmax(0,1fr) 320px;gap:16px}.workspace,.panel{background:white;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:none}.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.summary-card{background:white;border:1px solid var(--border);border-radius:20px;padding:24px}.summary-icon{width:44px;height:44px;border-radius:14px;background:#fff0cc;color:#986000;display:grid;place-items:center;margin-bottom:18px}.summary-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.summary-card p{margin:0 0 8px}.summary-card strong{font-size:34px;line-height:1.2;color:var(--ink)}
 button,select,input,.toolbar button{background:white;color:var(--ink);border:1px solid var(--border);border-radius:11px;padding:12px;font-size:13px}button:hover{background:#f5f5f7}button.active,#save-graph{background:var(--gold);border-color:var(--gold);color:#171717;font-weight:600}button.active:hover,#save-graph:hover{background:#efa900}.danger-tool{color:#b42318}.guide{background:#fff8e7;border-left-color:var(--gold);margin:18px 0}.guide strong,.status{color:#875600}.guide p{color:#51432c}.tool-caption{color:var(--muted);font-weight:600}.map-bar{margin:18px 0 12px}.map-bar h2{font-size:17px}#viewport{border:1px solid var(--border);border-radius:12px;background:#f6f4ef}.node-tools{color:var(--muted)}.node-tools input{flex:1;min-width:120px}.legend{color:var(--muted)}.legend span[style]{color:#986000!important}.panel h2{font-size:21px;margin-top:8px}.panel label{color:#505762}.panel h3{color:var(--ink)}#selection-info{background:#f5f5f7;color:var(--ink);border:1px solid var(--border)}.panel hr{border-color:var(--border)}#node-tooltip{background:#fff;color:var(--ink);border-color:var(--border);box-shadow:0 6px 24px #0002}#node-tooltip strong{color:#875600}#node-tooltip span{color:var(--muted)}.save-note,summary{color:var(--muted)}
-@media(max-width:1000px){.layout{grid-template-columns:1fr}.workspace,.panel{padding:16px}}@media(max-width:600px){main{padding:20px 12px}.studio-header h1{font-size:28px}.summary-grid{gap:8px}.summary-card{padding:12px;border-radius:12px}.summary-card strong{font-size:25px}.summary-card p{font-size:12px}.summary-icon{width:34px;height:34px;margin-bottom:10px}.admin-bar{padding:16px 12px}.admin-brand{font-size:10px}.tool-group button{white-space:normal}}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.workspace,.panel{padding:16px}}@media(max-width:600px){.route-editor-main{padding:20px 12px}.studio-header h1{font-size:28px}.summary-grid{gap:8px}.summary-card{padding:12px;border-radius:12px}.summary-card strong{font-size:25px}.summary-card p{font-size:12px}.summary-icon{width:34px;height:34px;margin-bottom:10px}.admin-bar{padding:16px 12px}.admin-brand{font-size:10px}.tool-group button{white-space:normal}}
 
 </style>
-</head>
-<body>
-<!--<header class="admin-bar"><nav class="breadcrumbs" aria-label="Breadcrumb"><span>Admin</span><span aria-hidden="true">›</span><strong>Routes</strong></nav><span class="admin-brand">FCNFLS · MANAGEMENT</span></header>-->
-<main>
-<header class="studio-header"><div><div class="eyebrow">FCNFLS · MANAGEMENT</div><h1>Route Management</h1><p>Manage navigation points, connections and indoor walking routes.</p></div><div class="floor-tag">LEVEL <?= sprintf("%02d", $floor) ?> · Navigation graph</div></header>
- <section class="summary-grid" aria-label="Navigation summary"><div class="summary-card"><div class="summary-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8 16 16 8"/></svg></div><p>Navigation Points</p><strong id="summary-nodes">0</strong></div><div class="summary-card"><div class="summary-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 10 11 15 15 21 5"/><circle cx="4" cy="17" r="2"/><circle cx="21" cy="5" r="2"/></svg></div><p>Total Connections</p><strong id="summary-edges">0</strong></div><div class="summary-card"><div class="summary-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></div><p>Current Floor</p><strong id="summary-floor"><?= sprintf("%02d", $floor) ?></strong></div></section>
+
+<!--<header class="admin-bar"><nav class="breadcrumbs" aria-label="Breadcrumb"><span>Admin</span><span aria-hidden="true">›</span><strong>Routes</strong></nav><span class="admin-brand"><?= e($language === 'ms' ? 'FCNFLS · PENGURUSAN' : 'FCNFLS · MANAGEMENT') ?></span></header>-->
+<div class="route-editor-main">
+<header class="studio-header"><div><div class="eyebrow"><?= e($language === 'ms' ? 'FCNFLS · PENGURUSAN' : 'FCNFLS · MANAGEMENT') ?></div><h1><?= e($language === 'ms' ? 'Pengurusan Laluan' : 'Route Management') ?></h1><p><?= e($language === 'ms' ? 'Urus titik navigasi, sambungan dan laluan berjalan dalam bangunan.' : 'Manage navigation points, connections and indoor walking routes.') ?></p></div><div class="floor-tag"><?= e($language === 'ms' ? 'ARAS' : 'LEVEL') ?> <?= sprintf("%02d", $floor) ?> · <?= e($language === 'ms' ? 'Graf navigasi' : 'Navigation graph') ?></div></header>
+ <section class="summary-grid" aria-label="<?= e($language === 'ms' ? 'Ringkasan navigasi' : 'Navigation summary') ?>"><div class="summary-card"><div class="summary-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8 16 16 8"/></svg></div><p><?= e($language === 'ms' ? 'Titik Navigasi' : 'Navigation Points') ?></p><strong id="summary-nodes">0</strong></div><div class="summary-card"><div class="summary-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 10 11 15 15 21 5"/><circle cx="4" cy="17" r="2"/><circle cx="21" cy="5" r="2"/></svg></div><p><?= e($language === 'ms' ? 'Jumlah Sambungan' : 'Total Connections') ?></p><strong id="summary-edges">0</strong></div><div class="summary-card"><div class="summary-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></div><p><?= e($language === 'ms' ? 'Aras Semasa' : 'Current Floor') ?></p><strong id="summary-floor"><?= sprintf("%02d", $floor) ?></strong></div></section>
 <div class="layout">
-<section class="workspace" aria-label="Map editing workspace">
+<section class="workspace" aria-label="<?= e($language === 'ms' ? 'Ruang penyuntingan peta' : 'Map editing workspace') ?>">
 
 <!--floor selection-->
 <div class="map-bar">
-    <label for="floor-select">Select floor</label>
+    <label for="floor-select"><?= e($language === 'ms' ? 'Pilih aras' : 'Select floor') ?></label>
 
     <select id="floor-select">
         <option value="1" <?= $floor === 1 ? 'selected' : '' ?>>
-            Level 1
+            <?= e($language === 'ms' ? 'Aras 1' : 'Level 1') ?>
         </option>
 
         <option value="2" <?= $floor === 2 ? 'selected' : '' ?>>
-            Level 2
+            <?= e($language === 'ms' ? 'Aras 2' : 'Level 2') ?>
         </option>
 
         <option value="3" <?= $floor === 3 ? 'selected' : '' ?>>
-            Level 3
+            <?= e($language === 'ms' ? 'Aras 3' : 'Level 3') ?>
         </option>
 
         <option value="4" <?= $floor === 4 ? 'selected' : '' ?>>
-            Level 4
+            <?= e($language === 'ms' ? 'Aras 4' : 'Level 4') ?>
         </option>
     </select>
 </div>
 
-<p class="tool-caption">Editing tools</p>
+<p class="tool-caption"><?= e($language === 'ms' ? 'Alat penyuntingan' : 'Editing tools') ?></p>
 <div class="tool-group toolbar">
-<button id="mode-select" class="active">1 · Select / Edit</button>
-<button id="mode-add">2 · Add point</button>
-<button id="mode-connect">3 · Connect points</button>
-<button id="mode-route">4 · Test route</button>
-<button id="mode-delete" class="danger-tool">Delete</button>
+<button id="mode-select" class="active"><?= e($language === 'ms' ? '1 · Pilih / Edit' : '1 · Select / Edit') ?></button>
+<button id="mode-add"><?= e($language === 'ms' ? '2 · Tambah titik' : '2 · Add point') ?></button>
+<button id="mode-connect"><?= e($language === 'ms' ? '3 · Sambung titik' : '3 · Connect points') ?></button>
+<button id="mode-route"><?= e($language === 'ms' ? '4 · Uji laluan' : '4 · Test route') ?></button>
+<button id="mode-delete" class="danger-tool"><?= e($language === 'ms' ? 'Padam' : 'Delete') ?></button>
 </div>
-<div class="guide"><strong id="mode-guide">Select / Edit</strong><p id="status" class="status" role="status" aria-live="polite">Loading navigation graph…</p></div>
-<div class="map-bar"><div><h2>Floor plan</h2><p id="counts">0 nodes · 0 edges</p></div><div class="zoom-tools"><button id="zoom-out" aria-label="Zoom out">−</button><strong id="zoom-label">100%</strong><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-reset">Overview</button></div></div>
+<div class="guide"><strong id="mode-guide"><?= e($language === 'ms' ? 'Pilih / Edit' : 'Select / Edit') ?></strong><p id="status" class="status" role="status" aria-live="polite"><?= e($language === 'ms' ? 'Memuatkan graf navigasi…' : 'Loading navigation graph…') ?></p></div>
+<div class="map-bar"><div><h2><?= e($language === 'ms' ? 'Pelan aras' : 'Floor plan') ?></h2><p id="counts"><?= e($language === 'ms' ? '0 titik · 0 sambungan' : '0 nodes · 0 edges') ?></p></div><div class="zoom-tools"><button id="zoom-out" aria-label="<?= e($language === 'ms' ? 'Zum keluar' : 'Zoom out') ?>">−</button><strong id="zoom-label">100%</strong><button id="zoom-in" aria-label="<?= e($language === 'ms' ? 'Zum masuk' : 'Zoom in') ?>">+</button><button id="zoom-reset"><?= e($language === 'ms' ? 'Gambaran keseluruhan' : 'Overview') ?></button></div></div>
 <div id="viewport"><div id="map-content"><?= $svgMarkup ?><svg id="graph-overlay"></svg></div></div>
-<div class="node-tools"><label for="label-mode">Map labels</label><select id="label-mode"><option value="selected">Tooltip only</option><option value="ids">Point numbers</option><option value="names">Room names</option></select><label for="point-search">Find point</label><input id="point-search" placeholder="Room name or point ID" type="search"><button id="find-point" type="button">Find</button></div><div class="legend"><span><i style="background:#ffb719;box-shadow:0 0 0 3px #ffb71944"></i>Corridor / junction</span><span style="color:#ffb719">&#9679; Room pin</span><span>Stair pin: steps icon</span><span>Lift pin: lift icon</span><span style="color:#ffb719">&#9477; Dashed connection / test route</span></div>
-<p class="small">Scroll to zoom. Use Select / Edit to move a point. Connect only points joined by a walkable corridor.</p>
+<div class="node-tools"><label for="label-mode"><?= e($language === 'ms' ? 'Label peta' : 'Map labels') ?></label><select id="label-mode"><option value="selected"><?= e($language === 'ms' ? 'Petua alat sahaja' : 'Tooltip only') ?></option><option value="ids"><?= e($language === 'ms' ? 'Nombor titik' : 'Point numbers') ?></option><option value="names"><?= e($language === 'ms' ? 'Nama bilik' : 'Room names') ?></option></select><label for="point-search"><?= e($language === 'ms' ? 'Cari titik' : 'Find point') ?></label><input id="point-search" placeholder="<?= e($language === 'ms' ? 'Nama bilik atau ID titik' : 'Room name or point ID') ?>" type="search"><button id="find-point" type="button"><?= e($language === 'ms' ? 'Cari' : 'Find') ?></button></div><div class="legend"><span><i style="background:#ffb719;box-shadow:0 0 0 3px #ffb71944"></i><?= e($language === 'ms' ? 'Koridor / persimpangan' : 'Corridor / junction') ?></span><span style="color:#ffb719">&#9679; Room pin</span><span><?= e($language === 'ms' ? 'Penanda tangga: ikon tangga' : 'Stair pin: steps icon') ?></span><span><?= e($language === 'ms' ? 'Penanda lif: ikon lif' : 'Lift pin: lift icon') ?></span><span style="color:#ffb719">&#9477; Dashed connection / test route</span></div>
+<p class="small"><?= e($language === 'ms' ? 'Tatal untuk zum. Gunakan Pilih / Edit untuk mengalih titik. Sambungkan hanya titik yang dihubungkan oleh koridor yang boleh dilalui.' : 'Scroll to zoom. Use Select / Edit to move a point. Connect only points joined by a walkable corridor.') ?></p>
 </section>
-<aside class="panel"><div class="eyebrow">POINT INSPECTOR</div><h2>Point properties</h2><p class="small" id="inspector-help">Select an existing point to edit its properties.</p>
-<label for="node-type">Point type</label><select id="node-type"><option value="corridor">Corridor / Junction</option><option value="door">Room Entrance</option><option value="stairs">Stairs Entrance</option><option value="lift">Lift Entrance</option></select>
-<label for="node-name">Point name</label><input id="node-name" placeholder="e.g. Makmal Multimedia">
-<label for="facility-id">Linked SVG ID (optional)</label><select id="facility-id"><option value="">None</option></select>
-<h3 style="margin-top:18px">Selected point</h3><p id="selection-info" class="small">No node selected.</p><button id="update-node" disabled>Update selected point</button>
-<hr><h3>Save your work</h3><button id="save-graph" disabled>Save navigation graph</button><p class="save-note">Save changes to make them available to the navigation system.</p>
-<details><summary>Import / export backup</summary><button id="export-json">Export JSON</button><button id="import-json">Import JSON</button><input type="file" id="file-input" accept=".json,application/json"></details>
+<aside class="panel"><div class="eyebrow"><?= e($language === 'ms' ? 'PEMERIKSA TITIK' : 'POINT INSPECTOR') ?></div><h2><?= e($language === 'ms' ? 'Ciri-ciri titik' : 'Point properties') ?></h2><p class="small" id="inspector-help"><?= e($language === 'ms' ? 'Pilih titik sedia ada untuk menyunting cirinya.' : 'Select an existing point to edit its properties.') ?></p>
+<label for="node-type"><?= e($language === 'ms' ? 'Jenis titik' : 'Point type') ?></label><select id="node-type"><option value="corridor"><?= e($language === 'ms' ? 'Koridor / Persimpangan' : 'Corridor / Junction') ?></option><option value="door"><?= e($language === 'ms' ? 'Pintu Masuk Bilik' : 'Room Entrance') ?></option><option value="stairs"><?= e($language === 'ms' ? 'Pintu Masuk Tangga' : 'Stairs Entrance') ?></option><option value="lift"><?= e($language === 'ms' ? 'Pintu Masuk Lif' : 'Lift Entrance') ?></option></select>
+<label for="node-name"><?= e($language === 'ms' ? 'Nama titik' : 'Point name') ?></label><input id="node-name" placeholder="<?= e($language === 'ms' ? 'cth. Makmal Multimedia' : 'e.g. Makmal Multimedia') ?>">
+<label for="facility-id"><?= e($language === 'ms' ? 'ID SVG terpaut (pilihan)' : 'Linked SVG ID (optional)') ?></label><select id="facility-id"><option value=""><?= e($language === 'ms' ? 'Tiada' : 'None') ?></option></select>
+<h3 style="margin-top:18px"><?= e($language === 'ms' ? 'Titik dipilih' : 'Selected point') ?></h3><p id="selection-info" class="small"><?= e($language === 'ms' ? 'Tiada titik dipilih.' : 'No node selected.') ?></p><button id="update-node" disabled><?= e($language === 'ms' ? 'Kemas kini titik dipilih' : 'Update selected point') ?></button>
+<hr><h3><?= e($language === 'ms' ? 'Simpan kerja anda' : 'Save your work') ?></h3><button id="save-graph" disabled><?= e($language === 'ms' ? 'Simpan graf navigasi' : 'Save navigation graph') ?></button><p class="save-note"><?= e($language === 'ms' ? 'Simpan perubahan supaya tersedia dalam sistem navigasi.' : 'Save changes to make them available to the navigation system.') ?></p>
+<details><summary><?= e($language === 'ms' ? 'Import / eksport sandaran' : 'Import / export backup') ?></summary><button id="export-json"><?= e($language === 'ms' ? 'Eksport JSON' : 'Export JSON') ?></button><button id="import-json"><?= e($language === 'ms' ? 'Import JSON' : 'Import JSON') ?></button><input type="file" id="file-input" accept=".json,application/json"></details>
 </aside></div>
-</main>
+</div>
 <div id="node-tooltip" role="tooltip" hidden><strong></strong><span></span></div>
 <script>
 (() => {
     "use strict";
+    const isBM = <?= json_encode($language === 'ms') ?>;
+    const dictionary = {"FCNFLS · MANAGEMENT": "FCNFLS · PENGURUSAN", "Route Management": "Pengurusan Laluan", "Manage navigation points, connections and indoor walking routes.": "Urus titik navigasi, sambungan dan laluan berjalan dalam bangunan.", "Navigation graph": "Graf navigasi", "Navigation Points": "Titik Navigasi", "Total Connections": "Jumlah Sambungan", "Current Floor": "Aras Semasa", "Select floor": "Pilih aras", "Editing tools": "Alat penyuntingan", "1 · Select / Edit": "1 · Pilih / Edit", "2 · Add point": "2 · Tambah titik", "3 · Connect points": "3 · Sambung titik", "4 · Test route": "4 · Uji laluan", "Delete": "Padam", "Select / Edit": "Pilih / Edit", "Loading navigation graph…": "Memuatkan graf navigasi…", "Floor plan": "Pelan aras", "0 nodes · 0 edges": "0 titik · 0 sambungan", "Overview": "Gambaran keseluruhan", "Map labels": "Label peta", "Tooltip only": "Petua alat sahaja", "Point numbers": "Nombor titik", "Room names": "Nama bilik", "Find point": "Cari titik", "Find": "Cari", "Corridor / junction": "Koridor / persimpangan", "Room pin": "Penanda bilik", "Stair pin: steps icon": "Penanda tangga: ikon tangga", "Lift pin: lift icon": "Penanda lif: ikon lif", "Dashed connection / test route": "Sambungan putus-putus / laluan ujian", "Scroll to zoom. Use Select / Edit to move a point. Connect only points joined by a walkable corridor.": "Tatal untuk zum. Gunakan Pilih / Edit untuk mengalih titik. Sambungkan hanya titik yang dihubungkan oleh koridor yang boleh dilalui.", "POINT INSPECTOR": "PEMERIKSA TITIK", "Point properties": "Ciri-ciri titik", "Select an existing point to edit its properties.": "Pilih titik sedia ada untuk menyunting cirinya.", "Point type": "Jenis titik", "Corridor / Junction": "Koridor / Persimpangan", "Room Entrance": "Pintu Masuk Bilik", "Stairs Entrance": "Pintu Masuk Tangga", "Lift Entrance": "Pintu Masuk Lif", "Point name": "Nama titik", "Linked SVG ID (optional)": "ID SVG terpaut (pilihan)", "None": "Tiada", "Selected point": "Titik dipilih", "No node selected.": "Tiada titik dipilih.", "Update selected point": "Kemas kini titik dipilih", "Save your work": "Simpan kerja anda", "Save navigation graph": "Simpan graf navigasi", "Save changes to make them available to the navigation system.": "Simpan perubahan supaya tersedia dalam sistem navigasi.", "Import / export backup": "Import / eksport sandaran", "Export JSON": "Eksport JSON", "Import JSON": "Import JSON", "Room name or point ID": "Nama bilik atau ID titik", "e.g. Makmal Multimedia": "cth. Makmal Multimedia", "Zoom out": "Zum keluar", "Zoom in": "Zum masuk", "Navigation summary": "Ringkasan navigasi", "Map editing workspace": "Ruang penyuntingan peta", "Level 1": "Aras 1", "Level 2": "Aras 2", "Level 3": "Aras 3", "Level 4": "Aras 4", "SVG requires a valid viewBox with positive width and height.": "SVG memerlukan viewBox yang sah.", "Add a point": "Tambah titik", "Connect two points": "Sambung dua titik", "Delete a point or connection": "Padam titik atau sambungan", "Test a walking route": "Uji laluan berjalan", "Choose a type and name, then click a walkable position on the map.": "Pilih jenis dan nama, kemudian klik lokasi yang boleh dilalui pada peta.", "Select an existing point to inspect or edit its properties.": "Pilih titik sedia ada untuk memeriksa atau menyunting cirinya.", "Ready to add a point.": "Sedia untuk menambah titik.", "Choose point properties, then click the map where the point belongs.": "Pilih ciri titik, kemudian klik lokasi titik pada peta.", "Step 1 of 2: select the first point on the map.": "Langkah 1 daripada 2: pilih titik pertama pada peta.", "Click or drag a node to edit it.": "Klik atau seret titik untuk menyuntingnya.", "Click a node or connection to delete.": "Klik titik atau sambungan untuk memadamnya.", "Step 1 of 2: select the starting point.": "Langkah 1 daripada 2: pilih titik permulaan.", "Unnamed point": "Titik tanpa nama", "Please select a node first.": "Sila pilih titik dahulu.", "Selected node not found.": "Titik dipilih tidak ditemui.", "Choose two different nodes.": "Pilih dua titik berbeza.", "Connection already exists.": "Sambungan sudah wujud.", "Delete this point and all its connections?": "Padam titik ini dan semua sambungannya?", "No connected route found.": "Tiada laluan bersambung ditemui.", "Enter a room name or point ID.": "Masukkan nama bilik atau ID titik.", "Several points match. Enter a more specific name or point ID.": "Beberapa titik sepadan. Masukkan nama atau ID yang lebih khusus.", "No matching point found.": "Tiada titik sepadan ditemui.", "Selected ": "Dipilih ", "Delete this connection?": "Padam sambungan ini?", "Click inside the SVG map area.": "Klik dalam kawasan peta SVG.", "Navigation JSON exported.": "JSON navigasi dieksport.", "Invalid navigation JSON.": "JSON navigasi tidak sah.", "Navigation JSON does not match SVG viewBox.": "JSON navigasi tidak sepadan dengan viewBox SVG.", "Invalid navigation nodes.": "Titik navigasi tidak sah.", "Invalid navigation connections.": "Sambungan navigasi tidak sah.", "Navigation graph loaded.": "Graf navigasi dimuatkan.", "Leave this floor without saving changes?": "Tinggalkan aras ini tanpa menyimpan perubahan?", "Load failed": "Gagal memuatkan", "No saved graph yet. Add nodes and save.": "Tiada graf tersimpan. Tambah titik dan simpan.", "Load failed: ": "Gagal memuatkan: ", ". Reload before saving.": ". Muat semula sebelum menyimpan.", "Save this graph to the server?": "Simpan graf ini ke pelayan?", "Save failed: ": "Gagal menyimpan: ", "Save failed": "Gagal menyimpan", "Replace the current workspace with this backup? Save afterward to publish it.": "Gantikan ruang kerja dengan sandaran ini? Simpan selepas itu untuk menerbitkannya."};
+    const tr = text => isBM ? (dictionary[text] || text) : text;
     const FLOOR = <?= json_encode($floor) ?>;
     const SVG_NS = "http://www.w3.org/2000/svg";
     const viewport = document.getElementById("viewport");
@@ -306,7 +290,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
     // ==========================================
     const vb = svg.viewBox.baseVal;
     if (!vb.width || !vb.height) {
-        status.textContent = "SVG requires a valid viewBox with positive width and height.";
+        status.textContent = tr("SVG requires a valid viewBox with positive width and height.");
         return;
     }
     const bounds = {
@@ -434,10 +418,10 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
 
     function setMode(newMode) {
         mode = newMode;
-        document.getElementById("mode-guide").textContent = ({add:"Add a point",connect:"Connect two points",select:"Select / Edit",delete:"Delete a point or connection",route:"Test a walking route"})[mode];
-        document.getElementById("inspector-help").textContent = mode === "add" ? "Choose a type and name, then click a walkable position on the map." : "Select an existing point to inspect or edit its properties.";
+        document.getElementById("mode-guide").textContent = ({add:tr("Add a point"),connect:tr("Connect two points"),select:tr("Select / Edit"),delete:tr("Delete a point or connection"),route:tr("Test a walking route")})[mode];
+        document.getElementById("inspector-help").textContent = mode === "add" ? tr("Choose a type and name, then click a walkable position on the map.") : tr("Select an existing point to inspect or edit its properties.");
         viewport.style.cursor = mode === "add" ? "crosshair" : "default";
-        if (mode === "add") { selectedId = null; nameInput.value = ""; facilityInput.value = ""; selectionInfo.textContent = "Ready to add a point."; }
+        if (mode === "add") { selectedId = null; nameInput.value = ""; facilityInput.value = ""; selectionInfo.textContent = tr("Ready to add a point."); }
 
         pendingId = null;
         routeStartId = null;
@@ -451,11 +435,11 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
             }
         );
         const messages = {
-            add: "Choose point properties, then click the map where the point belongs.",
-            connect: "Step 1 of 2: select the first point on the map.",
-            select: "Click or drag a node to edit it.",
-            delete: "Click a node or connection to delete.",
-            route: "Step 1 of 2: select the starting point."
+            add: tr("Choose point properties, then click the map where the point belongs."),
+            connect: tr("Step 1 of 2: select the first point on the map."),
+            select: tr("Click or drag a node to edit it."),
+            delete: tr("Click a node or connection to delete."),
+            route: tr("Step 1 of 2: select the starting point.")
         };
         status.textContent = messages[mode];
         draw();
@@ -482,7 +466,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         nodes.push(node);
         resetRoute();
         selectNode(node.id);
-        status.textContent = `Added ${node.label || node.id}. Choose properties for the next point, or connect points.`;
+        status.textContent = (isBM ? `Titik ${node.label || node.id} ditambah. Pilih ciri titik seterusnya atau sambungkan titik.` : `Added ${node.label || node.id}. Choose properties for the next point, or connect points.`);
         nameInput.value = "";
         facilityInput.value = "";
         draw();
@@ -498,7 +482,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         nameInput.value = node.label || "";
         facilityInput.value = node.svg_id || "";
         selectionInfo.textContent =
-            `${node.label || "Unnamed point"} | ID: ${node.id} | ` +
+            `${node.label || tr("Unnamed point")} | ID: ${node.id} | ` +
             `X: ${node.x} | ` +
             `Y: ${node.y} | ` +
             `Type: ${node.type}` +
@@ -517,14 +501,14 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
 
         // Check selected node
         if (!selectedId) {
-            alert("Please select a node first.");
+            alert(tr("Please select a node first."));
             return;
         }
 
         const node = nodeById(selectedId);
 
         if (!node) {
-            alert("Selected node not found.");
+            alert(tr("Selected node not found."));
             return;
         }
 
@@ -549,7 +533,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         console.log("Updated node:", node);
 
         status.textContent =
-            `Updated ${node.id}. Please save the graph.`;
+            (isBM ? `${node.id} dikemas kini. Sila simpan graf.` : `Updated ${node.id}. Please save the graph.`);
 
         //alert("Node successfully updated!");
         document.getElementById("save-graph").click();
@@ -561,12 +545,12 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
     function connectNodes(a, b) {
         if (a === b) {
             status.textContent =
-                "Choose two different nodes.";
+                tr("Choose two different nodes.");
             return;
         }
         if (edgeExists(a, b)) {
             status.textContent =
-                "Connection already exists.";
+                tr("Connection already exists.");
             return;
         }
         edges.push({
@@ -575,7 +559,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         });
         resetRoute();
         status.textContent =
-            `Connection added: ${a} ↔ ${b}. Select another first point or save your work.`;
+            (isBM ? `Sambungan ditambah: ${a} ↔ ${b}. Pilih titik pertama lain atau simpan kerja.` : `Connection added: ${a} ↔ ${b}. Select another first point or save your work.`);
         draw();
     }
     // ==========================================
@@ -592,12 +576,12 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         if (selectedId === id) {
             selectedId = null;
             selectionInfo.textContent =
-                "No node selected.";
+                tr("No node selected.");
         }
         pendingId = null;
         resetRoute();
         status.textContent =
-            `Deleted ${id}`;
+            (isBM ? `${id} dipadam` : `Deleted ${id}`);
         draw();
     }
     function deleteEdge(edge) {
@@ -606,7 +590,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         );
         resetRoute();
         status.textContent =
-            `Deleted connection ${edge.from} - ${edge.to}`;
+            (isBM ? `Sambungan ${edge.from} - ${edge.to} dipadam` : `Deleted connection ${edge.from} - ${edge.to}`);
         draw();
     }
     // ==========================================
@@ -686,14 +670,14 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
     function handleNodeClick(id) {
         
         if (mode === "delete") {
-            if (confirm("Delete this point and all its connections?")) deleteNode(id);
+            if (confirm(tr("Delete this point and all its connections?"))) deleteNode(id);
             return;
         }
         if (mode === "connect") {
             if (!pendingId) {
                 pendingId = id;
                 status.textContent =
-                    `Step 2 of 2: ${nodeById(id)?.label || id} selected. Click the next connected point.`;
+                    (isBM ? `Langkah 2 daripada 2: ${nodeById(id)?.label || id} dipilih. Klik titik sambungan seterusnya.` : `Step 2 of 2: ${nodeById(id)?.label || id} selected. Click the next connected point.`);
             } else {
                 connectNodes(pendingId, id);
                 pendingId = null;
@@ -706,7 +690,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                 routeStartId = id;
                 routePath = [];
                 status.textContent =
-                    `Step 2 of 2: ${nodeById(id)?.label || id} selected. Click the destination.`;
+                    (isBM ? `Langkah 2 daripada 2: ${nodeById(id)?.label || id} dipilih. Klik destinasi.` : `Step 2 of 2: ${nodeById(id)?.label || id} selected. Click the destination.`);
             } else {
                 const start = routeStartId;
                 routePath = shortestPath(
@@ -714,8 +698,8 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                     id
                 );
                 status.textContent = routePath.length
-                    ? `Route found through ${routePath.length} points. Follow the gold line to verify the path.`
-                    : "No connected route found.";
+                    ? (isBM ? `Laluan melalui ${routePath.length} titik ditemui. Ikuti garisan emas untuk menyemak laluan.` : `Route found through ${routePath.length} points. Follow the gold line to verify the path.`)
+                    : tr("No connected route found.");
                 routeStartId = null;
             }
             draw();
@@ -730,22 +714,22 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
     labelMode.addEventListener("change", draw);
     function findPoint() {
         const query = document.getElementById("point-search").value.trim().toLowerCase();
-        if (!query) { status.textContent = "Enter a room name or point ID."; return; }
+        if (!query) { status.textContent = tr("Enter a room name or point ID."); return; }
         const exact = nodes.filter(n => n.id.toLowerCase() === query || n.label.toLowerCase() === query);
         const matches = exact.length ? exact : nodes.filter(n => n.label.toLowerCase().includes(query));
-        if (matches.length !== 1) { status.textContent = matches.length ? "Several points match. Enter a more specific name or point ID." : "No matching point found."; return; }
+        if (matches.length !== 1) { status.textContent = matches.length ? tr("Several points match. Enter a more specific name or point ID.") : tr("No matching point found."); return; }
         setMode("select"); selectNode(matches[0].id);
         const matrix = overlay.getScreenCTM();
         if (matrix) { const pt = overlay.createSVGPoint(); pt.x=matches[0].x; pt.y=matches[0].y; const screen=pt.matrixTransform(matrix); const box=viewport.getBoundingClientRect(); offsetX += box.left + box.width/2-screen.x; offsetY += box.top + box.height/2-screen.y; renderView(); }
-        status.textContent = "Selected " + (matches[0].label || matches[0].id);
+        status.textContent = tr("Selected ") + (matches[0].label || matches[0].id);
     }
     document.getElementById("find-point").addEventListener("click", findPoint);
     document.getElementById("point-search").addEventListener("keydown", e => { if(e.key === "Enter") findPoint(); });
     const nodeTooltip = document.getElementById("node-tooltip");
     function hideTooltip() { nodeTooltip.hidden = true; }
     function showTooltip(node, circle) {
-        const names = {corridor:"Corridor / Junction",door:"Room Entrance",stairs:"Stairs Entrance",lift:"Lift Entrance"};
-        nodeTooltip.querySelector("strong").textContent = node.label || "Unnamed point";
+        const names = {corridor:tr("Corridor / Junction"),door:tr("Room Entrance"),stairs:tr("Stairs Entrance"),lift:tr("Lift Entrance")};
+        nodeTooltip.querySelector("strong").textContent = node.label || tr("Unnamed point");
         nodeTooltip.querySelector("span").textContent = node.id + " · " + (names[node.type] || node.type);
         nodeTooltip.hidden = false;
         const rect = circle.getBoundingClientRect();
@@ -814,7 +798,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                 });
                 hit.addEventListener("click", event => {
                     event.stopPropagation();
-                    if (confirm("Delete this connection?")) deleteEdge(edge);
+                    if (confirm(tr("Delete this connection?"))) deleteEdge(edge);
                 });
                 overlay.append(hit);
             }
@@ -947,8 +931,8 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                     selectNode(node.id);
                     if (!moved) { const fresh = [...overlay.querySelectorAll(".node")].find(el => el.dataset.pointId === node.id); if (fresh) showTooltip(node, fresh); }
                     status.textContent = moved
-                        ? `Moved ${node.id}`
-                        : `Selected ${node.id}`;
+                        ? (isBM ? `${node.id} dialihkan` : `Moved ${node.id}`)
+                        : (isBM ? `${node.id} dipilih` : `Selected ${node.id}`);
                 }
                 circle.addEventListener(
                     "pointermove",
@@ -1005,7 +989,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
             }
         });
         counts.textContent =
-            `${nodes.length} nodes · ${edges.length} edges`;
+            (isBM ? `${nodes.length} titik · ${edges.length} sambungan` : `${nodes.length} nodes · ${edges.length} edges`);
         document.getElementById("summary-nodes").textContent = nodes.length;
         document.getElementById("summary-edges").textContent = edges.length;
     }
@@ -1025,7 +1009,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
             event.clientX,
             event.clientY
         );
-        if (!insideMap(point)) { status.textContent = "Click inside the SVG map area."; return; }
+        if (!insideMap(point)) { status.textContent = tr("Click inside the SVG map area."); return; }
         addNode(point);
     });
     // ==========================================
@@ -1125,7 +1109,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                 URL.revokeObjectURL(url);
             }, 1000);
             status.textContent =
-                "Navigation JSON exported.";
+                tr("Navigation JSON exported.");
         });
     // ==========================================
     // 16. IMPORT JSON
@@ -1138,7 +1122,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                 !Array.isArray(imported.viewBox) ||
                 imported.viewBox.length !== 4
             ) {
-                throw new Error("Invalid navigation JSON.");
+                throw new Error(tr("Invalid navigation JSON."));
             }
             const expectedViewBox = [
                 bounds.x,
@@ -1153,7 +1137,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                 ) > 0.01
             )) {
                 throw new Error(
-                    "Navigation JSON does not match SVG viewBox."
+                    tr("Navigation JSON does not match SVG viewBox.")
                 );
             }
             const allowedTypes = new Set([
@@ -1190,7 +1174,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                 )
             ) {
                 throw new Error(
-                    "Invalid navigation nodes."
+                    tr("Invalid navigation nodes.")
                 );
             }
             const importedEdges = imported.edges.map(edge => ({
@@ -1203,7 +1187,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
                 edge.from === edge.to
             )) {
                 throw new Error(
-                    "Invalid navigation connections."
+                    tr("Invalid navigation connections.")
                 );
             }
             nodes = importedNodes;
@@ -1218,9 +1202,9 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
             pendingId = null;
             resetRoute();
             selectionInfo.textContent =
-                "No node selected.";
+                tr("No node selected.");
             status.textContent =
-                "Navigation graph loaded.";
+                tr("Navigation graph loaded.");
             draw();
     }
     const saveButton = document.getElementById("save-graph");
@@ -1231,7 +1215,7 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         return savedSnapshot !== null && JSON.stringify(graphData()) !== savedSnapshot;
     }
     floorSelect.addEventListener("change", () => {
-        if (saving || (hasChanges() && !confirm("Leave this floor without saving changes?"))) {
+        if (saving || (hasChanges() && !confirm(tr("Leave this floor without saving changes?")))) {
             floorSelect.value = String(FLOOR);
             return;
         }
@@ -1252,18 +1236,18 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
         try {
             const response = await fetch(endpoint, {cache: "no-store"});
             const result = await response.json();
-            if (!response.ok) throw new Error(result.error || "Load failed");
+            if (!response.ok) throw new Error(result.error || tr("Load failed"));
             if (result.graph) applyGraph(result.graph);
-            else status.textContent = "No saved graph yet. Add nodes and save.";
+            else status.textContent = tr("No saved graph yet. Add nodes and save.");
             savedSnapshot = JSON.stringify(graphData());
             saveButton.disabled = false;
         } catch (error) {
-            status.textContent = "Load failed: " + error.message + ". Reload before saving.";
+            status.textContent = tr("Load failed: ") + error.message + tr(". Reload before saving.");
         }
     }
     saveButton.addEventListener("click", async () => {
         console.log("Data being saved:", graphData());
-        if (!confirm("Save this graph to the server?")) return;
+        if (!confirm(tr("Save this graph to the server?"))) return;
         saveButton.disabled = true;
         saving = true;
         floorSelect.disabled = true;
@@ -1272,11 +1256,11 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
             const response = await fetch(endpoint, {method: "POST", headers: {"Content-Type": "application/json", "X-Navigation-Token": <?= json_encode($_SESSION['navigation_token']) ?>}, body: payload});
             const result = await response.json();
         if (!response.ok) {
-            alert("Save failed: " + (result.error || response.status));
-            throw new Error(result.error || "Save failed");
+            alert(tr("Save failed: ") + (result.error || response.status));
+            throw new Error(result.error || tr("Save failed"));
         }            savedSnapshot = payload;
-            status.textContent = `Level ${FLOOR} navigation graph saved to server.`;
-        } catch (error) { status.textContent = "Save failed: " + error.message; }
+            status.textContent = (isBM ? `Graf navigasi Aras ${FLOOR} disimpan ke pelayan.` : `Level ${FLOOR} navigation graph saved to server.`);
+        } catch (error) { status.textContent = tr("Save failed: ") + error.message; }
         finally { saving = false; floorSelect.disabled = false; saveButton.disabled = false; }
     });
     const fileInput =
@@ -1292,10 +1276,10 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
             const imported = JSON.parse(
                 await file.text()
             );
-            if (confirm("Replace the current workspace with this backup? Save afterward to publish it.")) applyGraph(imported);
+            if (confirm(tr("Replace the current workspace with this backup? Save afterward to publish it."))) applyGraph(imported);
         } catch (error) {
             status.textContent =
-                `Import failed: ${error.message}`;
+                (isBM ? `Gagal mengimport: ${error.message}` : `Import failed: ${error.message}`);
         }
         fileInput.value = "";
     });
@@ -1312,5 +1296,4 @@ button,select,input,.toolbar button{background:white;color:var(--ink);border:1px
     );
 })();
 </script>
-</body>
-</html>
+<?php require dirname(__DIR__, 2) . '/admin/includes/footer.php'; ?>

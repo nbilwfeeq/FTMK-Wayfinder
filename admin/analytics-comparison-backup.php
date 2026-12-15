@@ -360,7 +360,7 @@ if ($exportFormat !== '') {
         $error !== null
     ) {
         http_response_code(400);
-        exit('Invalid comparison configuration.');
+        exit(($language === 'ms' ? 'Konfigurasi perbandingan tidak sah.' : 'Invalid comparison configuration.'));
     }
 
     require_once __DIR__
@@ -369,37 +369,37 @@ if ($exportFormat !== '') {
     // REPORT METADATA
 
     $metadata = [
-        'Dataset' => cx($filters['dataset']),
+        ($language === 'ms' ? 'Set Data' : 'Dataset') => cx($filters['dataset']),
 
-        'Data Source' => $result['source'] === 'demo'
-            ? 'DEMO - Simulated Data'
-            : 'Live Database',
+        ($language === 'ms' ? 'Sumber Data' : 'Data Source') => $result['source'] === 'demo'
+            ? ($language === 'ms' ? 'DEMO - Data Simulasi' : 'DEMO - Simulated Data')
+            : ($language === 'ms' ? 'Pangkalan Data Sebenar' : 'Live Database'),
 
-        'Current Period' =>
+        ($language === 'ms' ? 'Tempoh Semasa' : 'Current Period') =>
             $result['current_start']
-            . ' to '
+            . ($language === 'ms' ? ' hingga ' : ' to ')
             . $result['current_end'],
 
-        'Comparison Period' =>
+        ($language === 'ms' ? 'Tempoh Perbandingan' : 'Comparison Period') =>
             $result['previous_start']
-            . ' to '
+            . ($language === 'ms' ? ' hingga ' : ' to ')
             . $result['previous_end'],
 
-        'Group By' => cx($filters['group']),
+        ($language === 'ms' ? 'Kumpul Mengikut' : 'Group By') => cx($filters['group']),
 
-        'Displayed Groups' => count($rows)
+        ($language === 'ms' ? 'Kumpulan Dipaparkan' : 'Displayed Groups') => count($rows)
     ];
 
     // TABLE HEADERS
 
     $headers = [
-        'Group',
-        'Current Date',
-        'Comparison Date',
-        'Current Total',
-        'Comparison Total',
-        'Difference',
-        'Growth (%)'
+        ($language === 'ms' ? 'Kumpulan' : 'Group'),
+        ($language === 'ms' ? 'Tarikh Semasa' : 'Current Date'),
+        ($language === 'ms' ? 'Tarikh Perbandingan' : 'Comparison Date'),
+        ($language === 'ms' ? 'Jumlah Semasa' : 'Current Total'),
+        ($language === 'ms' ? 'Jumlah Perbandingan' : 'Comparison Total'),
+        ($language === 'ms' ? 'Perbezaan' : 'Difference'),
+        ($language === 'ms' ? 'Perubahan (%)' : 'Growth (%)')
     ];
 
     $exportRows = [];
@@ -414,7 +414,7 @@ if ($exportFormat !== '') {
             $row['previous'],
             $row['difference'],
             $row['growth'] === null
-                ? 'N/A'
+                ? ($language === 'ms' ? 'Tiada' : 'N/A')
                 : round((float) $row['growth'], 2)
         ];
     }
@@ -425,12 +425,12 @@ if ($exportFormat !== '') {
 
         $headers = array_merge(
             [
-                'Dataset',
-                'Source',
-                'Current Start',
-                'Current End',
-                'Comparison Start',
-                'Comparison End'
+                ($language === 'ms' ? 'Set Data' : 'Dataset'),
+                ($language === 'ms' ? 'Sumber' : 'Source'),
+                ($language === 'ms' ? 'Mula Tempoh Semasa' : 'Current Start'),
+                ($language === 'ms' ? 'Akhir Tempoh Semasa' : 'Current End'),
+                ($language === 'ms' ? 'Mula Tempoh Perbandingan' : 'Comparison Start'),
+                ($language === 'ms' ? 'Akhir Tempoh Perbandingan' : 'Comparison End')
             ],
             $headers
         );
@@ -469,7 +469,7 @@ if ($exportFormat !== '') {
     ReportExportService::download(
         $exportFormat,
         $filename,
-        'FCNFLS Period Comparison Report',
+        ($language === 'ms' ? 'Laporan Perbandingan Tempoh FCNFLS' : 'FCNFLS Period Comparison Report'),
         $metadata,
         $headers,
         $exportRows
@@ -620,7 +620,7 @@ require __DIR__ . '/includes/header.php';
                                 : 'Export PDF' ?>
                         </span>
 
-                        <small>PDF Document (.pdf)</small>
+                        <small><?= $language === 'ms' ? 'Dokumen PDF (.pdf)' : 'PDF Document (.pdf)' ?></small>
 
                     </div>
 
@@ -645,7 +645,7 @@ require __DIR__ . '/includes/header.php';
                                 : 'Export CSV' ?>
                         </span>
 
-                        <small>CSV File (.csv)</small>
+                        <small><?= $language === 'ms' ? 'Fail CSV (.csv)' : 'CSV File (.csv)' ?></small>
 
                     </div>
 
@@ -1107,7 +1107,7 @@ require __DIR__ . '/includes/header.php';
                         >
                             <?= $limit === 0
                                 ? e(cx('all'))
-                                : 'Top ' . $limit ?>
+                                : ($language === 'ms' ? 'Teratas ' : 'Top ') . $limit ?>
                         </option>
 
                     <?php endforeach; ?>

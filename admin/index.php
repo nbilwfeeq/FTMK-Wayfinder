@@ -423,7 +423,7 @@ require __DIR__ . '/includes/header.php';
 
         <p class="admin-eyebrow">
 
-            FCNFLS · <?= e(at('workspace')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('workspace')) ?>
 
         </p>
 
@@ -515,7 +515,7 @@ require __DIR__ . '/includes/header.php';
 ======================================= -->
 
 <section
-    class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+    class="admin-dashboard-kpis grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
 >
 
     <?php foreach ($statistics as $stat): ?>

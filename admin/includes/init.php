@@ -74,7 +74,7 @@ $adminTranslations = [
             'Local development mode. Authentication is not yet integrated.',
 
         'coming_soon' => 'Module under development.',
-        'footer_text' => 'FCNFLS Administration System',
+        'footer_text' => APP_NAME . ' Administration System',
         'toggle_theme' => 'Toggle colour theme',
         'toggle_sidebar' => 'Toggle sidebar',
 
@@ -137,7 +137,7 @@ $adminTranslations = [
             'Mod pembangunan tempatan. Pengesahan pengguna belum diintegrasikan.',
 
         'coming_soon' => 'Modul sedang dibangunkan.',
-        'footer_text' => 'Sistem Pentadbiran FCNFLS',
+        'footer_text' => 'Sistem Pentadbiran ' . APP_NAME,
         'toggle_theme' => 'Tukar tema warna',
         'toggle_sidebar' => 'Tukar paparan menu',
 

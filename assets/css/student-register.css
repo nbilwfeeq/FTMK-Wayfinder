@@ -352,3 +352,33 @@
         font-size: 11px;
     }
 }
+
+/* FTMK Wayfinder - Phase 4B mobile refinements */
+
+@media (max-width: 760px) {
+    .student-login-header { box-sizing: border-box; width: 100%; padding: 14px 12px; gap: 8px; flex-wrap: wrap; }
+    .student-brand { min-width: 0; gap: 8px; }
+    .student-brand-text { min-width: 0; overflow-wrap: anywhere; }
+    .student-brand-text strong { font-size: 14px; }
+    .student-brand-text span { font-size: 9px; }
+    .student-logo { max-width: 48px; height: auto; }
+    .student-header-actions { flex-shrink: 0; gap: 6px; }
+    .student-icon-button, .student-language a { min-height: 44px; }
+    .student-login-container, .student-login-panel, .student-form-wrapper { box-sizing: border-box; min-width: 0; width: 100%; }
+    .student-input-wrapper { min-width: 0; }
+    .student-input-wrapper input { box-sizing: border-box; min-width: 0; max-width: 100%; font-size: 16px; }
+    .student-password-toggle { min-width: 44px; min-height: 44px; }
+    .student-submit { min-height: 48px; white-space: normal; }
+    .student-feedback, .student-register-link, .student-login-footer { overflow-wrap: anywhere; }
+    .student-login-footer { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 760px) {
+    .register-main { padding: 12px; }
+    .register-panel { padding: 24px 18px; }
+    .register-container { grid-template-columns: minmax(0, 1fr); }
+    .register-form-wrapper .student-field { margin-bottom: 16px; }
+    .register-select-wrapper select, .register-readonly input { font-size: 16px; }
+    .register-section-heading { margin-bottom: 16px; }
+    .register-hint, .register-error-list { overflow-wrap: anywhere; }
+}

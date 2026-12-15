@@ -63,8 +63,8 @@ $profileTranslations = [
     ],
 
     'personal_description' => [
-        'Manage how your identity appears across FCNFLS.',
-        'Urus cara identiti anda dipaparkan dalam FCNFLS.'
+        'Manage how your identity appears across ' . APP_NAME . '.',
+        'Urus cara identiti anda dipaparkan dalam ' . APP_NAME . '.'
     ],
 
     'academic_information' => [
@@ -93,8 +93,8 @@ $profileTranslations = [
     ],
 
     'preferences_description' => [
-        'Personalise your FCNFLS experience.',
-        'Peribadikan pengalaman FCNFLS anda.'
+        'Personalise your ' . APP_NAME . ' experience.',
+        'Peribadikan pengalaman ' . APP_NAME . ' anda.'
     ],
 
     'profile_picture' => [
@@ -789,7 +789,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // PAGE DATA
 // ==========================================
 
-$page = 'FCNFLS | ' . sp('page_title');
+$page = APP_NAME . ' | ' . sp('page_title');
 
 $csrfToken = authCsrfToken();
 
@@ -1000,7 +1000,7 @@ $profileConfig = [
 
                         <i data-lucide="map-pinned"></i>
 
-                        <span>FCNFLS</span>
+                        <span><?= e(APP_NAME) ?></span>
 
                         <span class="sp-cover-divider"></span>
 
@@ -2291,7 +2291,7 @@ $profileConfig = [
 
                         <span>
 
-                            FCNFLS · Your Campus, Reimagined.
+                            <?= e(APP_NAME) ?> · Your Campus, Reimagined.
 
                         </span>
 

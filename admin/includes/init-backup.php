@@ -103,6 +103,7 @@ $adminTranslations = [
         'activity_logs' => 'Log Aktiviti',
         'settings' => 'Tetapan',
         'profile' => 'Profil Saya',
+        'road' => 'Tambah/Edit Laluan',
 
         'view_website' => 'Lihat Laman Web',
         'administrator' => 'Pentadbir',
@@ -183,5 +184,5 @@ function adminIsActive(string $page): bool
 {
     global $currentAdminPage;
 
-    return $currentAdminPage === $page;
+    return $currentAdminPage === basename($page);
 }

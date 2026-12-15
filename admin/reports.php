@@ -788,7 +788,7 @@ if ($action === 'download') {
         new DateTimeZone('Asia/Kuala_Lumpur')
     );
 
-    $filename = 'fcnfls-'
+    $filename = 'ftmk-wayfinder-'
         . str_replace('_', '-', $filters['report'])
         . '-'
         . $today->format('Y-m-d');
@@ -796,7 +796,7 @@ if ($action === 'download') {
     ReportExportService::download(
         $filters['format'],
         $filename,
-        'FCNFLS ' . rp($filters['report']),
+        APP_NAME . ' ' . rp($filters['report']),
         $metadata,
         $headers,
         $rows
@@ -980,7 +980,7 @@ require __DIR__ . '/includes/header.php';
     <div>
 
         <p class="admin-eyebrow">
-            FCNFLS · <?= e(at('insights')) ?>
+            <?= e(APP_NAME) ?> · <?= e(at('insights')) ?>
         </p>
 
         <h1 class="admin-page-title">
