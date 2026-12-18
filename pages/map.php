@@ -1,431 +1,1169 @@
 
 <?php
+
 require_once __DIR__ . '/../config/app.php';
 
-$baseUrl = '/dashboard/FTMK-wayfinder/';
+// ==========================================
+// FTMK WAYFINDER - INDOOR NAVIGATION
+// ==========================================
 
-$floorInput = filter_input(INPUT_GET, 'floor', FILTER_VALIDATE_INT);
-$selectedFloor = in_array($floorInput, [1, 2, 3, 4], true)
-    ? $floorInput
-    : 1;
-
-$facilityInput = filter_input(INPUT_GET, 'facility', FILTER_VALIDATE_INT);
-$facilityId = ($facilityInput !== false && $facilityInput !== null && $facilityInput > 0)
-    ? $facilityInput
-    : null;
-
-$navigationMode = ($_GET['mode'] ?? '') === 'navigation';
-$destination = isset($_GET['destination']) && is_string($_GET['destination']) && preg_match('/^F[1-4]_n[0-9]+$/D', $_GET['destination']) ? $_GET['destination'] : '';
 $isMalay = $language === 'ms';
 
-$labels = [
-    'title' => $isMalay ? 'Peta Interaktif FTMK' : 'FTMK Interactive Map',
-    'subtitle' => $isMalay
-        ? 'Terokai pelan lantai rasmi FTMK dan cari lokasi kemudahan mengikut aras.'
-        : 'Explore the official FTMK floor plans and discover facilities by level.',
-    'selectFloor' => $isMalay ? 'Pilih Aras' : 'Select Floor',
-    'floor' => $isMalay ? 'Aras' : 'Level',
-    'floorPlan' => $isMalay ? 'Pelan Lantai Rasmi' : 'Official Floor Plan',
-    'zoomIn' => $isMalay ? 'Zum Masuk' : 'Zoom In',
-    'zoomOut' => $isMalay ? 'Zum Keluar' : 'Zoom Out',
-    'resetView' => $isMalay ? 'Set Semula Paparan' : 'Reset View',
-    'instructions' => $isMalay
-        ? 'Seret peta untuk bergerak. Cubit dengan dua jari atau gunakan butang zum atau roda tetikus untuk melihat dengan lebih dekat.'
-        : 'Drag the map to move around. Pinch with two fingers or use the zoom buttons or mouse wheel for a closer look.',
-    'navigation' => $isMalay ? 'Navigasi Dalaman' : 'Indoor Navigation',
-    'navigationInfo' => $isMalay
-        ? 'Gunakan Navigasi dalaman untuk mengimbas papan tanda bilik dan mencari laluan.'
-        : 'Use Indoor navigation to scan a room sign and find a route.',
-    'browse' => $isMalay ? 'Lihat Kemudahan' : 'Browse Facilities',
-    'mapNotFound' => $isMalay
-        ? 'Imej pelan lantai tidak dapat dimuatkan. Sila semak fail dalam folder maps.'
-        : 'The floor plan image could not be loaded. Please check the maps folder.',
-    'source' => $isMalay
-        ? 'Sumber: Unit Teknikal dan Makmal FTMK, Semester I 2026/2027 (V.1)'
-        : 'Source: FTMK Technical and Laboratory Unit, Semester I 2026/2027 (V.1)',
-];
+// ==========================================
+// VALIDATE NAVIGATION PARAMETERS
+// ==========================================
 
-function fcnflsMapFloorUrl(int $floor, ?int $facilityId): string
-{
-    global $baseUrl;
+$floorInput = filter_input(
+    INPUT_GET,
+    'floor',
+    FILTER_VALIDATE_INT
+);
 
-    $params = ['floor' => $floor];
+$selectedFloor = in_array(
+    $floorInput,
+    [1, 2, 3, 4],
+    true
+) ? $floorInput : 1;
 
-    // A facility selection belongs to its original floor.
-    // Changing floors clears the pending facility selection.
-    if ($facilityId !== null && $floor === $GLOBALS['selectedFloor']) {
-        $params['facility'] = $facilityId;
-    }
+$facilityInput = filter_input(
+    INPUT_GET,
+    'facility',
+    FILTER_VALIDATE_INT
+);
 
-    return $baseUrl . 'pages/map.php?' . http_build_query($params);
+$facilityId = is_int($facilityInput)
+    && $facilityInput > 0
+        ? $facilityInput
+        : null;
+
+$destination = '';
+
+if (
+    isset($_GET['destination'])
+    && is_string($_GET['destination'])
+    && preg_match(
+        '/^F[1-4]_n[0-9]+$/D',
+        $_GET['destination']
+    )
+) {
+    $destination = $_GET['destination'];
 }
 
-$mapImage = $baseUrl . 'assets/images/maps/floor-' . $selectedFloor . '.png';
-?>
-<!DOCTYPE html>
-<html lang="<?php echo e($language); ?>">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+// ==========================================
+// BILINGUAL CONTENT
+// ==========================================
 
-    <title><?php echo e($labels['title']); ?> | <?= e(APP_NAME) ?></title>
+$labels = [
+
+    'eyebrow' => $isMalay
+        ? 'NAVIGASI KAMPUS'
+        : 'CAMPUS NAVIGATION',
+
+    'title' => $isMalay
+        ? 'Cari laluan anda.'
+        : 'Find your way.',
+
+    'description' => $isMalay
+        ? 'Terokai FTMK, cari kemudahan dan navigasi ke destinasi anda dengan mudah.'
+        : 'Explore FTMK, discover facilities and navigate to your destination with ease.',
+
+    'browse' => $isMalay
+        ? 'Lihat Fasiliti'
+        : 'Browse Facilities',
+
+    'navigation' => $isMalay
+        ? 'Navigasi Dalaman'
+        : 'Indoor Navigation',
+
+    'interactive' => $isMalay
+        ? 'Peta Kampus Interaktif'
+        : 'Interactive Campus Map',
+
+    'loading' => $isMalay
+        ? 'Memuatkan peta kampus...'
+        : 'Loading campus map...',
+
+    'source' => $isMalay
+        ? 'Sumber: Unit Teknikal dan Makmal FTMK'
+        : 'Source: FTMK Technical and Laboratory Unit',
+
+    'open' => $isMalay
+        ? 'Buka Navigasi'
+        : 'Open Navigation'
+
+];
+
+// ==========================================
+// NAVIGATION ENGINE URL
+// ==========================================
+
+$navigationParams = [
+    'floor' => $selectedFloor,
+    'lang' => $language,
+    'embed' => '1'
+];
+
+if ($facilityId !== null) {
+
+    $navigationParams['facility'] = $facilityId;
+}
+
+if ($destination !== '') {
+
+    $navigationParams['destination'] = $destination;
+}
+
+$navigationUrl = $baseUrl
+    . 'indoor-navigation.php?'
+    . http_build_query($navigationParams);
+
+?>
+
+<!DOCTYPE html>
+<html lang="<?= e($language) ?>">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="<?= e($labels['description']) ?>"
+    >
+
+    <title>
+        <?= e($labels['navigation']) ?>
+        | <?= e(APP_NAME) ?>
+    </title>
 
     <!-- Application Favicon -->
-    <link rel="icon" type="image/png"
-        href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
 
-    <link rel="apple-touch-icon"
-        href="<?= e($baseUrl) ?>assets/images/branding/favicon.png">
+    <link
+        rel="icon"
+        type="image/png"
+        href="<?= e($baseUrl) ?>assets/images/branding/favicon.png"
+    >
 
-    <meta name="description" content="<?php echo e($labels['subtitle']); ?>">
+    <link
+        rel="apple-touch-icon"
+        href="<?= e($baseUrl) ?>assets/images/branding/favicon.png"
+    >
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Inter Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
 
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
 
+    <!-- Application Stylesheet -->
+
     <link
         rel="stylesheet"
-        href="<?php echo e($baseUrl); ?>assets/css/app.css"
+        href="<?= e($baseUrl) ?>assets/css/app.css"
     >
 
+    <!-- Initialize Theme -->
+
+    <script>
+
+        try {
+
+            const savedTheme =
+                localStorage.getItem("fcnfls-theme");
+
+            document.documentElement.classList.toggle(
+                "dark",
+                savedTheme === "dark"
+            );
+
+        } catch (error) {}
+
+    </script>
+
     <style>
-        /* Scoped styles for the interactive map viewer. */
-        #map-viewport {
-            position: relative;
+
+        /* ======================================
+           NAVIGATION PAGE THEME
+           ====================================== */
+
+        .wayfinder-map-page {
+
+            --map-background: #F5F5F7;
+            --map-surface: #FFFFFF;
+            --map-text: #171717;
+            --map-muted: #737373;
+            --map-border: #E5E5E7;
+            --map-accent: #FAB61A;
+
+            background: var(--map-background);
+            color: var(--map-text);
+
+            min-height: 100vh;
+
+            font-family: "Inter", sans-serif;
+
+        }
+
+        html.dark .wayfinder-map-page {
+
+            --map-background: #141414;
+            --map-surface: #242424;
+            --map-text: #F5F5F5;
+            --map-muted: #A3A3A3;
+            --map-border: #383838;
+
+        }
+
+        .wayfinder-map-main {
+
+            min-height: 100vh;
+
+            padding-top: 76px;
+
+        }
+
+        .wayfinder-map-container {
+
             width: 100%;
-            height: clamp(420px, 62vw, 650px);
-            overflow: hidden;
-            background: #111111;
-            cursor: grab;
-            touch-action: none;
-            user-select: none;
-            overscroll-behavior: contain;
+            max-width: 1600px;
+
+            margin-inline: auto;
+
+            padding-inline: 40px;
+
         }
 
-        #map-viewport.is-dragging {
-            cursor: grabbing;
+        /* ======================================
+           PAGE HEADING
+           ====================================== */
+
+        .wayfinder-map-heading {
+
+            display: flex;
+
+            align-items: flex-end;
+            justify-content: space-between;
+
+            gap: 24px;
+
+            padding-top: 54px;
+            padding-bottom: 32px;
+
         }
 
-        #map-content {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            transform-origin: 0 0;
-            will-change: transform;
+        .wayfinder-map-eyebrow {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-bottom: 18px;
+
+            color: #946500;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            letter-spacing: .15em;
+
         }
 
-        #map-floor-image {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            pointer-events: none;
-            -webkit-user-drag: none;
+        html.dark .wayfinder-map-eyebrow {
+
+            color: #FAB61A;
+
         }
 
-        .map-control-button {
+        .wayfinder-map-eyebrow::before {
+
+            content: "";
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #FAB61A;
+
+            box-shadow:
+                0 0 0 5px rgba(250,182,26,.12);
+
+        }
+
+        .wayfinder-map-heading h1 {
+
+            margin: 0;
+
+            font-size: clamp(36px, 4vw, 58px);
+
+            font-weight: 700;
+
+            line-height: 1.1;
+
+            letter-spacing: -.055em;
+
+        }
+
+        .wayfinder-map-heading p {
+
+            max-width: 620px;
+
+            margin-top: 15px;
+
+            color: var(--map-muted);
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+        }
+
+        /* ======================================
+           BROWSE FACILITIES BUTTON
+           ====================================== */
+
+        .wayfinder-map-browse {
+
             display: inline-flex;
-            width: 42px;
-            height: 42px;
+
             align-items: center;
             justify-content: center;
-            border: 1px solid #454545;
+
+            gap: 10px;
+
+            min-height: 46px;
+
+            padding: 12px 18px;
+
+            flex-shrink: 0;
+
+            background: var(--map-surface);
+
+            color: var(--map-text);
+
+            border: 1px solid var(--map-border);
+
             border-radius: 12px;
-            background: #303030;
-            color: #FFFFFF;
-            cursor: pointer;
-            transition: background-color 180ms ease;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition:
+                border-color .2s ease,
+                transform .2s ease;
+
         }
 
-        .map-control-button:hover {
-            background: #454545;
+        .wayfinder-map-browse:hover {
+
+            border-color: #FAB61A;
+
+            transform: translateY(-2px);
+
         }
 
-        .map-control-button:focus-visible {
-            outline: 2px solid #FAB61A;
-            outline-offset: 3px;
+        .wayfinder-map-browse svg {
+
+            width: 17px;
+            height: 17px;
+
         }
 
-        .map-control-button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
+        /* ======================================
+           NAVIGATION WORKSPACE
+           ====================================== */
+
+        .wayfinder-map-workspace {
+
+            position: relative;
+
+            min-width: 0;
+
+            background: var(--map-surface);
+
+            border: 1px solid var(--map-border);
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 12px 40px rgba(0,0,0,.04);
+
+        }
+
+        html.dark .wayfinder-map-workspace {
+
+            box-shadow:
+                0 12px 40px rgba(0,0,0,.15);
+
+        }
+
+        .wayfinder-map-toolbar {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 16px;
+
+            padding: 18px 22px;
+
+            border-bottom:
+                1px solid var(--map-border);
+
+        }
+
+        .wayfinder-map-toolbar-brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+        .wayfinder-map-toolbar-icon {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 40px;
+            height: 40px;
+
+            flex-shrink: 0;
+
+            border-radius: 12px;
+
+            background: rgba(250,182,26,.15);
+
+            color: #946500;
+
+        }
+
+        html.dark .wayfinder-map-toolbar-icon {
+
+            color: #FAB61A;
+
+        }
+
+        .wayfinder-map-toolbar-icon svg {
+
+            width: 21px;
+            height: 21px;
+
+        }
+
+        .wayfinder-map-toolbar strong {
+
+            display: block;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+        }
+
+        .wayfinder-map-toolbar small {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color: var(--map-muted);
+
+            font-size: 11px;
+
+        }
+
+        .wayfinder-map-live {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: var(--map-muted);
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+        .wayfinder-map-live::before {
+
+            content: "";
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #FAB61A;
+
+        }
+
+        /* ======================================
+           NAVIGATION FRAME
+           ====================================== */
+
+        #indoor-frame {
+
+            display: block;
+
+            width: 100%;
+
+            min-height: 650px;
+
+            height: 850px;
+
+            border: 0;
+
+            background: #141414;
+
+        }
+
+        /* ======================================
+           LOADING STATE
+           ====================================== */
+
+        .wayfinder-map-loading {
+
+            position: absolute;
+
+            inset: 77px 0 0;
+
+            z-index: 5;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 16px;
+
+            background: var(--map-surface);
+
+            transition: opacity .25s ease;
+
+        }
+
+        .wayfinder-map-loading[hidden] {
+
+            display: none !important;
+
+        }
+
+        .wayfinder-map-spinner {
+
+            width: 34px;
+            height: 34px;
+
+            border: 3px solid var(--map-border);
+
+            border-top-color: #FAB61A;
+
+            border-radius: 50%;
+
+            animation:
+                wayfinderSpin .8s linear infinite;
+
+        }
+
+        .wayfinder-map-loading span {
+
+            color: var(--map-muted);
+
+            font-size: 13px;
+
+        }
+
+        @keyframes wayfinderSpin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        /* ======================================
+           MAP SOURCE
+           ====================================== */
+
+        .wayfinder-map-source {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            padding-top: 18px;
+            padding-bottom: 56px;
+
+            color: var(--map-muted);
+
+            font-size: 11px;
+
+        }
+
+        .wayfinder-map-source a {
+
+            color: inherit;
+
+            text-decoration: underline;
+
+        }
+
+        /* ======================================
+           RESPONSIVE LAYOUT
+           ====================================== */
+
+        @media (max-width: 1024px) {
+
+            .wayfinder-map-container {
+
+                padding-inline: 24px;
+
+            }
+
         }
 
         @media (max-width: 640px) {
-            #map-viewport {
-                height: clamp(260px, 85vw, 440px);
+
+            .wayfinder-map-container {
+
+                padding-inline: 12px;
+
             }
 
-            .map-control-button {
-                width: 44px;
-                height: 44px;
+            .wayfinder-map-heading {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                padding-top: 32px;
+                padding-bottom: 24px;
+
+                gap: 18px;
+
             }
+
+            .wayfinder-map-heading h1 {
+
+                font-size: 38px;
+
+            }
+
+            .wayfinder-map-heading p {
+
+                font-size: 13px;
+
+            }
+
+            .wayfinder-map-browse {
+
+                min-height: 42px;
+
+                padding: 10px 14px;
+
+                font-size: 12px;
+
+            }
+
+            .wayfinder-map-workspace {
+
+                border-radius: 16px;
+
+            }
+
+            .wayfinder-map-toolbar {
+
+                padding: 14px;
+
+            }
+
+            .wayfinder-map-live {
+
+                display: none;
+
+            }
+
+            #indoor-frame {
+
+                min-height: 650px;
+
+            }
+
         }
-    @media(max-width:640px){.map-page-section{padding-left:12px;padding-right:12px}#indoor-frame{border-radius:12px!important}.map-mode-links>a{flex:1;text-align:center;min-width:0}.map-mode-links{gap:8px}}
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .wayfinder-map-spinner {
+
+                animation: none;
+
+            }
+
+            .wayfinder-map-browse,
+
+            .wayfinder-map-loading {
+
+                transition: none;
+
+            }
+
+        }
+
     </style>
+
+    <!-- Lucide Icons -->
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer
+    ></script>
+
+    <!-- Application JavaScript -->
+
+    <script
+        src="<?= e($baseUrl) ?>assets/js/app.js"
+        defer
+    ></script>
+
 </head>
 
-<body class="min-h-screen bg-[#F5F5F7] font-sans text-ftmk-black dark:bg-[#141414] dark:text-white">
+<body class="wayfinder-map-page">
 
-<?php include __DIR__ . '/../includes/navbar.php'; ?>
+    <!-- Shared Navbar -->
 
-<main class="min-h-screen pt-[76px]">
+    <?php
 
-    <!-- Page Heading -->
-    <section class="mx-auto max-w-7xl px-5 pb-8 pt-12 sm:px-8 lg:px-12 lg:pt-16">
+    require __DIR__ . '/../includes/navbar.php';
 
-        <div class="mb-5 inline-flex items-center gap-2 rounded-full bg-ftmk-yellow/15 px-4 py-2 text-xs font-semibold text-[#A36B00] dark:text-ftmk-yellow">
-            <i data-lucide="map-pinned" class="h-4 w-4"></i>
-            <?= e(APP_NAME) ?>
-        </div>
+    ?>
 
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            <?php echo e($labels['title']); ?>
-        </h1>
+    <main class="wayfinder-map-main">
 
-        <p class="mt-4 max-w-2xl text-sm leading-7 text-ftmk-grey dark:text-[#B8B8B8] sm:text-base">
-            <?php echo e($labels['subtitle']); ?>
-        </p>
+        <div class="wayfinder-map-container">
 
-    </section>
+            <!-- ==============================
+                 PAGE HEADING
+                 ============================== -->
 
-    <section class="mx-auto max-w-7xl px-5 pb-8 sm:px-8 lg:px-12">
-        <div class="map-mode-links flex flex-wrap gap-3" aria-label="Map mode">
-            <?php foreach (['plans' => ($isMalay ? 'Pelan lantai' : 'Explore floor plans'), 'navigation' => ($isMalay ? 'Navigasi dalaman' : 'Indoor navigation')] as $mode => $label): ?>
-                <a class="rounded-xl border px-4 py-3 text-sm font-semibold <?= ($navigationMode === ($mode === 'navigation')) ? 'bg-ftmk-yellow text-ftmk-black' : 'bg-white' ?>" href="<?= e($baseUrl . 'pages/map.php?' . http_build_query(['mode'=>$mode,'floor'=>$selectedFloor,'facility'=>$facilityId,'destination'=>$destination])) ?>"><?= e($label) ?></a>
-            <?php endforeach; ?>
-        </div>
-    </section>
-    <?php if ($navigationMode): ?>
-        <section class="map-page-section mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
-            <iframe id="indoor-frame" title="Indoor navigation" src="<?= e($baseUrl . 'indoor-navigation.php?' . http_build_query(['destination'=>$destination,'floor'=>$selectedFloor,'lang'=>$language])) ?>" style="width:100%;min-height:650px;border:0;border-radius:18px;display:block" ></iframe>
-        </section>
-        <script>
-        window.addEventListener('message', event => {
-            const frame = document.getElementById('indoor-frame');
-            if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== 'fcnfls-height') return;
-            const height = Number(event.data.height);
-            if (Number.isFinite(height)) frame.style.height = Math.max(650, Math.min(12000, height + 8)) + 'px';
-        });
-        </script>
-    <?php else: ?>
-    <!-- Main Map Layout -->
-    <section class="map-page-section mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
+            <section class="wayfinder-map-heading">
 
-        <div class="grid gap-6 lg:grid-cols-[270px_minmax(0,1fr)]">
+                <div>
 
-            <!-- Left Sidebar -->
-            <aside class="space-y-5">
+                    <div class="wayfinder-map-eyebrow">
 
-                <!-- Floor Selector -->
-                <div class="rounded-[24px] border border-black/5 bg-white p-6 shadow-sm dark:border-[#414141] dark:bg-[#242424]">
-
-                    <div class="mb-5 flex items-center gap-3">
-
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-ftmk-yellow/20 text-[#A36B00] dark:text-ftmk-yellow">
-                            <i data-lucide="layers-3" class="h-5 w-5"></i>
-                        </div>
-
-                        <h2 class="text-base font-bold">
-                            <?php echo e($labels['selectFloor']); ?>
-                        </h2>
+                        <?= e($labels['eyebrow']) ?>
 
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
+                    <h1>
 
-                        <?php for ($floor = 1; $floor <= 4; $floor++): ?>
+                        <?= e($labels['title']) ?>
 
-                            <?php $isSelected = $floor === $selectedFloor; ?>
+                    </h1>
 
-                            <a
-                                href="<?php echo e(fcnflsMapFloorUrl($floor, $facilityId)); ?>"
-                                <?php echo $isSelected ? 'aria-current="page"' : ''; ?>
-                                class="flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm font-semibold transition
-                                <?php echo $isSelected
-                                    ? 'border-ftmk-yellow bg-ftmk-yellow text-[#111111]'
-                                    : 'border-gray-200 bg-[#F5F5F7] text-ftmk-grey hover:border-ftmk-yellow dark:border-[#414141] dark:bg-[#303030] dark:text-white'; ?>"
-                            >
+                    <p>
 
-                                <span>
-                                    <?php echo e($labels['floor']); ?>
-                                    <?php echo $floor; ?>
-                                </span>
+                        <?= e($labels['description']) ?>
 
-                                <?php if ($isSelected): ?>
-                                    <i data-lucide="check" class="h-4 w-4"></i>
-                                <?php else: ?>
-                                    <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-                                <?php endif; ?>
-
-                            </a>
-
-                        <?php endfor; ?>
-
-                    </div>
-
-                </div>
-
-                <!-- Navigation Status -->
-                <div class="rounded-[24px] border border-black/5 bg-white p-6 shadow-sm dark:border-[#414141] dark:bg-[#242424]">
-
-                    <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-ftmk-yellow/20 text-[#A36B00] dark:text-ftmk-yellow">
-                        <i data-lucide="route" class="h-5 w-5"></i>
-                    </div>
-
-                    <h2 class="text-base font-bold">
-                        <?php echo e($labels['navigation']); ?>
-                    </h2>
-
-                    <p class="mt-3 text-sm leading-7 text-ftmk-grey dark:text-[#B8B8B8]">
-                        <?php echo e($labels['navigationInfo']); ?>
                     </p>
 
-                    <a
-                        href="<?php echo e($baseUrl); ?>pages/facilities.php"
-                        class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ftmk-black hover:text-[#A36B00] dark:text-ftmk-yellow"
-                    >
-                        <?php echo e($labels['browse']); ?>
-                        <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-                    </a>
-
                 </div>
 
-            </aside>
-
-            <!-- Map Viewer -->
-            <div class="min-w-0 overflow-hidden rounded-[28px] border border-black/5 bg-white shadow-sm dark:border-[#414141] dark:bg-[#242424]">
-
-                <!-- Toolbar -->
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 px-5 py-5 dark:border-[#414141] sm:px-7">
-
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#A36B00] dark:text-ftmk-yellow">
-                            <?php echo e($labels['floorPlan']); ?>
-                        </p>
-
-                        <h2 class="mt-1 text-xl font-bold">
-                            <?php echo e($labels['floor']); ?>
-                            <?php echo $selectedFloor; ?>
-                        </h2>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-
-                        <button
-                            id="map-zoom-out"
-                            type="button"
-                            class="map-control-button"
-                            title="<?php echo e($labels['zoomOut']); ?>"
-                            aria-label="<?php echo e($labels['zoomOut']); ?>"
-                        >
-                            <i data-lucide="minus" class="h-5 w-5"></i>
-                        </button>
-
-                        <span
-                            id="map-zoom-label"
-                            class="min-w-[52px] text-center text-xs font-semibold tabular-nums text-ftmk-grey dark:text-[#D0D0D0]"
-                            aria-live="polite"
-                        >
-                            100%
-                        </span>
-
-                        <button
-                            id="map-zoom-in"
-                            type="button"
-                            class="map-control-button"
-                            title="<?php echo e($labels['zoomIn']); ?>"
-                            aria-label="<?php echo e($labels['zoomIn']); ?>"
-                        >
-                            <i data-lucide="plus" class="h-5 w-5"></i>
-                        </button>
-
-                        <button
-                            id="map-reset"
-                            type="button"
-                            class="map-control-button"
-                            title="<?php echo e($labels['resetView']); ?>"
-                            aria-label="<?php echo e($labels['resetView']); ?>"
-                        >
-                            <i data-lucide="maximize" class="h-5 w-5"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <!-- Interactive Floor Plan -->
-                <div
-                    id="map-viewport"
-                    aria-label="<?php echo e($labels['floorPlan'] . ' - ' . $labels['floor'] . ' ' . $selectedFloor); ?>"
+                <a
+                    href="<?= e($baseUrl) ?>pages/facilities.php"
+                    class="wayfinder-map-browse"
                 >
 
-                    <div id="map-content">
+                    <i data-lucide="building-2"></i>
 
-                        <img
-                            id="map-floor-image"
-                            src="<?php echo e($mapImage); ?>"
-                            alt="<?php echo e($labels['floorPlan'] . ' - ' . $labels['floor'] . ' ' . $selectedFloor); ?>"
-                            draggable="false"
-                        >
+                    <?= e($labels['browse']) ?>
 
+                    <i data-lucide="arrow-up-right"></i>
+
+                </a>
+
+            </section>
+
+            <!-- ==============================
+                 NAVIGATION WORKSPACE
+                 ============================== -->
+
+            <section class="wayfinder-map-workspace">
+
+                <div class="wayfinder-map-toolbar">
+
+                    <div class="wayfinder-map-toolbar-brand">
+
+                        <div class="wayfinder-map-toolbar-icon">
+
+                            <i data-lucide="map-pinned"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                <?= e($labels['navigation']) ?>
+
+                            </strong>
+
+                            <small>
+
+                                <?= e($labels['interactive']) ?>
+
+                            </small>
+
+                        </div>
 
                     </div>
 
-                    <!-- Image Loading Error -->
+                    <span class="wayfinder-map-live">
+
+                        FTMK / UTeM
+
+                    </span>
+
+                </div>
+
+                <!-- Loading Overlay -->
+
+                <div
+                    id="wayfinder-map-loading"
+                    class="wayfinder-map-loading"
+                    role="status"
+                >
+
                     <div
-                        id="map-error"
-                        class="absolute inset-0 hidden flex-col items-center justify-center bg-[#181818] px-6 text-center text-sm text-white"
-                        role="alert"
-                    >
-                        <i data-lucide="image-off" class="mb-4 h-10 w-10 text-ftmk-yellow"></i>
+                        class="wayfinder-map-spinner"
+                        aria-hidden="true"
+                    ></div>
 
-                        <p>
-                            <?php echo e($labels['mapNotFound']); ?>
-                        </p>
-                    </div>
+                    <span>
 
-                </div>
+                        <?= e($labels['loading']) ?>
 
-                <!-- Viewer Instructions -->
-                <div class="border-t border-gray-200 px-5 py-5 dark:border-[#414141] sm:px-7">
-
-                    <div class="flex items-start gap-3">
-
-                        <i data-lucide="mouse-pointer-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#A36B00] dark:text-ftmk-yellow"></i>
-
-                        <p class="text-xs leading-6 text-ftmk-grey dark:text-[#B8B8B8]">
-                            <?php echo e($labels['instructions']); ?>
-                        </p>
-
-                    </div>
-
-                    <p class="mt-3 text-[11px] leading-5 text-ftmk-grey dark:text-[#999999]">
-                        <?php echo e($labels['source']); ?>
-                    </p>
+                    </span>
 
                 </div>
+
+                <!-- Existing Navigation Engine -->
+
+                <iframe
+                    id="indoor-frame"
+
+                    title="<?= e($labels['navigation']) ?>"
+
+                    src="<?= e($navigationUrl) ?>"
+
+                    allow="camera 'self'; fullscreen 'self'"
+
+                    allowfullscreen
+                ></iframe>
+
+            </section>
+
+            <!-- Map Information -->
+
+            <div class="wayfinder-map-source">
+
+                <span>
+
+                    <?= e($labels['source']) ?>
+
+                </span>
+
+                <a href="<?= e($navigationUrl) ?>">
+
+                    <?= e($labels['open']) ?>
+
+                </a>
 
             </div>
 
         </div>
 
-    </section>
-    <?php endif; ?>
+    </main>
 
-</main>
+    <!-- Shared Footer -->
 
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+    <?php
 
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<script src="<?php echo e($baseUrl); ?>assets/js/app.js"></script>
-<script src="<?php echo e($baseUrl); ?>assets/js/map.js?v=4a"></script>
+    require __DIR__ . '/../includes/footer.php';
+
+    ?>
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+            const frame = document.getElementById(
+                "indoor-frame"
+            );
+
+            const loading = document.getElementById(
+                "wayfinder-map-loading"
+            );
+
+            if (!frame) return;
+
+            // ==================================
+            // LOADING STATE
+            // ==================================
+
+            const hideLoading = () => {
+
+                if (loading) {
+
+                    loading.hidden = true;
+
+                }
+
+            };
+
+            // ==================================
+            // THEME SYNCHRONIZATION
+            // ==================================
+
+            const syncTheme = () => {
+
+                const dark =
+                    document.documentElement
+                        .classList.contains("dark");
+
+                try {
+
+                    frame.contentWindow.postMessage(
+                        {
+                            type: "wayfinder-theme",
+
+                            theme: dark
+                                ? "dark"
+                                : "light"
+                        },
+                        window.location.origin
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        "Navigation theme sync unavailable."
+                    );
+
+                }
+
+            };
+
+            // ==================================
+            // FRAME HEIGHT SYNCHRONIZATION
+            // ==================================
+
+            let frameObserver = null;
+
+            const observeFrame = () => {
+
+                try {
+
+                    frameObserver?.disconnect();
+
+                    const frameDocument =
+                        frame.contentDocument;
+
+                    if (!frameDocument?.body) {
+
+                        return;
+
+                    }
+
+                    const resize = () => {
+
+                        const height = Math.max(
+
+                            frameDocument.body.scrollHeight,
+
+                            frameDocument.body.offsetHeight
+
+                        );
+
+                        frame.style.height =
+
+                            Math.max(
+                                650,
+                                Math.min(12000, height + 8)
+                            ) + "px";
+
+                    };
+
+                    resize();
+
+                    if ("ResizeObserver" in window) {
+
+                        frameObserver =
+                            new ResizeObserver(resize);
+
+                        frameObserver.observe(
+                            frameDocument.body
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    console.warn(
+                        "Navigation resize unavailable."
+                    );
+
+                }
+
+            };
+
+            // ==================================
+            // FRAME READY
+            // ==================================
+
+            frame.addEventListener("load", () => {
+
+                hideLoading();
+
+                observeFrame();
+
+                syncTheme();
+
+            });
+
+            // ==================================
+            // EXISTING ENGINE MESSAGES
+            // ==================================
+
+            window.addEventListener(
+                "message",
+                event => {
+
+                    if (
+                        event.origin
+                            !== window.location.origin
+
+                        || event.source
+                            !== frame.contentWindow
+                    ) {
+
+                        return;
+
+                    }
+
+                    if (
+                        event.data?.type
+                            === "fcnfls-height"
+                    ) {
+
+                        const height = Number(
+                            event.data.height
+                        );
+
+                        if (Number.isFinite(height)) {
+
+                            frame.style.height =
+
+                                Math.max(
+                                    650,
+                                    Math.min(
+                                        12000,
+                                        height + 8
+                                    )
+                                ) + "px";
+
+                        }
+
+                    }
+
+                }
+            );
+
+            // ==================================
+            // WATCH APPLICATION THEME
+            // ==================================
+
+            const themeObserver =
+                new MutationObserver(syncTheme);
+
+            themeObserver.observe(
+
+                document.documentElement,
+
+                {
+                    attributes: true,
+                    attributeFilter: ["class"]
+                }
+
+            );
+
+            // Handle an already loaded frame.
+
+            try {
+
+                if (
+                    frame.contentDocument?.readyState
+                        === "complete"
+
+                    && frame.contentWindow.location.href
+                        !== "about:blank"
+                ) {
+
+                    hideLoading();
+
+                    observeFrame();
+
+                    syncTheme();
+
+                }
+
+            } catch (error) {}
+
+        })();
+
+    </script>
 
 </body>
+
 </html>
