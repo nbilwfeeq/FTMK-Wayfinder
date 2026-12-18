@@ -1,0 +1,38 @@
+# ==========================================
+# FTMK WAYFINDER
+# Managed Apache Security Protection
+# ==========================================
+
+Options -Indexes
+
+RewriteEngine On
+
+# Protect hidden files and repository metadata.
+# Keep ACME certificate validation accessible.
+
+RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,L,NC]
+
+# Block direct access to server-side directories.
+
+RewriteRule ^(?:config|database|includes|services|lang|admin/(?:includes|services)|vendor-backup)(?:/|$) - [F,L,NC]
+
+# Protect sensitive files, backups and development tools.
+
+<FilesMatch "(?i)(?:^install-.*\.php$|^activate-.*\.php$|^production-audit\.php$|^align-navigation\.php$|^create-admin.*\.php$|^test-.*\.php$|^validate-.*\.php$|.*-test\.php$|.*-validation\.php$|.*[-_]backup(?:[._-].*)?$|\.(?:sql|bak|old|orig|log|ini|env|sqlite|sqlite3|swp)$|^composer\.(?:json|lock)$|^package(?:-lock)?\.json$|^github-sync-test\.txt$)">
+
+    Require all denied
+
+</FilesMatch>
+
+# Additional browser security headers.
+
+<IfModule mod_headers.c>
+
+    Header always set X-Content-Type-Options "nosniff"
+
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+</IfModule>
+
