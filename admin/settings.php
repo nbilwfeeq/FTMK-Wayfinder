@@ -131,13 +131,18 @@ $stTranslations = [
     ],
 
     'analytics_description' => [
-        'Manage the source of analytics activity data.',
-        'Urus sumber data aktiviti analitik.'
+        'View the active analytics data source.',
+        'Lihat sumber data analitik yang sedang digunakan.'
+    ],
+
+    'analytics_locked' => [
+        'Live database source - read only',
+        'Sumber pangkalan data sebenar - baca sahaja'
     ],
 
     'analytics_mode' => [
-        'Search Analytics Data Source',
-        'Sumber Data Analitik Carian'
+        'Activity Analytics Data Source',
+        'Sumber Data Analitik Aktiviti'
     ],
 
     'demo' => [
@@ -150,9 +155,9 @@ $stTranslations = [
         'Data Langsung'
     ],
 
-    'demo_hint' => [
-        'Search analytics remains in demo mode until the search module is integrated. Facility and student analytics continue using actual database records.',
-        'Analitik carian kekal dalam mod demonstrasi sehingga modul carian diintegrasikan. Analitik fasiliti dan pelajar terus menggunakan rekod pangkalan data sebenar.'
+    'live_hint' => [
+        'Search, navigation, image recognition and engagement analytics are generated from actual recorded database activities. No simulated activity data is used.',
+        'Analitik carian, navigasi, pengecaman imej dan penglibatan dijana daripada rekod aktiviti sebenar dalam pangkalan data. Tiada data aktiviti simulasi digunakan.'
     ],
 
     'maintenance' => [
@@ -1187,7 +1192,7 @@ require __DIR__ . '/includes/header.php';
                         </p>
 
                         <p class="settings-toggle-description">
-                            <?= e(st('locked')) ?>
+                            <?= e(st('analytics_locked')) ?>
                         </p>
 
                     </div>
@@ -1195,9 +1200,7 @@ require __DIR__ . '/includes/header.php';
                     <span class="settings-source-badge">
 
                         <?= e(
-                            $settings['analytics_mode'] === 'demo'
-                                ? st('demo')
-                                : $settings['analytics_mode']
+                            st($settings['analytics_mode'])
                         ) ?>
 
                     </span>
@@ -1209,7 +1212,7 @@ require __DIR__ . '/includes/header.php';
                     <i data-lucide="database"></i>
 
                     <span>
-                        <?= e(st('demo_hint')) ?>
+                        <?= e(st('live_hint')) ?>
                     </span>
 
                 </div>
