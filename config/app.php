@@ -7,7 +7,7 @@
 require_once __DIR__ . '/session.php';
 
 // Base URL for the project.
-$baseUrl = '/dashboard/FTMK-wayfinder/';
+$baseUrl = WAYFINDER_BASE_URL;
 
 // Public-facing system name. Keep technical paths unchanged.
 define('APP_NAME', 'FTMK Wayfinder');
@@ -60,7 +60,7 @@ if (!function_exists('languageUrl')) {
         }
 
         $requestUri = $_SERVER['REQUEST_URI']
-            ?? '/dashboard/FTMK-wayfinder/';
+            ?? WAYFINDER_BASE_URL;
 
         $path = parse_url(
             $requestUri,
@@ -79,7 +79,7 @@ if (!function_exists('languageUrl')) {
             || str_starts_with($path, '//')
         ) {
 
-            $path = '/dashboard/FTMK-wayfinder/';
+            $path = WAYFINDER_BASE_URL;
         }
 
         $params = [];
