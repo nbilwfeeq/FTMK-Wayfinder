@@ -1,8 +1,12 @@
-
 <?php
 
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/public-search-analytics.php';
+
+$wfPublicAnalyticsConfig =
+    wfPublicSearchAnalyticsConfig($baseUrl);
+
 
 $page = APP_NAME . ' | ' . t('facilities');
 
@@ -200,6 +204,14 @@ function pageUrl($number, $search, $type, $floor)
         src="<?php echo $baseUrl; ?>assets/js/app.js"
         defer>
     </script>
+
+
+    <?php
+    wfRenderPublicSearchAnalytics(
+        $wfPublicAnalyticsConfig,
+        $baseUrl
+    );
+    ?>
 
 </head>
 
