@@ -96,3 +96,5 @@ $footerQuickLinks = [
         </div>
     </div>
 </footer>
+
+<?php require_once __DIR__ . '/wayfinder-chatbot.php'; ?>
