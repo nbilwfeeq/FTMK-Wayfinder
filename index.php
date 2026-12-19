@@ -1358,17 +1358,39 @@ $landingStages = [
         id="landing-bottom-bar"
     >
 
+        <!-- Scroll status and journey progress -->
+
         <div class="landing-bottom-left">
 
             <span class="landing-live-dot"></span>
 
             <span id="landing-bottom-status">
-
                 <?= e(lt('scroll_explore')) ?>
-
             </span>
 
+            <div class="landing-bottom-right landing-bottom-progress">
+
+                <span id="landing-current-chapter">
+                    01 / <?= e(lt('discover')) ?>
+                </span>
+
+                <span class="landing-bottom-divider"></span>
+
+                <span>
+
+                    <strong id="landing-percentage">0%</strong>
+
+                    <span class="landing-completed-label">
+                        <?= e(lt('completed')) ?>
+                    </span>
+
+                </span>
+
+            </div>
+
         </div>
+
+        <!-- Centre arrow -->
 
         <button
             type="button"
@@ -1380,24 +1402,6 @@ $landingStages = [
             <i data-lucide="arrow-down"></i>
 
         </button>
-
-        <div class="landing-bottom-right">
-
-            <span id="landing-current-chapter">
-                01 / <?= e(lt('discover')) ?>
-            </span>
-
-            <span class="landing-bottom-divider"></span>
-
-            <span>
-
-                <strong id="landing-percentage">0%</strong>
-
-                <?= e(lt('completed')) ?>
-
-            </span>
-
-        </div>
 
     </div>
 

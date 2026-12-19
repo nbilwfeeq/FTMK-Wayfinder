@@ -2212,28 +2212,210 @@ html.dark .landing-map-rooms {
         translate: none;
     }
 }
+
 /* Phase 4B: compact journey, larger touch targets and safe-area spacing */
 @media (max-width: 640px) {
- .landing-page { --lp-rail-left: 12px; --lp-bottom-height: calc(64px + env(safe-area-inset-bottom, 0px)); }
- .landing-scene { padding: 42px 16px 48px 32px; }
- .landing-checkpoint { top: 42px; }
- .landing-hero { min-height: auto; }
- .landing-hero-grid { gap: 20px; }
- .landing-hero-title { font-size: clamp(30px, 9vw, 52px); }
- .landing-section-title, .landing-arrive-title { font-size: clamp(30px, 8.5vw, 48px); overflow-wrap: anywhere; }
- .landing-eyebrow { margin-bottom: 16px; }
- .landing-description { margin-top: 16px; }
- .landing-actions { margin-top: 22px; gap: 12px; }
- .landing-button { min-height: 48px; font-size: 14px; text-align: center; }
- .landing-campus-visual { margin-top: 0; }
- .landing-visual-header, .landing-visual-footer { flex-wrap: wrap; font-size: 10px; }
- .landing-stat > span { font-size: 11px; overflow-wrap: anywhere; }
- .landing-tile h3 { font-size: 13px; overflow-wrap: anywhere; }
- .landing-search-field { padding-inline: 10px; }
- .landing-search-links { flex-wrap: wrap; }
- .landing-suggestion { padding: 10px 4px; gap: 8px; min-height: 48px; }
- .landing-bottom-bar { display: grid; grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr); gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
- .landing-bottom-next { position: static; transform: none; width: 44px; height: 44px; }
- .landing-bottom-left, .landing-bottom-right { font-size: 10px; letter-spacing: 0; min-width: 0; overflow-wrap: anywhere; }
- .landing-bottom-right { justify-content: flex-end; flex-wrap: wrap; }
+    .landing-page {
+        --lp-rail-left: 12px;
+        --lp-bottom-height: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .landing-scene {
+        padding: 42px 16px 48px 32px;
+    }
+
+    .landing-checkpoint {
+        top: 42px;
+    }
+
+    .landing-hero {
+        min-height: auto;
+    }
+
+    .landing-hero-grid {
+        gap: 20px;
+    }
+
+    .landing-hero-title {
+        font-size: clamp(30px, 9vw, 52px);
+    }
+
+    .landing-section-title,
+    .landing-arrive-title {
+        font-size: clamp(30px, 8.5vw, 48px);
+        overflow-wrap: anywhere;
+    }
+
+    .landing-eyebrow {
+        margin-bottom: 16px;
+    }
+
+    .landing-description {
+        margin-top: 16px;
+    }
+
+    .landing-actions {
+        margin-top: 22px;
+        gap: 12px;
+    }
+
+    .landing-button {
+        min-height: 48px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .landing-campus-visual {
+        margin-top: 0;
+    }
+
+    .landing-visual-header,
+    .landing-visual-footer {
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .landing-stat>span {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .landing-tile h3 {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .landing-search-field {
+        padding-inline: 10px;
+    }
+
+    .landing-search-links {
+        flex-wrap: wrap;
+    }
+
+    .landing-suggestion {
+        padding: 10px 4px;
+        gap: 8px;
+        min-height: 48px;
+    }
+
+    .landing-bottom-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .landing-bottom-next {
+        position: static;
+        transform: none;
+        width: 44px;
+        height: 44px;
+    }
+
+    .landing-bottom-left,
+    .landing-bottom-right {
+        font-size: 10px;
+        letter-spacing: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .landing-bottom-right {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================================
+   FTMK WAYFINDER
+   BOTTOM JOURNEY INDICATOR ALIGNMENT
+   ========================================== */
+
+.landing-bottom-bar {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+}
+
+.landing-bottom-left {
+
+    grid-column: 1;
+    grid-row: 1;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    min-width: 0;
+}
+
+.landing-bottom-left .landing-bottom-progress {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    margin-left: 12px;
+    padding-left: 20px;
+
+    border-left: 1px solid rgba(128, 128, 128, 0.25);
+
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.landing-bottom-next {
+
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: center;
+}
+
+/* Compact progress for smaller screens */
+
+@media (max-width: 960px) {
+
+    .landing-bottom-progress #landing-current-chapter,
+    .landing-bottom-progress .landing-bottom-divider {
+
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .landing-bottom-left {
+
+        gap: 6px;
+    }
+
+    .landing-bottom-left .landing-bottom-progress {
+
+        margin-left: 4px;
+        padding-left: 8px;
+
+        gap: 4px;
+    }
+
+    .landing-completed-label {
+
+        display: none;
+    }
+
+    #landing-bottom-status {
+
+        min-width: 0;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
 }

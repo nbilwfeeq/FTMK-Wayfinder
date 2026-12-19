@@ -13,7 +13,7 @@
     const input = get("wf-chat-input");
     const send = get("wf-chat-send");
     const ms = root.dataset.language === "ms";
-    const t = (en,bm) => ms ? bm : en;
+    const t = (en, bm) => ms ? bm : en;
     let busy = false;
 
     // Scroll the conversation, never the underlying website.
@@ -73,8 +73,10 @@
             method: "POST",
             credentials: "same-origin",
             cache: "no-store",
-            headers: {"Content-Type": "application/json", "Accept": "application/json",
-                "X-Wayfinder-Chat-CSRF": root.dataset.token},
+            headers: {
+                "Content-Type": "application/json", "Accept": "application/json",
+                "X-Wayfinder-Chat-CSRF": root.dataset.token
+            },
             body: JSON.stringify(payload)
         });
         let data;
@@ -94,7 +96,7 @@
         log.append(typing); scroll();
         setBusy(true);
         try {
-            const data = await request({message});
+            const data = await request({ message });
             typing.remove();
             render(data);
         } catch (error) {
@@ -102,7 +104,7 @@
             bubble(error.message || t("Unable to connect.", "Tidak dapat disambungkan."));
         } finally {
             setBusy(false);
-            if (!panel.hidden) input.focus({preventScroll: true});
+            if (!panel.hidden) input.focus({ preventScroll: true });
         }
     };
     const show = opened => {
@@ -111,8 +113,8 @@
         toggle.setAttribute("aria-label", opened
             ? t("Close Wayfinder Assistant", "Tutup Wayfinder Assistant")
             : t("Open Wayfinder Assistant", "Buka Wayfinder Assistant"));
-        if (opened) { scroll(); input.focus({preventScroll: true}); }
-        else toggle.focus({preventScroll: true});
+        if (opened) { scroll(); input.focus({ preventScroll: true }); }
+        else toggle.focus({ preventScroll: true });
     };
     toggle.addEventListener("click", () => show(panel.hidden));
     close.addEventListener("click", () => show(false));
@@ -127,9 +129,37 @@
     reset.addEventListener("click", async () => {
         if (busy) return;
         setBusy(true);
-        try { await request({reset: true}); intro(); }
+        try { await request({ reset: true }); intro(); }
         catch (error) { bubble(error.message); }
         finally { setBusy(false); }
     });
+    // ==========================================
+    // CLOSE CHATBOT WHEN CLICKING OUTSIDE
+    // ==========================================
+
+    document.addEventListener("click", event => {
+
+        if (panel.hidden) return;
+
+        if (root.contains(event.target)) return;
+
+        panel.hidden = true;
+
+        toggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            t(
+                "Open Wayfinder Assistant",
+                "Buka Wayfinder Assistant"
+            )
+        );
+
+    });
+
     intro();
+
 })();
