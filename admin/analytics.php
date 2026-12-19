@@ -5,9 +5,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/init.php';
 
 require_once __DIR__
-    . '/services/AnalyticsExplorer.php';
+    . '/services/LiveAnalyticsExplorer.php';
 
-$explorer = new AnalyticsExplorer($pdo);
+$explorer = new LiveAnalyticsExplorer($pdo, $language);
 
 $adminPageTitle = at('analytics');
 
@@ -19,6 +19,203 @@ $courses = require __DIR__
 // ==========================================
 
 $analyticsTranslations = [
+
+    'facility_directory_source' => [
+        'Facilities',
+        'Fasiliti'
+    ],
+
+
+    // Live analytics datasets
+
+    'route' => [
+        'Navigation Activity',
+        'Aktiviti Navigasi'
+    ],
+
+    'recognition' => [
+        'Image Recognition',
+        'Pengecaman Imej'
+    ],
+
+    'engagement' => [
+        'Student Engagement',
+        'Penglibatan Pelajar'
+    ],
+
+    // Grouping options
+
+    'source' => [
+        'Activity Source',
+        'Sumber Aktiviti'
+    ],
+
+    'audience' => [
+        'User Type',
+        'Jenis Pengguna'
+    ],
+
+    'event_type' => [
+        'Activity Type',
+        'Jenis Aktiviti'
+    ],
+
+    'route_preference' => [
+        'Route Preference',
+        'Pilihan Laluan'
+    ],
+
+    'location_method' => [
+        'Recognition Method',
+        'Kaedah Pengecaman'
+    ],
+
+    'outcome' => [
+        'Outcome',
+        'Hasil'
+    ],
+
+    // Activity sources
+
+    'homepage' => [
+        'Homepage',
+        'Halaman Utama'
+    ],
+
+    'campus_map' => [
+        'Campus Map',
+        'Peta Kampus'
+    ],
+
+    // User types
+
+    'guest' => [
+        'Guest',
+        'Tetamu'
+    ],
+
+    // Search labels
+
+    'selection' => [
+        'Facility Selection',
+        'Pemilihan Fasiliti'
+    ],
+
+    'facility_linked' => [
+        'Facility Linked',
+        'Fasiliti Dipautkan'
+    ],
+
+    'no_facility_link' => [
+        'No Facility Link Recorded',
+        'Tiada Pautan Fasiliti Direkodkan'
+    ],
+
+    'unlinked' => [
+        'No Linked Facility',
+        'Tiada Fasiliti Dipautkan'
+    ],
+
+    'no_keyword' => [
+        'No Keyword Recorded',
+        'Tiada Kata Kunci Direkodkan'
+    ],
+
+    // Route preferences
+
+    'shortest' => [
+        'Shortest Route',
+        'Laluan Terpendek'
+    ],
+
+    'lift' => [
+        'Lift',
+        'Lif'
+    ],
+
+    'stairs' => [
+        'Stairs',
+        'Tangga'
+    ],
+
+    // Route outcomes
+
+    'generated' => [
+        'Route Generated',
+        'Laluan Dijana'
+    ],
+
+    'unavailable' => [
+        'Route Unavailable',
+        'Laluan Tidak Tersedia'
+    ],
+
+    // Recognition methods
+
+    'image_upload' => [
+        'Image Upload',
+        'Muat Naik Imej'
+    ],
+
+    'camera' => [
+        'Camera Capture',
+        'Tangkapan Kamera'
+    ],
+
+    // Recognition outcomes
+
+    'matched' => [
+        'Unique Location Candidate',
+        'Calon Lokasi Tunggal'
+    ],
+
+    'ambiguous' => [
+        'Needs Confirmation',
+        'Memerlukan Pengesahan'
+    ],
+
+    'not_found' => [
+        'Location Not Found',
+        'Lokasi Tidak Dijumpai'
+    ],
+
+    'error' => [
+        'Processing Error',
+        'Ralat Pemprosesan'
+    ],
+
+    // Live dataset notices
+
+    'live_search_notice' => [
+        'Search activity is retrieved from recorded system events. Searches without linked facilities are not necessarily unsuccessful.',
+        'Aktiviti carian diperoleh daripada rekod sistem sebenar. Carian tanpa pautan fasiliti tidak semestinya gagal.'
+    ],
+
+    'live_route_notice' => [
+        'Navigation analysis uses recorded route requests. A generated route does not confirm arrival at the destination.',
+        'Analisis navigasi menggunakan permintaan laluan yang direkodkan. Laluan yang dijana tidak mengesahkan ketibaan di destinasi.'
+    ],
+
+    'live_recognition_notice' => [
+        'Recognition analysis uses recorded image recognition outcomes. A unique match is not verification of real-world accuracy.',
+        'Analisis pengecaman menggunakan hasil pengecaman imej yang direkodkan. Padanan tunggal bukan pengesahan ketepatan sebenar.'
+    ],
+
+    'live_engagement_notice' => [
+        'Engagement measures recorded activities from students and guests, not unique individuals.',
+        'Penglibatan mengukur aktiviti pelajar dan tetamu yang direkodkan, bukan jumlah individu unik.'
+    ],
+
+    'compare_demo' => [
+        'Compare Periods (Demo)',
+        'Bandingkan Tempoh (Demo)'
+    ],
+
+    'compare_periods' => [
+        'Compare Periods',
+        'Bandingkan Tempoh'
+    ],
+
 
     'title' => [
         'Data Analytics',
@@ -69,7 +266,7 @@ $analyticsTranslations = [
     'hour' => ['Hour', 'Jam'],
     'role' => ['Role', 'Peranan'],
     'status' => ['Account Status', 'Status Akaun'],
-    'result' => ['Search Result', 'Hasil Carian'],
+    'result' => ['Recorded Facility Link', 'Pautan Fasiliti Direkodkan'],
 
     'search_type' => [
         'Search Type',
@@ -262,9 +459,45 @@ function analyticsLabel(
     string $group
 ): string {
 
-    if ($label === 'unmatched' ||
-        $label === 'unknown') {
+    if (
+        $group === 'source'
+        && $label === 'facilities'
+    ) {
+
+        return ax('facility_directory_source');
+    }
+
+    // Keyword values are separated from
+    // system-generated labels.
+
+    if ($group === 'keyword') {
+
+        if ($label === 'no_keyword') {
+            return ax('no_keyword');
+        }
+
+        if (str_starts_with($label, 'keyword:')) {
+            return substr($label, 8);
+        }
+
+        return $label;
+    }
+
+    if (in_array(
+        $label,
+        ['unmatched', 'unknown', 'unlinked'],
+        true
+    )) {
+
         return ax($label);
+    }
+
+    if (
+        $group === 'course'
+        && $label === 'guest'
+    ) {
+
+        return ax('guest');
     }
 
     if ($group === 'floor') {
@@ -277,10 +510,49 @@ function analyticsLabel(
 
     if (in_array(
         $group,
-        ['status', 'role', 'search_type', 'result'],
+        [
+            'status',
+            'role',
+            'search_type',
+            'result',
+            'source',
+            'audience',
+            'event_type',
+            'route_preference',
+            'location_method',
+            'outcome'
+        ],
         true
     )) {
         return ax($label);
+    }
+
+    return $label;
+}
+
+function analyticsExportLabel(
+    string $label,
+    string $format
+): string {
+
+    if (!in_array(
+        $format,
+        ['csv', 'xlsx'],
+        true
+    )) {
+
+        return $label;
+    }
+
+    // Search keywords are user-controlled data.
+    // Prevent spreadsheet formula interpretation.
+
+    if (preg_match(
+        '/^[\p{Z}\x00-\x20]*[=+\-@＝＋－＠]|^[\t\r\n]/u',
+        $label
+    ) === 1) {
+
+        return "'" . $label;
     }
 
     return $label;
@@ -351,7 +623,10 @@ if ($exportFormat !== '') {
             $result['source'] === 'demo'
                 ? 'DEMO'
                 : 'LIVE',
-            $row['label'],
+            analyticsExportLabel(
+                $row['label'],
+                $exportFormat
+            ),
             (int) $row['value'],
             (float) $row['percentage']
         ];
@@ -540,7 +815,13 @@ require __DIR__ . '/includes/header.php';
 
     <?= e(ax(match ($filters['dataset']) {
 
-        'search' => 'demo_notice',
+        'search' => 'live_search_notice',
+
+        'route' => 'live_route_notice',
+
+        'recognition' => 'live_recognition_notice',
+
+        'engagement' => 'live_engagement_notice',
 
         'registrations' => 'registration_notice',
 
@@ -601,7 +882,7 @@ require __DIR__ . '/includes/header.php';
                 >
 
                     <?php foreach (
-                        AnalyticsExplorer::DATASETS
+                        LiveAnalyticsExplorer::DATASETS
                         as $dataset => $groups
                     ): ?>
 
@@ -674,7 +955,7 @@ require __DIR__ . '/includes/header.php';
                 >
 
                     <?php foreach (
-                        AnalyticsExplorer::DATASETS[
+                        LiveAnalyticsExplorer::DATASETS[
                             $filters['dataset']
                         ] as $group
                     ): ?>
@@ -1108,7 +1389,13 @@ require __DIR__ . '/includes/header.php';
 
                 <?php if (in_array(
                     $filters['dataset'],
-                    ['search', 'registrations'],
+                    [
+                        'search',
+                        'route',
+                        'recognition',
+                        'engagement',
+                        'registrations'
+                    ],
                     true
                 )): ?>
 
@@ -1129,9 +1416,7 @@ require __DIR__ . '/includes/header.php';
 
                         <i data-lucide="git-compare-arrows"></i>
 
-                        <?= $language === 'ms'
-                            ? 'Bandingkan Tempoh'
-                            : 'Compare Periods' ?>
+                        <?= e(ax('compare_periods')) ?>
 
                     </a>
 
@@ -1354,7 +1639,7 @@ require __DIR__ . '/includes/header.php';
 $groupOptions = [];
 
 foreach (
-    AnalyticsExplorer::DATASETS
+    LiveAnalyticsExplorer::DATASETS
     as $dataset => $groups
 ) {
 

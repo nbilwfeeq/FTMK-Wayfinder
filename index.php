@@ -1,8 +1,12 @@
-
 <?php
 
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/public-search-analytics.php';
+
+$wfPublicAnalyticsConfig =
+    wfPublicSearchAnalyticsConfig($baseUrl);
+
 
 $page = APP_NAME . ' | Your Campus, Reimagined.';
 
@@ -412,6 +416,14 @@ $landingStages = [
         src="<?= e($baseUrl) ?>assets/js/landing.js"
         defer
     ></script>
+
+
+    <?php
+    wfRenderPublicSearchAnalytics(
+        $wfPublicAnalyticsConfig,
+        $baseUrl
+    );
+    ?>
 
 </head>
 

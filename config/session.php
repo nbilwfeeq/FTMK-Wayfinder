@@ -4,6 +4,8 @@
 // FCNFLS - Secure Session Configuration
 // ==========================================
 
+require_once __DIR__ . '/environment.php';
+
 if (session_status() === PHP_SESSION_NONE) {
 
     $isHttps = !empty($_SERVER['HTTPS'])
@@ -17,9 +19,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
     session_set_cookie_params([
         'lifetime' => 0,
-        'path' => '/dashboard/FTMK-wayfinder/',
+        'path' => WAYFINDER_BASE_URL,
         'domain' => '',
-        'secure' => $isHttps,
+        'secure' => ($isHttps || WAYFINDER_ENV === 'production'),
         'httponly' => true,
         'samesite' => 'Lax'
     ]);

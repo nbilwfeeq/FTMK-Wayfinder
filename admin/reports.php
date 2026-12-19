@@ -4,18 +4,323 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/init.php';
 
+// LIVE ACTIVITY REPORTS INTEGRATION
+
+require_once __DIR__
+    . '/services/LiveAnalyticsExplorer.php';
+
+$liveExplorer = new LiveAnalyticsExplorer(
+    $pdo,
+    $language
+);
+
 // ==========================================
 // TRANSLATIONS
 // ==========================================
 
 $reportTranslations = [
+
+    'search_activity' => [
+        'Search Activity Report',
+        'Laporan Aktiviti Carian'
+    ],
+
+    'search_activity_description' => [
+        'Recorded searches, facility selections and search sources.',
+        'Carian, pemilihan fasiliti dan sumber carian yang direkodkan.'
+    ],
+
+    'navigation_activity' => [
+        'Navigation Activity Report',
+        'Laporan Aktiviti Navigasi'
+    ],
+
+    'navigation_activity_description' => [
+        'Route requests, destination choices and navigation preferences.',
+        'Permintaan laluan, pilihan destinasi dan pilihan navigasi.'
+    ],
+
+    'recognition_activity' => [
+        'Image Recognition Report',
+        'Laporan Pengecaman Imej'
+    ],
+
+    'recognition_activity_description' => [
+        'Camera capture, image uploads and recorded recognition outcomes.',
+        'Tangkapan kamera, muat naik imej dan hasil pengecaman.'
+    ],
+
+    'student_engagement' => [
+        'Student Engagement Report',
+        'Laporan Penglibatan Pelajar'
+    ],
+
+    'student_engagement_description' => [
+        'Student and guest activities grouped by programme and usage patterns.',
+        'Aktiviti pelajar dan tetamu mengikut program dan corak penggunaan.'
+    ],
+
+    'registration_activity' => [
+        'User Registration Report',
+        'Laporan Pendaftaran Pengguna'
+    ],
+
+    'registration_activity_description' => [
+        'Account registrations grouped by date or user role.',
+        'Pendaftaran akaun mengikut tarikh atau peranan pengguna.'
+    ],
+
+    'start' => [
+        'Start Date',
+        'Tarikh Mula'
+    ],
+
+    'end' => [
+        'End Date',
+        'Tarikh Akhir'
+    ],
+
+    'group' => [
+        'Group By',
+        'Kumpul Mengikut'
+    ],
+
+    'date' => ['Date', 'Tarikh'],
+
+    'hour' => ['Hour', 'Jam'],
+
+    'facility' => ['Facility', 'Fasiliti'],
+
+    'all_facilities' => [
+        'All Facilities',
+        'Semua Fasiliti'
+    ],
+
+    'source' => [
+        'Activity Source',
+        'Sumber Aktiviti'
+    ],
+
+    'audience' => [
+        'User Type',
+        'Jenis Pengguna'
+    ],
+
+    'event_type' => [
+        'Activity Type',
+        'Jenis Aktiviti'
+    ],
+
+    'search_type' => [
+        'Search Type',
+        'Jenis Carian'
+    ],
+
+    'keyword' => ['Keyword', 'Kata Kunci'],
+
+    'filter' => ['Filter', 'Penapis'],
+
+    'selection' => [
+        'Facility Selection',
+        'Pemilihan Fasiliti'
+    ],
+
+    'result' => [
+        'Recorded Facility Link',
+        'Pautan Fasiliti Direkodkan'
+    ],
+
+    'facility_linked' => [
+        'Facility Linked',
+        'Fasiliti Dipautkan'
+    ],
+
+    'no_facility_link' => [
+        'No Facility Link Recorded',
+        'Tiada Pautan Fasiliti Direkodkan'
+    ],
+
+    'unlinked' => [
+        'No Linked Facility',
+        'Tiada Fasiliti Dipautkan'
+    ],
+
+    'unmatched' => [
+        'No Matched Facility',
+        'Tiada Fasiliti Sepadan'
+    ],
+
+    'no_keyword' => [
+        'No Keyword Recorded',
+        'Tiada Kata Kunci Direkodkan'
+    ],
+
+    'unknown' => [
+        'Unknown',
+        'Tidak Diketahui'
+    ],
+
+    'homepage' => [
+        'Homepage',
+        'Halaman Utama'
+    ],
+
+    'facilities' => [
+        'Facilities',
+        'Fasiliti'
+    ],
+
+    'campus_map' => [
+        'Campus Map',
+        'Peta Kampus'
+    ],
+
+    'search' => [
+        'Search',
+        'Carian'
+    ],
+
+    'route' => [
+        'Navigation',
+        'Navigasi'
+    ],
+
+    'recognition' => [
+        'Image Recognition',
+        'Pengecaman Imej'
+    ],
+
+    'student' => ['Student', 'Pelajar'],
+
+    'guest' => ['Guest', 'Tetamu'],
+
+    'admin' => ['Administrator', 'Pentadbir'],
+
+    'role' => ['Role', 'Peranan'],
+
+    'route_preference' => [
+        'Route Preference',
+        'Pilihan Laluan'
+    ],
+
+    'shortest' => [
+        'Shortest Route',
+        'Laluan Terpendek'
+    ],
+
+    'lift' => ['Lift', 'Lif'],
+
+    'stairs' => ['Stairs', 'Tangga'],
+
+    'outcome' => ['Outcome', 'Hasil'],
+
+    'generated' => [
+        'Route Generated',
+        'Laluan Dijana'
+    ],
+
+    'unavailable' => [
+        'Route Unavailable',
+        'Laluan Tidak Tersedia'
+    ],
+
+    'location_method' => [
+        'Recognition Method',
+        'Kaedah Pengecaman'
+    ],
+
+    'image_upload' => [
+        'Image Upload',
+        'Muat Naik Imej'
+    ],
+
+    'camera' => [
+        'Camera Capture',
+        'Tangkapan Kamera'
+    ],
+
+    'matched' => [
+        'Unique Location Candidate',
+        'Calon Lokasi Tunggal'
+    ],
+
+    'ambiguous' => [
+        'Needs Confirmation',
+        'Memerlukan Pengesahan'
+    ],
+
+    'not_found' => [
+        'Location Not Found',
+        'Lokasi Tidak Dijumpai'
+    ],
+
+    'error' => [
+        'Processing Error',
+        'Ralat Pemprosesan'
+    ],
+
+    'matching_events' => [
+        'matching activities',
+        'aktiviti sepadan'
+    ],
+
+    'matching_accounts' => [
+        'matching accounts',
+        'akaun sepadan'
+    ],
+
+    'total_activities' => [
+        'Total Matching Activities',
+        'Jumlah Aktiviti Sepadan'
+    ],
+
+    'total_accounts' => [
+        'Total Matching Accounts',
+        'Jumlah Akaun Sepadan'
+    ],
+
+    'report_scope_note' => [
+        'Data Coverage',
+        'Liputan Data'
+    ],
+
+    'activity_notice' => [
+        'Reports count recorded activities, not unique people, verified recognition accuracy or confirmed arrivals. Periods before tracking began may contain incomplete data.',
+        'Laporan mengira aktiviti yang direkodkan, bukan individu unik, ketepatan pengecaman yang disahkan atau ketibaan sebenar. Tempoh sebelum penjejakan mungkin mempunyai data tidak lengkap.'
+    ],
+
+    'registration_notice' => [
+        'Registration reports use recorded account creation dates.',
+        'Laporan pendaftaran menggunakan tarikh penciptaan akaun yang direkodkan.'
+    ],
+
+    'invalid_date' => [
+        'Invalid date format.',
+        'Format tarikh tidak sah.'
+    ],
+
+    'invalid_range' => [
+        'Start date must not exceed end date.',
+        'Tarikh mula tidak boleh melebihi tarikh akhir.'
+    ],
+
+    'future_date' => [
+        'Future dates are not allowed.',
+        'Tarikh masa hadapan tidak dibenarkan.'
+    ],
+
+    'range_too_long' => [
+        'Select a date range of no more than 366 days.',
+        'Pilih julat tarikh tidak melebihi 366 hari.'
+    ],
+
     'title' => [
         'Reports Management',
         'Pengurusan Laporan'
     ],
     'description' => [
-        'Generate and export official campus facility and student reports.',
-        'Jana dan eksport laporan rasmi fasiliti kampus dan pelajar.'
+        'Generate and export campus facility, student and live activity reports.',
+        'Jana dan eksport laporan fasiliti kampus, pelajar dan aktiviti sebenar.'
     ],
     'centre' => [
         'Report Centre',
@@ -106,8 +411,8 @@ $reportTranslations = [
         'Laporan Analitik'
     ],
     'analytics_description' => [
-        'Generate search analytics and period comparison reports directly from the Analytics workspace.',
-        'Jana laporan analitik carian dan perbandingan tempoh melalui ruang kerja Analitik.'
+        'Explore live activity charts and generate detailed period comparison reports from the Analytics workspace.',
+        'Terokai carta aktiviti sebenar dan jana laporan perbandingan tempoh melalui ruang kerja Analitik.'
     ],
     'open_analytics' => ['Open Analytics', 'Buka Analitik'],
     'id' => ['ID', 'ID'],
@@ -190,6 +495,72 @@ function reportValue(mixed $value): string
     return (string) $value;
 }
 
+function reportActivityLabel(
+    string $label,
+    string $group
+): string {
+
+    if ($group === 'keyword') {
+
+        if ($label === 'no_keyword') {
+            return rp('no_keyword');
+        }
+
+        if (str_starts_with($label, 'keyword:')) {
+            return substr($label, 8);
+        }
+
+        return $label;
+    }
+
+    if (in_array(
+        $label,
+        ['unlinked', 'unmatched', 'unknown'],
+        true
+    )) {
+
+        return rp($label);
+    }
+
+    if ($group === 'floor') {
+
+        return at('level') . ' ' . $label;
+    }
+
+    if ($group === 'category') {
+
+        return at('type_' . $label);
+    }
+
+    if ($group === 'course') {
+
+        return $label === 'guest'
+            ? rp('guest')
+            : reportCourseName($label);
+    }
+
+    if (in_array(
+        $group,
+        [
+            'source',
+            'audience',
+            'event_type',
+            'search_type',
+            'result',
+            'route_preference',
+            'location_method',
+            'outcome',
+            'role'
+        ],
+        true
+    )) {
+
+        return rp($label);
+    }
+
+    return $label;
+}
+
 function reportUrl(array $params = []): string
 {
     global $language;
@@ -231,6 +602,75 @@ $reportTypes = [
     ]
 ];
 
+$reportTypes += [
+
+    'search_activity' => [
+        'icon' => 'search',
+        'description' => 'search_activity_description',
+        'scope' => 'activity'
+    ],
+
+    'navigation_activity' => [
+        'icon' => 'route',
+        'description' => 'navigation_activity_description',
+        'scope' => 'activity'
+    ],
+
+    'recognition_activity' => [
+        'icon' => 'scan-line',
+        'description' => 'recognition_activity_description',
+        'scope' => 'activity'
+    ],
+
+    'student_engagement' => [
+        'icon' => 'activity',
+        'description' => 'student_engagement_description',
+        'scope' => 'engagement'
+    ],
+
+    'registration_activity' => [
+        'icon' => 'user-plus',
+        'description' => 'registration_activity_description',
+        'scope' => 'registration'
+    ]
+];
+
+$liveReportDatasets = [
+
+    'search_activity' => 'search',
+
+    'navigation_activity' => 'route',
+
+    'recognition_activity' => 'recognition',
+
+    'student_engagement' => 'engagement',
+
+    'registration_activity' => 'registrations'
+];
+
+$reportGroups = [];
+
+$reportGroupOptions = [];
+
+foreach ($liveReportDatasets as $reportKey => $datasetKey) {
+
+    $reportGroups[$reportKey] =
+        LiveAnalyticsExplorer::DATASETS[$datasetKey];
+
+    $reportGroupOptions[$reportKey] = array_map(
+
+        static fn(string $group): array => [
+
+            'value' => $group,
+
+            'label' => rp($group)
+
+        ],
+
+        $reportGroups[$reportKey]
+    );
+}
+
 $categories = [
     'lecture',
     'lab',
@@ -260,12 +700,43 @@ $headers = [];
 $rows = [];
 $metadata = [];
 
+$reportToday = new DateTimeImmutable(
+    'today',
+    new DateTimeZone('Asia/Kuala_Lumpur')
+);
+
+$reportDefaultStart = $reportToday
+    ->modify('-29 days')
+    ->format('Y-m-d');
+
+$reportDefaultEnd = $reportToday->format('Y-m-d');
+
+$availableFacilities = [];
+
+$facilityNames = [];
+
+$activityTotal = null;
+
 $filters = [
     'report' => reportInput('report', 'facility_report'),
     'floor' => reportInput('floor', '0'),
     'category' => reportInput('category', 'all'),
     'course' => reportInput('course', 'all'),
     'status' => reportInput('status', 'all'),
+    'start' => reportInput(
+        'start',
+        $reportDefaultStart
+    ),
+
+    'end' => reportInput(
+        'end',
+        $reportDefaultEnd
+    ),
+
+    'group' => reportInput('group', 'date'),
+
+    'facility' => reportInput('facility', '0'),
+
     'format' => reportInput('format', 'pdf')
 ];
 
@@ -292,6 +763,25 @@ try {
 
         $floorNames[(int) $floor['floor_id']] =
             at('level') . ' ' . $floor['floor_no'];
+    }
+
+    $availableFacilities =
+        $liveExplorer->getFacilities();
+
+    foreach ($availableFacilities as $facility) {
+
+        $name = $language === 'ms'
+
+            ? (
+                $facility['facility_name_ms']
+                ?: $facility['facility_name']
+            )
+
+            : $facility['facility_name'];
+
+        $facilityNames[
+            (int) $facility['facility_id']
+        ] = $name;
     }
 
     $totalFacilities = (int) $pdo->query(
@@ -363,6 +853,38 @@ $reportScope = $reportTypes[
     $filters['report']
 ]['scope'] ?? 'facility';
 
+$liveDataset =
+    $liveReportDatasets[$filters['report']] ?? null;
+
+if ($liveDataset !== null) {
+
+    if (!in_array(
+        $filters['group'],
+        $reportGroups[$filters['report']],
+        true
+    )) {
+
+        $error = $error ?? 'invalid_configuration';
+    }
+
+    if ($liveDataset !== 'registrations') {
+
+        $validFacilityIds = array_map(
+            'strval',
+            array_keys($facilityNames)
+        );
+
+        if (!in_array(
+            $filters['facility'],
+            array_merge(['0'], $validFacilityIds),
+            true
+        )) {
+
+            $error = $error ?? 'invalid_configuration';
+        }
+    }
+}
+
 // ==========================================
 // GENERATE REPORT DATA
 // ==========================================
@@ -429,7 +951,101 @@ if ($error === null) {
         // REPORT 1: FACILITY REPORT
         // ==================================
 
-        if ($filters['report'] === 'facility_report') {
+        if ($liveDataset !== null) {
+
+            // ==================================
+            // LIVE ANALYTICS REPORTS
+            // ==================================
+
+            $useFacilityFilters =
+                $liveDataset !== 'registrations';
+
+            $analyticsInput = [
+
+                'dataset' => $liveDataset,
+
+                'group' => $filters['group'],
+
+                'start' => $filters['start'],
+
+                'end' => $filters['end'],
+
+                'floor' => $useFacilityFilters
+                    ? $filters['floor']
+                    : '0',
+
+                'category' =>
+                    $useFacilityFilters
+                    && $filters['category'] !== 'all'
+                        ? $filters['category']
+                        : '',
+
+                'facility' => $useFacilityFilters
+                    ? $filters['facility']
+                    : '0',
+
+                'course' =>
+                    $liveDataset === 'engagement'
+                    && $filters['course'] !== 'all'
+                        ? $filters['course']
+                        : '',
+
+                'chart' => 'bar',
+
+                'sort' => in_array(
+                    $filters['group'],
+                    ['date', 'hour'],
+                    true
+                ) ? 'label' : 'desc',
+
+                // Export all matching groups.
+                'limit' => '0'
+            ];
+
+            $analysisFilters =
+                $liveExplorer->normalize(
+                    $analyticsInput
+                );
+
+            $analysis = $liveExplorer->analyze(
+                $analysisFilters
+            );
+
+            if ($analysis['source'] !== 'live') {
+
+                throw new RuntimeException(
+                    'Unexpected report data source.'
+                );
+            }
+
+            $activityTotal = (int) $analysis['total'];
+
+            $headers = [
+
+                rp($analysisFilters['group']),
+
+                rp('total'),
+
+                rp('percentage')
+            ];
+
+            foreach ($analysis['rows'] as $record) {
+
+                $rows[] = [
+
+                    reportActivityLabel(
+                        (string) $record['label'],
+                        $analysisFilters['group']
+                    ),
+
+                    (int) $record['value'],
+
+                    (float) $record['percentage']
+                ];
+            }
+        }
+
+        elseif ($filters['report'] === 'facility_report') {
 
             $sql = "
                 SELECT
@@ -687,6 +1303,66 @@ if ($error === null) {
             rp('records') => count($rows)
         ];
 
+        if ($liveDataset !== null) {
+
+            $metadata[rp('start')] =
+                $filters['start'];
+
+            $metadata[rp('end')] =
+                $filters['end'];
+
+            $metadata[rp('group')] =
+                rp($filters['group']);
+
+            $metadata[
+                rp(
+                    $liveDataset === 'registrations'
+                        ? 'total_accounts'
+                        : 'total_activities'
+                )
+            ] = (string) ($activityTotal ?? 0);
+
+            if ($liveDataset !== 'registrations') {
+
+                $metadata[rp('floor')] =
+                    $filters['floor'] === '0'
+                        ? rp('all_floors')
+                        : $floorNames[
+                            (int) $filters['floor']
+                        ];
+
+                $metadata[rp('category')] =
+                    $filters['category'] === 'all'
+                        ? rp('all_categories')
+                        : at(
+                            'type_' . $filters['category']
+                        );
+
+                $metadata[rp('facility')] =
+                    $filters['facility'] === '0'
+                        ? rp('all_facilities')
+                        : $facilityNames[
+                            (int) $filters['facility']
+                        ];
+            }
+
+            if ($liveDataset === 'engagement') {
+
+                $metadata[rp('course')] =
+                    $filters['course'] === 'all'
+                        ? rp('all_courses')
+                        : reportCourseName(
+                            $filters['course']
+                        );
+            }
+
+            $metadata[rp('report_scope_note')] = rp(
+                $liveDataset === 'registrations'
+                    ? 'registration_notice'
+                    : 'activity_notice'
+            );
+        }
+
         if ($reportScope === 'facility') {
 
             $metadata[rp('floor')] =
@@ -716,6 +1392,28 @@ if ($error === null) {
                 ($language === 'ms' ? 'Sulit - Kegunaan Dalaman' : 'Confidential - Internal Use');
         }
 
+    } catch (InvalidArgumentException $exception) {
+
+        $error = in_array(
+
+            $exception->getMessage(),
+
+            [
+                'invalid_date',
+                'invalid_range',
+                'future_date',
+                'range_too_long'
+            ],
+
+            true
+
+        ) ? $exception->getMessage()
+          : 'invalid_configuration';
+
+        $rows = [];
+
+        $activityTotal = null;
+
     } catch (Throwable $exception) {
 
         error_log($exception->getMessage());
@@ -723,12 +1421,27 @@ if ($error === null) {
         $error = 'load_error';
 
         $rows = [];
+
+        $activityTotal = null;
     }
 }
 
 // ==========================================
 // AJAX RESPONSE
 // ==========================================
+
+$activitySummary =
+    $activityTotal !== null && $error === null
+
+        ? number_format($activityTotal)
+            . ' '
+            . rp(
+                $liveDataset === 'registrations'
+                    ? 'matching_accounts'
+                    : 'matching_events'
+            )
+
+        : '';
 
 if ($isAjax) {
 
@@ -759,6 +1472,8 @@ if ($isAjax) {
         'rows' => array_slice($rows, 0, 10),
         'total' => count($rows),
         'total_formatted' => number_format(count($rows)),
+
+        'activity_summary' => $activitySummary,
         'total_facilities' => number_format($totalFacilities),
         'total_students' => number_format($totalStudents),
         'message' => rp('preview_updated')
@@ -792,6 +1507,38 @@ if ($action === 'download') {
         . str_replace('_', '-', $filters['report'])
         . '-'
         . $today->format('Y-m-d');
+
+    // Protect user-controlled spreadsheet values
+    // against formula interpretation.
+
+    if (in_array(
+        $filters['format'],
+        ['csv', 'xlsx'],
+        true
+    )) {
+
+        foreach ($rows as &$exportRow) {
+
+            foreach ($exportRow as &$cell) {
+
+                if (
+                    is_string($cell)
+                    &&
+                    preg_match(
+                        '/^[\p{Z}\x00-\x20]*[=+\-@＝＋－＠]|^[\t\r\n]/u',
+                        $cell
+                    ) === 1
+                ) {
+
+                    $cell = "'" . $cell;
+                }
+            }
+
+            unset($cell);
+        }
+
+        unset($exportRow);
+    }
 
     ReportExportService::download(
         $filters['format'],
@@ -1241,12 +1988,120 @@ require __DIR__ . '/includes/header.php';
 
         </div>
 
+        <!-- LIVE ACTIVITY REPORT FILTERS -->
+
+        <div
+            id="activity-report-filters"
+            class="report-filter-section grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"
+            <?= $liveDataset === null ? 'hidden' : '' ?>
+        >
+
+            <div>
+
+                <label
+                    for="report-start"
+                    class="admin-field-label"
+                >
+                    <?= e(rp('start')) ?>
+                </label>
+
+                <input
+                    type="date"
+                    name="start"
+                    id="report-start"
+                    class="admin-input w-full"
+                    value="<?= e($filters['start']) ?>"
+                    max="<?= e($reportDefaultEnd) ?>"
+                    required
+                >
+
+            </div>
+
+            <div>
+
+                <label
+                    for="report-end"
+                    class="admin-field-label"
+                >
+                    <?= e(rp('end')) ?>
+                </label>
+
+                <input
+                    type="date"
+                    name="end"
+                    id="report-end"
+                    class="admin-input w-full"
+                    value="<?= e($filters['end']) ?>"
+                    max="<?= e($reportDefaultEnd) ?>"
+                    required
+                >
+
+            </div>
+
+            <div>
+
+                <label
+                    for="report-group"
+                    class="admin-field-label"
+                >
+                    <?= e(rp('group')) ?>
+                </label>
+
+                <select
+                    name="group"
+                    id="report-group"
+                    class="admin-select w-full"
+                >
+
+                    <?php foreach (
+                        $reportGroups[$filters['report']] ?? []
+                        as $group
+                    ): ?>
+
+                        <option
+                            value="<?= e($group) ?>"
+                            <?= $filters['group'] === $group
+                                ? 'selected' : '' ?>
+                        >
+
+                            <?= e(rp($group)) ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div
+            id="activity-report-notice"
+            class="report-filter-section admin-dev-notice mt-5"
+            <?= in_array(
+                $reportScope,
+                ['activity', 'engagement'],
+                true
+            ) ? '' : 'hidden' ?>
+        >
+
+            <i data-lucide="info"></i>
+
+            <?= e(rp('activity_notice')) ?>
+
+        </div>
+
         <!-- FACILITY FILTERS -->
 
         <div
             id="facility-report-filters"
             class="report-filter-section grid grid-cols-1 md:grid-cols-2 gap-4 mt-4"
-            <?= $reportScope !== 'facility' ? 'hidden' : '' ?>
+            <?= !in_array(
+                $reportScope,
+                ['facility', 'activity', 'engagement'],
+                true
+            ) ? 'hidden' : '' ?>
         >
 
             <div>
@@ -1332,6 +2187,64 @@ require __DIR__ . '/includes/header.php';
 
             </div>
 
+            <div
+                id="report-facility-field"
+                class="report-filter-section"
+                <?= in_array(
+                    $reportScope,
+                    ['activity', 'engagement'],
+                    true
+                ) ? '' : 'hidden' ?>
+            >
+
+                <label
+                    for="report-facility"
+                    class="admin-field-label"
+                >
+
+                    <?= e(rp('facility')) ?>
+
+                </label>
+
+                <select
+                    name="facility"
+                    id="report-facility"
+                    class="admin-select w-full"
+                >
+
+                    <option value="0">
+
+                        <?= e(rp('all_facilities')) ?>
+
+                    </option>
+
+                    <?php foreach (
+                        $availableFacilities as $facility
+                    ): ?>
+
+                        <option
+                            value="<?= (int) $facility['facility_id'] ?>"
+                            data-floor="<?= (int) $facility['floor_id'] ?>"
+                            data-category="<?= e($facility['facility_type']) ?>"
+                            <?= $filters['facility'] ===
+                                (string) $facility['facility_id']
+                                    ? 'selected' : '' ?>
+                        >
+
+                            <?= e(
+                                $facilityNames[
+                                    (int) $facility['facility_id']
+                                ]
+                            ) ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+            </div>
+
         </div>
 
         <!-- STUDENT FILTERS -->
@@ -1339,7 +2252,11 @@ require __DIR__ . '/includes/header.php';
         <div
             id="student-report-filters"
             class="report-filter-section grid grid-cols-1 md:grid-cols-2 gap-4 mt-4"
-            <?= $reportScope !== 'student' ? 'hidden' : '' ?>
+            <?= !in_array(
+                $reportScope,
+                ['student', 'engagement'],
+                true
+            ) ? 'hidden' : '' ?>
         >
 
             <div>
@@ -1383,7 +2300,12 @@ require __DIR__ . '/includes/header.php';
 
             </div>
 
-            <div>
+            <div
+                id="report-status-field"
+                class="report-filter-section"
+                <?= $reportScope !== 'student'
+                    ? 'hidden' : '' ?>
+            >
 
                 <label
                     for="report-status"
@@ -1566,6 +2488,12 @@ require __DIR__ . '/includes/header.php';
                 <?= number_format(count($rows)) ?>
                 <?= e(rp('records')) ?>
 
+                <?php if ($activitySummary !== ''): ?>
+
+                    · <?= e($activitySummary) ?>
+
+                <?php endif; ?>
+
             </span>
 
         </div>
@@ -1731,6 +2659,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const status = document.getElementById('report-status');
 
+    const liveStart = document.getElementById(
+        'report-start'
+    );
+
+    const liveEnd = document.getElementById(
+        'report-end'
+    );
+
+    const liveGroup = document.getElementById(
+        'report-group'
+    );
+
+    const liveFilters = document.getElementById(
+        'activity-report-filters'
+    );
+
+    const activityNotice = document.getElementById(
+        'activity-report-notice'
+    );
+
+    const facility = document.getElementById(
+        'report-facility'
+    );
+
+    const facilityField = document.getElementById(
+        'report-facility-field'
+    );
+
+    const statusField = document.getElementById(
+        'report-status-field'
+    );
+
     const facilityFilters = document.getElementById(
         'facility-report-filters'
     );
@@ -1817,6 +2777,24 @@ document.addEventListener('DOMContentLoaded', () => {
         | JSON_HEX_QUOT
         | JSON_INVALID_UTF8_SUBSTITUTE) ?>;
 
+    const liveGroupOptions = <?= json_encode(
+        $reportGroupOptions,
+        JSON_HEX_TAG
+        | JSON_HEX_AMP
+        | JSON_HEX_APOS
+        | JSON_HEX_QUOT
+        | JSON_INVALID_UTF8_SUBSTITUTE
+    ) ?>;
+
+    const liveDefaults = <?= json_encode([
+        'start' => $reportDefaultStart,
+        'end' => $reportDefaultEnd
+    ], JSON_HEX_TAG
+        | JSON_HEX_AMP
+        | JSON_HEX_APOS
+        | JSON_HEX_QUOT
+        | JSON_INVALID_UTF8_SUBSTITUTE) ?>;
+
     let activeRequest = null;
 
     // ==========================================
@@ -1862,6 +2840,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function updateFacilityOptions() {
+
+        Array.from(facility.options).forEach(option => {
+
+            if (option.value === '0') {
+                return;
+            }
+
+            const floorMatches =
+                floor.value === '0'
+                || option.dataset.floor === floor.value;
+
+            const categoryMatches =
+                category.value === 'all'
+                || option.dataset.category === category.value;
+
+            const visible =
+                floorMatches && categoryMatches;
+
+            option.hidden = !visible;
+
+            option.disabled = !visible;
+        });
+
+        if (facility.selectedOptions[0]?.disabled) {
+
+            facility.value = '0';
+        }
+    }
+
+    floor.addEventListener(
+        'change',
+        updateFacilityOptions
+    );
+
+    category.addEventListener(
+        'change',
+        updateFacilityOptions
+    );
+
     function updateReportFilters() {
 
         const selectedOption =
@@ -1870,13 +2888,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const scope =
             selectedOption?.dataset.scope || 'facility';
 
+        const isActivity = [
+            'activity',
+            'engagement'
+        ].includes(scope);
+
+        const isLive =
+            isActivity || scope === 'registration';
+
+        // Original facility filters are retained.
+
         toggleSection(
             facilityFilters,
-            scope === 'facility'
+            scope === 'facility' || isActivity
         );
 
         toggleSection(
+            facilityField,
+            isActivity
+        );
+
+        // Existing student filters are reused
+        // for course-based engagement analysis.
+
+        toggleSection(
             studentFilters,
+            scope === 'student'
+                || scope === 'engagement'
+        );
+
+        toggleSection(
+            statusField,
             scope === 'student'
         );
 
@@ -1884,6 +2926,41 @@ document.addEventListener('DOMContentLoaded', () => {
             studentNotice,
             scope === 'student'
         );
+
+        toggleSection(
+            liveFilters,
+            isLive
+        );
+
+        toggleSection(
+            activityNotice,
+            isActivity
+        );
+
+        // Rebuild grouping choices dynamically.
+
+        const previousGroup = liveGroup.value;
+
+        const options =
+            liveGroupOptions[reportType.value] || [];
+
+        liveGroup.replaceChildren();
+
+        options.forEach(item => {
+
+            liveGroup.add(
+                new Option(item.label, item.value)
+            );
+        });
+
+        if (options.some(
+            item => item.value === previousGroup
+        )) {
+
+            liveGroup.value = previousGroup;
+        }
+
+        updateFacilityOptions();
     }
 
     // ==========================================
@@ -1991,6 +3068,14 @@ document.addEventListener('DOMContentLoaded', () => {
         course.value = 'all';
 
         status.value = 'all';
+
+        facility.value = '0';
+
+        liveStart.value = liveDefaults.start;
+
+        liveEnd.value = liveDefaults.end;
+
+        liveGroup.value = '';
     }
 
     // ==========================================
@@ -2038,7 +3123,14 @@ document.addEventListener('DOMContentLoaded', () => {
         recordCount.textContent =
             data.total_formatted
             + ' '
-            + translations.records;
+            + translations.records
+            + (
+                data.activity_summary
+
+                    ? ' · ' + data.activity_summary
+
+                    : ''
+            );
 
         totalFacilities.textContent =
             data.total_facilities;

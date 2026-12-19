@@ -387,161 +387,38 @@ final class AnalyticsExplorer
     }
 
     // ======================================
-    // DETERMINISTIC DEMO DATA
-    // ======================================
-
-    private function demoNumber(
-        string $seed,
-        int $min,
-        int $max
-    ): int {
-
-        $hash = hexdec(
-            substr(hash('sha256', $seed), 0, 7)
-        );
-
-        return $min + (
-            $hash % ($max - $min + 1)
-        );
-    }
-
-    private function searchRows(
-        array $filters
-    ): array {
-
-        $facilities = $this->getFacilities();
-
-        if (!$facilities) {
-            return [];
-        }
-
-        $timezone = new DateTimeZone(
-            'Asia/Kuala_Lumpur'
-        );
-
-        $start = new DateTimeImmutable(
-            $filters['start'],
-            $timezone
-        );
-
-        $end = new DateTimeImmutable(
-            $filters['end'],
-            $timezone
-        );
-
-        $rows = [];
-
-        for (
-            $day = $start;
-            $day <= $end;
-            $day = $day->modify('+1 day')
-        ) {
-
-            $date = $day->format('Y-m-d');
-
-            $weekend = (int) $day->format('N') >= 6;
-
-            $dailyTotal = $this->demoNumber(
-                $date . ':total',
-                $weekend ? 15 : 65,
-                $weekend ? 45 : 130
-            );
-
-            for ($i = 0; $i < $dailyTotal; $i++) {
-
-                $seed = $date . ':' . $i;
-
-                $facilityIndex = $this->demoNumber(
-                    $seed . ':facility',
-                    0,
-                    count($facilities) - 1
-                );
-
-                $facility = $facilities[$facilityIndex];
-
-                $successful = $this->demoNumber(
-                    $seed . ':result',
-                    1,
-                    100
-                ) <= 88;
-
-                // Failed searches have no matched facility.
-                if (!$successful) {
-
-                    $hasFacilityFilter =
-                        $filters['floor'] > 0 ||
-                        $filters['facility'] > 0 ||
-                        $filters['category'] !== '';
-
-                    if ($hasFacilityFilter) {
-                        continue;
-                    }
-
-                } elseif (!$this->matchesFacility(
-                    $facility,
-                    $filters
-                )) {
-                    continue;
-                }
-
-                $hour = $this->demoNumber(
-                    $seed . ':hour',
-                    7,
-                    21
-                );
-
-                $searchType = $this->demoNumber(
-                    $seed . ':type',
-                    1,
-                    100
-                ) <= 75 ? 'keyword' : 'filter';
-
-                $label = match ($filters['group']) {
-
-                    'date' => $date,
-
-                    'floor' => $successful
-                        ? (string) $facility['floor_no']
-                        : 'unmatched',
-
-                    'category' => $successful
-                        ? $facility['facility_type']
-                        : 'unmatched',
-
-                    'facility' => $successful
-                        ? $facility['facility_name']
-                            . ' (#'
-                            . $facility['facility_id']
-                            . ')'
-                        : 'unmatched',
-
-                    'hour' => sprintf('%02d:00', $hour),
-
-                    'search_type' => $searchType,
-
-                    'result' => $successful
-                        ? 'successful'
-                        : 'unsuccessful',
-
-                    default => 'unknown'
-                };
-
-                $rows[] = [
-                    'label' => $label,
-                    'value' => 1
-                ];
-            }
-        }
-
-        return $rows;
-    }
-
-    // ======================================
     // AGGREGATION & SORTING
     // ======================================
 
     public function analyze(array $filters): array
     {
+        // Legacy search requests are redirected
+        // to the canonical live analytics service.
+
+        if (($filters['dataset'] ?? '') === 'search') {
+
+            require_once __DIR__
+                . '/LiveAnalyticsExplorer.php';
+
+            $liveExplorer = new LiveAnalyticsExplorer(
+                $this->pdo
+            );
+
+            $input = [];
+
+            foreach ($filters as $key => $value) {
+
+                if (is_scalar($value)) {
+
+                    $input[$key] = (string) $value;
+                }
+            }
+
+            return $liveExplorer->analyze(
+                $liveExplorer->normalize($input)
+            );
+        }
+
         $raw = match ($filters['dataset']) {
 
             'facilities' =>
@@ -553,8 +430,6 @@ final class AnalyticsExplorer
             'registrations' =>
                 $this->registrationRows($filters),
 
-            'search' =>
-                $this->searchRows($filters),
 
             default => []
         };
@@ -647,10 +522,7 @@ final class AnalyticsExplorer
         unset($row);
 
         return [
-            'source' =>
-                $filters['dataset'] === 'search'
-                    ? 'demo'
-                    : 'live',
+            'source' => 'live',
 
             'total' => $total,
 

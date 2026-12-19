@@ -5,10 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/init.php';
 
 require_once __DIR__
-    . '/services/DemoDataProvider.php';
-
-require_once __DIR__
-    . '/services/AnalyticsService.php';
+    . '/services/LiveDashboardService.php';
 
 $adminPageTitle = at('dashboard');
 
@@ -24,13 +21,13 @@ $dashboardTranslations = [
         'search_activity_desc' =>
             'Daily search activity within the selected period.',
 
-        'success_rate' => 'Search Success Rate',
-        'successful' => 'Successful',
-        'failed' => 'Unsuccessful',
+        'success_rate' => 'Route Generation Success Rate',
+        'successful' => 'Generated',
+        'failed' => 'Unavailable',
 
         'top_facilities' => 'Most Searched Facilities',
         'top_facilities_desc' =>
-            'Top five facilities based on simulated searches.',
+            'Top five facilities based on recorded searches linked to facilities.',
 
         'peak_hours' => 'Peak Search Hours',
         'peak_hours_desc' =>
@@ -57,9 +54,25 @@ $dashboardTranslations = [
 
         'keyword_search' => 'Keyword Searches',
         'filter_search' => 'Filter Searches',
+        'selection_search' => 'Facility Selections',
+        'recorded_searches' => 'Recorded Searches',
+        'no_route_data' => 'No route data',
+        'navigation_usage' => 'Navigation & Engagement',
+        'navigation_usage_desc' =>
+            'Recorded navigation and recognition activity within the selected period.',
+        'route_requests' => 'Route Requests',
+        'recognition_attempts' => 'Image Recognition Attempts',
+        'active_students' => 'Active Students',
+        'guest_events' => 'Guest Activities',
+        'route_requests_desc' => 'Recorded route generation requests',
+        'recognition_attempts_desc' => 'Recorded recognition attempts',
+        'active_students_desc' => 'Distinct students with recorded activity',
+        'guest_events_desc' => 'Events without a linked student account',
+        'dashboard_unavailable' =>
+            'Live dashboard data is temporarily unavailable.',
 
-        'demo_notice' =>
-            'Search statistics are simulated for development purposes. Facility and user statistics are retrieved from the database.',
+        'live_notice' =>
+            'This dashboard uses live database records. Activity statistics reflect the selected period, while facility and user totals are current database totals. Only recorded Wayfinder activities are included.',
 
         'chart_error' =>
             'Chart.js could not be loaded.',
@@ -77,13 +90,13 @@ $dashboardTranslations = [
         'search_activity_desc' =>
             'Aktiviti carian harian dalam tempoh yang dipilih.',
 
-        'success_rate' => 'Kadar Kejayaan Carian',
-        'successful' => 'Berjaya',
-        'failed' => 'Tidak Berjaya',
+        'success_rate' => 'Kadar Kejayaan Penjanaan Laluan',
+        'successful' => 'Dijana',
+        'failed' => 'Tidak Tersedia',
 
         'top_facilities' => 'Fasiliti Paling Dicari',
         'top_facilities_desc' =>
-            'Lima fasiliti teratas berdasarkan simulasi carian.',
+            'Lima fasiliti teratas berdasarkan rekod carian yang dikaitkan dengan fasiliti.',
 
         'peak_hours' => 'Waktu Puncak Carian',
         'peak_hours_desc' =>
@@ -110,9 +123,25 @@ $dashboardTranslations = [
 
         'keyword_search' => 'Carian Kata Kunci',
         'filter_search' => 'Carian Penapis',
+        'selection_search' => 'Pemilihan Fasiliti',
+        'recorded_searches' => 'Carian Direkodkan',
+        'no_route_data' => 'Tiada data laluan',
+        'navigation_usage' => 'Navigasi & Penglibatan',
+        'navigation_usage_desc' =>
+            'Aktiviti navigasi dan pengecaman yang direkodkan dalam tempoh pilihan.',
+        'route_requests' => 'Permintaan Laluan',
+        'recognition_attempts' => 'Percubaan Pengecaman Imej',
+        'active_students' => 'Pelajar Aktif',
+        'guest_events' => 'Aktiviti Tetamu',
+        'route_requests_desc' => 'Permintaan penjanaan laluan yang direkodkan',
+        'recognition_attempts_desc' => 'Percubaan pengecaman yang direkodkan',
+        'active_students_desc' => 'Bilangan pelajar unik dengan rekod aktiviti',
+        'guest_events_desc' => 'Aktiviti tanpa akaun pelajar yang dipautkan',
+        'dashboard_unavailable' =>
+            'Data papan pemuka tidak tersedia buat sementara waktu.',
 
-        'demo_notice' =>
-            'Statistik carian disimulasikan untuk tujuan pembangunan. Statistik fasiliti dan pengguna diperoleh daripada pangkalan data.',
+        'live_notice' =>
+            'Papan pemuka ini menggunakan rekod pangkalan data sebenar. Statistik aktiviti mengikut tempoh pilihan, manakala jumlah fasiliti dan pengguna menunjukkan jumlah semasa. Hanya aktiviti Wayfinder yang direkodkan diambil kira.',
 
         'chart_error' =>
             'Chart.js tidak dapat dimuatkan.',
@@ -228,41 +257,45 @@ $facilityCategories = $pdo->query(
 )->fetchAll(PDO::FETCH_ASSOC);
 
 // ==========================================
-// DEMO SEARCH ANALYTICS
+// LIVE DASHBOARD ANALYTICS
 // ==========================================
 
-$provider = new DemoDataProvider($pdo);
+try {
 
-$analytics = new AnalyticsService(
-    $provider->getSearchRecords()
-);
+    $analytics = new LiveDashboardService(
+        $pdo
+    );
 
-$filteredRecords = $analytics->filterByDays(
-    $period
-);
+    $liveDashboard = $analytics->getSnapshot(
+        $period,
+        $language
+    );
 
-$summary = $analytics->getSummary(
-    $filteredRecords
-);
+} catch (PDOException $exception) {
 
-$dailyTrend = $analytics->getDailyTrend(
-    $filteredRecords,
-    $period
-);
+    error_log(
+        'Wayfinder live dashboard failed: '
+        . $exception->getMessage()
+    );
 
-$hourlyTrend = $analytics->getHourlyTrend(
-    $filteredRecords
-);
+    http_response_code(500);
 
-$topFacilities = $analytics->getTopFacilities(
-    $filteredRecords,
-    5,
-    $language
-);
+    exit(
+        e(dt('dashboard_unavailable'))
+    );
+}
 
-$searchMethods = $analytics->getSearchMethods(
-    $filteredRecords
-);
+$activity = $liveDashboard['activity'];
+
+$routeSummary = $liveDashboard['routeSummary'];
+
+$dailyTrend = $liveDashboard['dailyTrend'];
+
+$hourlyTrend = $liveDashboard['hourlyTrend'];
+
+$topFacilities = $liveDashboard['topFacilities'];
+
+$searchMethods = $liveDashboard['searchMethods'];
 
 // ==========================================
 // RECENT ADMIN ACTIVITY
@@ -325,10 +358,10 @@ $statistics = [
     ],
 
     [
-        'label' => at('total_searches'),
-        'value' => number_format($summary['total']),
+        'label' => dt('recorded_searches'),
+        'value' => number_format($activity['total_searches']),
         'icon' => 'search',
-        'source' => 'demo'
+        'source' => 'live'
     ]
 
 ];
@@ -339,7 +372,7 @@ $statistics = [
 
 $dashboardData = [
 
-    'summary' => $summary,
+    'routeSummary' => $routeSummary,
 
     'dailyTrend' => $dailyTrend,
 
@@ -496,7 +529,7 @@ require __DIR__ . '/includes/header.php';
 
 </section>
 
-<!-- Demo data notice -->
+<!-- Live data notice -->
 
 <div class="admin-dev-notice">
 
@@ -504,7 +537,7 @@ require __DIR__ . '/includes/header.php';
 
     <span>
 
-        <?= e(dt('demo_notice')) ?>
+        <?= e(dt('live_notice')) ?>
 
     </span>
 
@@ -565,7 +598,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ======================================
-     SEARCH ACTIVITY & SUCCESS RATE
+     SEARCH ACTIVITY & ROUTE SUCCESS RATE
 ======================================= -->
 
 <section
@@ -594,9 +627,9 @@ require __DIR__ . '/includes/header.php';
 
             </div>
 
-            <span class="admin-data-badge demo">
+            <span class="admin-data-badge live">
 
-                <?= e(dt('demo_data')) ?>
+                <?= e(dt('live_data')) ?>
 
             </span>
 
@@ -624,9 +657,9 @@ require __DIR__ . '/includes/header.php';
 
             </h2>
 
-            <span class="admin-data-badge demo">
+            <span class="admin-data-badge live">
 
-                <?= e(dt('demo_data')) ?>
+                <?= e(dt('live_data')) ?>
 
             </span>
 
@@ -644,16 +677,23 @@ require __DIR__ . '/includes/header.php';
 
                 <strong>
 
-                    <?= number_format(
-                        $summary['success_rate'],
-                        1
-                    ) ?>%
+                    <?= $routeSummary['success_rate'] === null
+                        ? '—'
+                        : number_format(
+                            $routeSummary['success_rate'],
+                            1
+                        ) . '%'
+                    ?>
 
                 </strong>
 
                 <span>
 
-                    <?= e(dt('successful')) ?>
+                    <?= e(dt(
+                        $routeSummary['success_rate'] === null
+                            ? 'no_route_data'
+                            : 'successful'
+                    )) ?>
 
                 </span>
 
@@ -674,7 +714,7 @@ require __DIR__ . '/includes/header.php';
                 <strong>
 
                     <?= number_format(
-                        $summary['successful']
+                        $routeSummary['successful']
                     ) ?>
 
                 </strong>
@@ -692,7 +732,7 @@ require __DIR__ . '/includes/header.php';
                 <strong>
 
                     <?= number_format(
-                        $summary['failed']
+                        $routeSummary['failed']
                     ) ?>
 
                 </strong>
@@ -735,9 +775,9 @@ require __DIR__ . '/includes/header.php';
 
             </div>
 
-            <span class="admin-data-badge demo">
+            <span class="admin-data-badge live">
 
-                <?= e(dt('demo_data')) ?>
+                <?= e(dt('live_data')) ?>
 
             </span>
 
@@ -845,9 +885,9 @@ require __DIR__ . '/includes/header.php';
 
             </div>
 
-            <span class="admin-data-badge demo">
+            <span class="admin-data-badge live">
 
-                <?= e(dt('demo_data')) ?>
+                <?= e(dt('live_data')) ?>
 
             </span>
 
@@ -942,7 +982,7 @@ require __DIR__ . '/includes/header.php';
 ======================================= -->
 
 <section
-    class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+    class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
 >
 
     <?php
@@ -959,6 +999,12 @@ require __DIR__ . '/includes/header.php';
             'label' => dt('filter_search'),
             'icon' => 'list-filter',
             'value' => $searchMethods['filter']
+        ],
+
+        [
+            'label' => dt('selection_search'),
+            'icon' => 'mouse-pointer-click',
+            'value' => $searchMethods['selection']
         ]
 
     ];
@@ -981,9 +1027,9 @@ require __DIR__ . '/includes/header.php';
 
                 </div>
 
-                <span class="admin-data-badge demo">
+                <span class="admin-data-badge live">
 
-                    <?= e(dt('demo_data')) ?>
+                    <?= e(dt('live_data')) ?>
 
                 </span>
 
@@ -1004,6 +1050,144 @@ require __DIR__ . '/includes/header.php';
         </article>
 
     <?php endforeach; ?>
+
+</section>
+
+<!-- ======================================
+     NAVIGATION & ENGAGEMENT
+======================================= -->
+
+<section class="mt-6">
+
+    <article class="admin-card">
+
+        <div class="admin-card-header">
+
+            <div>
+
+                <h2 class="admin-card-title">
+
+                    <?= e(dt('navigation_usage')) ?>
+
+                </h2>
+
+                <p class="admin-card-description">
+
+                    <?= e(dt('navigation_usage_desc')) ?>
+
+                </p>
+
+            </div>
+
+            <span class="admin-data-badge live">
+
+                <?= e(dt('live_data')) ?>
+
+            </span>
+
+        </div>
+
+        <?php
+
+        $navigationCards = [
+
+            [
+                'label' => dt('route_requests'),
+
+                'description' =>
+                    dt('route_requests_desc'),
+
+                'icon' => 'route',
+
+                'value' =>
+                    $activity['total_routes']
+            ],
+
+            [
+                'label' => dt('recognition_attempts'),
+
+                'description' =>
+                    dt('recognition_attempts_desc'),
+
+                'icon' => 'scan-line',
+
+                'value' =>
+                    $activity['total_recognition']
+            ],
+
+            [
+                'label' => dt('active_students'),
+
+                'description' =>
+                    dt('active_students_desc'),
+
+                'icon' => 'graduation-cap',
+
+                'value' =>
+                    $activity['active_students']
+            ],
+
+            [
+                'label' => dt('guest_events'),
+
+                'description' =>
+                    dt('guest_events_desc'),
+
+                'icon' => 'user-round',
+
+                'value' =>
+                    $activity['guest_events']
+            ]
+
+        ];
+
+        ?>
+
+        <div
+            class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        >
+
+            <?php foreach (
+                $navigationCards as $item
+            ): ?>
+
+                <div class="admin-card">
+
+                    <div class="admin-stat-icon">
+
+                        <i data-lucide="<?=
+                            e($item['icon'])
+                        ?>"></i>
+
+                    </div>
+
+                    <p class="admin-muted mt-4 text-sm">
+
+                        <?= e($item['label']) ?>
+
+                    </p>
+
+                    <h3 class="admin-stat-value">
+
+                        <?= number_format(
+                            $item['value']
+                        ) ?>
+
+                    </h3>
+
+                    <p class="admin-muted mt-2 text-xs">
+
+                        <?= e($item['description']) ?>
+
+                    </p>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    </article>
 
 </section>
 

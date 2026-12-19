@@ -110,17 +110,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         toggleFields(
             dateFields,
-            ["search", "registrations"].includes(selected)
+            ["search", "registrations", "route", "recognition", "engagement"].includes(selected)
         );
 
         toggleFields(
             facilityFields,
-            ["search", "facilities"].includes(selected)
+            ["search", "facilities", "route", "recognition", "engagement"].includes(selected)
         );
 
         toggleFields(
             courseFields,
-            selected === "students"
+            ["students", "engagement"].includes(selected)
         );
 
     };

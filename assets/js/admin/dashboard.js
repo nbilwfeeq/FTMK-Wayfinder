@@ -1,7 +1,7 @@
 "use strict";
 
 // ==========================================
-// FCNFLS - Advanced Dashboard Charts
+// FTMK Wayfinder - Live Dashboard Charts
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -9,6 +9,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = window.FCNFLS_DASHBOARD;
 
     if (!data) return;
+
+    // Automatically apply date filter
+    const periodFilter = document.getElementById(
+        "dashboard-period"
+    );
+
+    periodFilter?.addEventListener("change", () => {
+
+        periodFilter.form?.requestSubmit();
+
+    });
 
     if (typeof window.Chart === "undefined") {
 
@@ -252,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ======================================
-    // 2. SEARCH SUCCESS RATE
+    // 2. ROUTE GENERATION SUCCESS RATE
     // ======================================
 
     function searchSuccessChart() {
@@ -284,9 +295,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     data: [
 
-                        data.summary.successful,
+                        data.routeSummary.successful,
 
-                        data.summary.failed
+                        data.routeSummary.failed
 
                     ],
 
@@ -521,15 +532,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
-    // Automatically apply date filter
-    const periodFilter = document.getElementById(
-        "dashboard-period"
-    );
 
-    periodFilter?.addEventListener("change", () => {
-
-        periodFilter.form?.requestSubmit();
-
-    });
 
 });

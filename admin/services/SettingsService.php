@@ -12,7 +12,7 @@ final class SettingsService
         'system_acronym' => 'FTMK-WF',
         'default_language' => 'en',
         'default_theme' => 'light',
-        'analytics_mode' => 'demo',
+        'analytics_mode' => 'live',
         'timezone' => 'Asia/Kuala_Lumpur',
         'maintenance_mode' => '0',
         'allow_registration' => '1'

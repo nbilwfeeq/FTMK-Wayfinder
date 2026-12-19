@@ -140,7 +140,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        const isSearch = dataset.value === "search";
+        const isSearch = [
+            "search",
+            "route",
+            "recognition",
+            "engagement"
+        ].includes(dataset.value);
 
         facilityFields.hidden = !isSearch;
 
@@ -150,6 +155,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 element.disabled = !isSearch;
 
             });
+
+        const courseFields = get("comparison-course-fields");
+
+        const course = get("comparison-course");
+
+        if (courseFields && course) {
+
+            const showCourse =
+                dataset.value === "engagement";
+
+            courseFields.hidden = !showCourse;
+
+            course.disabled = !showCourse;
+        }
 
         updateGroup();
 

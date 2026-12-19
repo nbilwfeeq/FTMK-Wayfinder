@@ -5,12 +5,188 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/init.php';
 
 require_once __DIR__
-    . '/services/AnalyticsComparison.php';
+    . '/services/LiveAnalyticsComparison.php';
 
-$service = new AnalyticsComparison($pdo);
-$explorer = new AnalyticsExplorer($pdo);
+$service = new LiveAnalyticsComparison($pdo, $language);
+$explorer = new LiveAnalyticsExplorer($pdo, $language);
 
 $translations = [
+
+    'route' => [
+        'Navigation Activity',
+        'Aktiviti Navigasi'
+    ],
+
+    'recognition' => [
+        'Image Recognition',
+        'Pengecaman Imej'
+    ],
+
+    'engagement' => [
+        'Student Engagement',
+        'Penglibatan Pelajar'
+    ],
+
+    'course' => [
+        'Course',
+        'Program Pengajian'
+    ],
+
+    'all_courses' => [
+        'All Courses',
+        'Semua Program'
+    ],
+
+    'source' => [
+        'Activity Source',
+        'Sumber Aktiviti'
+    ],
+
+    'audience' => [
+        'User Type',
+        'Jenis Pengguna'
+    ],
+
+    'event_type' => [
+        'Activity Type',
+        'Jenis Aktiviti'
+    ],
+
+    'route_preference' => [
+        'Route Preference',
+        'Pilihan Laluan'
+    ],
+
+    'location_method' => [
+        'Recognition Method',
+        'Kaedah Pengecaman'
+    ],
+
+    'outcome' => [
+        'Outcome',
+        'Hasil'
+    ],
+
+    'homepage' => [
+        'Homepage',
+        'Halaman Utama'
+    ],
+
+    'facilities' => [
+        'Facilities',
+        'Fasiliti'
+    ],
+
+    'campus_map' => [
+        'Campus Map',
+        'Peta Kampus'
+    ],
+
+    'guest' => [
+        'Guest',
+        'Tetamu'
+    ],
+
+    'selection' => [
+        'Facility Selection',
+        'Pemilihan Fasiliti'
+    ],
+
+    'facility_linked' => [
+        'Facility Linked',
+        'Fasiliti Dipautkan'
+    ],
+
+    'no_facility_link' => [
+        'No Facility Link Recorded',
+        'Tiada Pautan Fasiliti Direkodkan'
+    ],
+
+    'unlinked' => [
+        'No Linked Facility',
+        'Tiada Fasiliti Dipautkan'
+    ],
+
+    'no_keyword' => [
+        'No Keyword Recorded',
+        'Tiada Kata Kunci Direkodkan'
+    ],
+
+    'shortest' => [
+        'Shortest Route',
+        'Laluan Terpendek'
+    ],
+
+    'lift' => [
+        'Lift',
+        'Lif'
+    ],
+
+    'stairs' => [
+        'Stairs',
+        'Tangga'
+    ],
+
+    'generated' => [
+        'Route Generated',
+        'Laluan Dijana'
+    ],
+
+    'unavailable' => [
+        'Route Unavailable',
+        'Laluan Tidak Tersedia'
+    ],
+
+    'image_upload' => [
+        'Image Upload',
+        'Muat Naik Imej'
+    ],
+
+    'camera' => [
+        'Camera Capture',
+        'Tangkapan Kamera'
+    ],
+
+    'matched' => [
+        'Unique Location Candidate',
+        'Calon Lokasi Tunggal'
+    ],
+
+    'ambiguous' => [
+        'Needs Confirmation',
+        'Memerlukan Pengesahan'
+    ],
+
+    'not_found' => [
+        'Location Not Found',
+        'Lokasi Tidak Dijumpai'
+    ],
+
+    'error' => [
+        'Processing Error',
+        'Ralat Pemprosesan'
+    ],
+
+    'live_activity_notice' => [
+        'Both periods use recorded system activities. Periods before activity tracking began may contain incomplete data.',
+        'Kedua-dua tempoh menggunakan aktiviti sistem sebenar. Tempoh sebelum penjejakan aktiviti bermula mungkin mempunyai data yang tidak lengkap.'
+    ],
+
+    'live_route_notice' => [
+        'Recorded route requests are compared. Generated routes do not confirm physical arrival. Earlier periods may contain incomplete data.',
+        'Permintaan laluan yang direkodkan dibandingkan. Laluan dijana tidak mengesahkan ketibaan fizikal. Tempoh terdahulu mungkin mempunyai data tidak lengkap.'
+    ],
+
+    'live_recognition_notice' => [
+        'Recorded recognition outcomes are compared. A unique location candidate does not confirm real-world recognition accuracy. Earlier periods may contain incomplete data.',
+        'Hasil pengecaman yang direkodkan dibandingkan. Calon lokasi tunggal tidak mengesahkan ketepatan sebenar. Tempoh terdahulu mungkin mempunyai data tidak lengkap.'
+    ],
+
+    'live_engagement_notice' => [
+        'Engagement compares recorded student and guest activities, not unique individuals. Earlier periods may contain incomplete data.',
+        'Penglibatan membandingkan aktiviti pelajar dan tetamu, bukan individu unik. Tempoh terdahulu mungkin mempunyai data tidak lengkap.'
+    ],
+
 
     'title' => [
         'Period Comparison',
@@ -79,7 +255,7 @@ $translations = [
     'facility' => ['Facility', 'Fasiliti'],
     'hour' => ['Hour', 'Jam'],
     'search_type' => ['Search Type', 'Jenis Carian'],
-    'result' => ['Search Result', 'Hasil Carian'],
+    'result' => ['Recorded Facility Link', 'Pautan Fasiliti Direkodkan'],
     'role' => ['Role', 'Peranan'],
 
     'all_floors' => ['All Floors', 'Semua Aras'],
@@ -220,9 +396,30 @@ function comparisonLabel(
     string $group
 ): string {
 
+    if ($group === 'keyword') {
+
+        if ($label === 'no_keyword') {
+            return cx('no_keyword');
+        }
+
+        if (str_starts_with($label, 'keyword:')) {
+            return substr($label, 8);
+        }
+
+        return $label;
+    }
+
+    if (
+        $group === 'course'
+        && $label === 'guest'
+    ) {
+
+        return cx('guest');
+    }
+
     if (in_array(
         $label,
-        ['unmatched', 'unknown'],
+        ['unmatched', 'unknown', 'unlinked'],
         true
     )) {
         return cx($label);
@@ -236,7 +433,15 @@ function comparisonLabel(
 
         'category' => at('type_' . $label),
 
-        'role', 'result', 'search_type' => cx($label),
+        'role',
+        'result',
+        'search_type',
+        'source',
+        'audience',
+        'event_type',
+        'route_preference',
+        'location_method',
+        'outcome' => cx($label),
 
         default => $label
     };
@@ -306,6 +511,9 @@ $filters = $result['filters'];
 $floors = $explorer->getFloors();
 $facilities = $explorer->getFacilities();
 
+$courses = require __DIR__
+    . '/../config/courses.php';
+
 $categories = [
     'lecture',
     'lab',
@@ -317,21 +525,13 @@ $categories = [
     'other'
 ];
 
-$groups = [
-    'search' => [
-        'date',
-        'floor',
-        'category',
-        'facility',
-        'hour',
-        'search_type',
-        'result'
-    ],
-    'registrations' => [
-        'date',
-        'role'
-    ]
-];
+$groups = [];
+
+foreach (LiveAnalyticsComparison::DATASETS as $datasetKey) {
+
+    $groups[$datasetKey] =
+        LiveAnalyticsExplorer::DATASETS[$datasetKey];
+}
 
 $rows = array_map(
     static function (array $row) use ($filters): array {
@@ -407,7 +607,21 @@ if ($exportFormat !== '') {
     foreach ($rows as $row) {
 
         $exportRows[] = [
-            $row['label'],
+            (
+                in_array(
+                    $exportFormat,
+                    ['csv', 'xlsx'],
+                    true
+                )
+                &&
+                preg_match(
+                    '/^[\p{Z}\x00-\x20]*[=+\-@＝＋－＠]|^[\t\r\n]/u',
+                    $row['label']
+                ) === 1
+            )
+                ? "'" . $row['label']
+                : $row['label'],
+
             $row['current_date'] ?? '',
             $row['previous_date'] ?? '',
             $row['current'],
@@ -674,9 +888,18 @@ require __DIR__ . '/includes/header.php';
     <i data-lucide="info"></i>
 
     <?= e(cx(
-        $result['source'] === 'demo'
-            ? 'demo_notice'
-            : 'registration_notice'
+        match ($filters['dataset']) {
+
+            'registrations' => 'registration_notice',
+
+            'route' => 'live_route_notice',
+
+            'recognition' => 'live_recognition_notice',
+
+            'engagement' => 'live_engagement_notice',
+
+            default => 'live_activity_notice'
+        }
     )) ?>
 
 </div>
@@ -1034,6 +1257,47 @@ require __DIR__ . '/includes/header.php';
                                     )
                                     : $facility['facility_name']
                             ) ?>
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+            </div>
+
+            <div
+                id="comparison-course-fields"
+                <?= $filters['dataset'] !== 'engagement'
+                    ? 'hidden' : '' ?>
+            >
+
+                <label
+                    class="admin-field-label"
+                    for="comparison-course"
+                >
+                    <?= e(cx('course')) ?>
+                </label>
+
+                <select
+                    name="course"
+                    id="comparison-course"
+                    class="admin-select w-full"
+                    <?= $filters['dataset'] !== 'engagement'
+                        ? 'disabled' : '' ?>
+                >
+
+                    <option value="">
+                        <?= e(cx('all_courses')) ?>
+                    </option>
+
+                    <?php foreach ($courses as $code => $name): ?>
+
+                        <option
+                            value="<?= e($code) ?>"
+                            <?= $filters['course'] === $code
+                                ? 'selected' : '' ?>
+                        >
+                            <?= e($code) ?>
                         </option>
 
                     <?php endforeach; ?>
