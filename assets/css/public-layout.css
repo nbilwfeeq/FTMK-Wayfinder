@@ -1307,3 +1307,441 @@ footer.wf-public-footer a:focus-visible {
     }
 
 }
+
+/* ==========================================
+   FTMK WAYFINDER
+   SIGNATURE FOOTER EXPERIENCE
+   ========================================== */
+
+footer.wf-public-footer {
+
+    --footer-gold: #FAB61A;
+    --footer-background: #111111;
+    --footer-border: rgba(255, 255, 255, 0.09);
+
+    color: #FFFFFF;
+
+    background:
+        radial-gradient(ellipse at 8% 0%,
+            rgba(250, 182, 26, 0.07),
+            transparent 45%),
+        radial-gradient(ellipse at 95% 100%,
+            rgba(250, 182, 26, 0.035),
+            transparent 40%),
+        #111111;
+
+    border-top: 1px solid rgba(250, 182, 26, 0.22);
+}
+
+
+/* ==========================================
+   FOOTER BRAND
+   ========================================== */
+
+.wf-public-footer .wf-footer-brand>a {
+
+    transition:
+        opacity 250ms ease,
+        color 250ms ease;
+
+}
+
+.wf-public-footer .wf-footer-brand>a>div:first-child {
+
+    background: #FAB61A;
+    color: #111111;
+
+    box-shadow:
+        0 4px 18px rgba(250, 182, 26, 0.12);
+
+    transition:
+        transform 400ms cubic-bezier(.2, .8, .2, 1),
+        box-shadow 400ms ease,
+        background-color 300ms ease;
+
+}
+
+.wf-public-footer .wf-footer-brand>a:hover>div:first-child {
+
+    transform:
+        translateY(-4px) rotate(-8deg) scale(1.06);
+
+    background: #FFC83D;
+
+    box-shadow:
+        0 0 28px rgba(250, 182, 26, 0.28),
+        0 8px 30px rgba(250, 182, 26, 0.12);
+
+}
+
+.wf-public-footer .wf-footer-brand>a:active>div:first-child {
+
+    transform: scale(0.94);
+
+}
+
+.wf-public-footer .wf-footer-brand>a>div:last-child>span:first-child {
+
+    transition: color 250ms ease;
+
+}
+
+.wf-public-footer .wf-footer-brand>a:hover>div:last-child>span:first-child {
+
+    color: #FAB61A;
+
+}
+
+
+/* ==========================================
+   DESCRIPTION
+   ========================================== */
+
+.wf-public-footer .wf-footer-brand>p {
+
+    color: rgba(255, 255, 255, 0.62);
+
+    transition: color 300ms ease;
+
+}
+
+.wf-public-footer .wf-footer-brand>p:hover {
+
+    color: rgba(255, 255, 255, 0.85);
+
+}
+
+
+/* ==========================================
+   LOCATION & NAVIGATION BADGES
+   ========================================== */
+
+.wf-public-footer .wf-footer-brand>div>span.rounded-full {
+
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    transition:
+        transform 300ms ease,
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease,
+        color 300ms ease;
+
+}
+
+.wf-public-footer .wf-footer-brand>div>span.rounded-full:hover {
+
+    transform: translateY(-3px);
+
+    background: rgba(250, 182, 26, 0.08);
+
+    border-color: rgba(250, 182, 26, 0.50);
+
+    box-shadow:
+        0 5px 24px rgba(250, 182, 26, 0.09);
+
+    color: #FFFFFF;
+
+}
+
+.wf-public-footer .wf-footer-brand>div>span.rounded-full svg {
+
+    transition: transform 350ms ease;
+
+}
+
+.wf-public-footer .wf-footer-brand>div>span.rounded-full:hover svg {
+
+    transform: scale(1.18) rotate(-8deg);
+
+}
+
+
+/* ==========================================
+   SECTION HEADINGS
+   ========================================== */
+
+.wf-public-footer h3 {
+
+    position: relative;
+
+    color: #FFFFFF;
+
+    font-weight: 600;
+
+    letter-spacing: -0.015em;
+
+}
+
+.wf-public-footer h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -9px;
+
+    width: 20px;
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: #FAB61A;
+
+    transition:
+        width 350ms cubic-bezier(.2, .8, .2, 1),
+        box-shadow 350ms ease;
+
+}
+
+.wf-public-footer .wf-footer-grid>div:hover>h3::after {
+
+    width: 36px;
+
+    box-shadow:
+        0 0 12px rgba(250, 182, 26, 0.35);
+
+}
+
+
+/* ==========================================
+   FOOTER NAVIGATION LINKS
+   ========================================== */
+
+.wf-public-footer ul a {
+
+    position: relative;
+
+    display: inline-block;
+
+    color: rgba(255, 255, 255, 0.62);
+
+    text-decoration: none;
+
+    transition:
+        color 250ms ease,
+        transform 300ms cubic-bezier(.2, .8, .2, 1);
+
+}
+
+.wf-public-footer ul a::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: -12px;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #FAB61A;
+
+    opacity: 0;
+
+    transform:
+        translate(-5px, -50%) scale(0.4);
+
+    transition:
+        opacity 250ms ease,
+        transform 300ms ease;
+
+}
+
+.wf-public-footer ul a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -4px;
+
+    height: 1px;
+
+    background: linear-gradient(90deg,
+            #FAB61A,
+            rgba(250, 182, 26, 0.15));
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+    transition:
+        transform 350ms cubic-bezier(.2, .8, .2, 1);
+
+}
+
+.wf-public-footer ul a:hover {
+
+    color: #FAB61A;
+
+    transform: translateX(7px);
+
+}
+
+.wf-public-footer ul a:hover::before {
+
+    opacity: 1;
+
+    transform:
+        translate(0, -50%) scale(1);
+
+}
+
+.wf-public-footer ul a:hover::after {
+
+    transform: scaleX(1);
+
+}
+
+.wf-public-footer ul a:active {
+
+    transform: translateX(4px) scale(0.97);
+
+}
+
+
+/* ==========================================
+   UNIVERSITY BRANDING
+   ========================================== */
+
+.wf-public-footer img[alt="FTMK Logo"],
+.wf-public-footer img[alt="Universiti Teknikal Malaysia Melaka Logo"] {
+
+    opacity: 0.80;
+
+    transition:
+        opacity 300ms ease,
+        transform 400ms cubic-bezier(.2, .8, .2, 1),
+        filter 400ms ease;
+
+}
+
+.wf-public-footer img[alt="FTMK Logo"]:hover,
+.wf-public-footer img[alt="Universiti Teknikal Malaysia Melaka Logo"]:hover {
+
+    opacity: 1;
+
+    transform:
+        translateY(-3px) scale(1.05);
+
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.18));
+
+}
+
+
+/* ==========================================
+   FOOTER SEPARATORS
+   ========================================== */
+
+.wf-public-footer .border-t {
+
+    border-top-color: var(--footer-border);
+
+    transition: border-color 350ms ease;
+
+}
+
+.wf-public-footer .border-t:hover {
+
+    border-top-color: rgba(250, 182, 26, 0.22);
+
+}
+
+
+/* ==========================================
+   LIGHT / DARK MODE CONSISTENCY
+   ========================================== */
+
+html.dark footer.wf-public-footer {
+
+    background:
+        radial-gradient(ellipse at 8% 0%,
+            rgba(250, 182, 26, 0.07),
+            transparent 45%),
+        radial-gradient(ellipse at 95% 100%,
+            rgba(250, 182, 26, 0.035),
+            transparent 40%),
+        #111111;
+
+    color: #FFFFFF;
+
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+.wf-public-footer .wf-footer-grid a:focus-visible {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 6px;
+
+    border-radius: 4px;
+
+}
+
+.wf-public-footer ul a:focus-visible {
+
+    color: #FAB61A;
+
+}
+
+.wf-public-footer ul a:focus-visible::after {
+
+    transform: scaleX(1);
+
+}
+
+
+/* ==========================================
+   MOBILE & TOUCH DEVICES
+   ========================================== */
+
+@media (hover: none),
+(pointer: coarse) {
+
+    .wf-public-footer ul a:hover,
+    .wf-public-footer .wf-footer-brand>a:hover>div:first-child,
+    .wf-public-footer .wf-footer-brand>div>span.rounded-full:hover,
+    .wf-public-footer img:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION SUPPORT
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wf-public-footer .wf-footer-grid *,
+    .wf-public-footer .wf-footer-grid *::before,
+    .wf-public-footer .wf-footer-grid *::after,
+    .wf-public-footer img {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
