@@ -745,6 +745,11 @@ $msUrl = fcnflsNavbarLanguageUrl('ms');
 @media(min-width:768px) and (max-width:1023px){#site-header nav{padding-inline:16px;gap:8px}#site-header nav>a>span{width:56px}#site-header nav>a{gap:6px}#site-header nav>a>div{padding-left:6px}#site-header nav>a>div>span:first-child{font-size:13px}#site-header nav>a>div>span:last-child{display:none}#site-header nav>div{gap:8px}}
 </style>
 
+<link
+    rel="stylesheet"
+    href="<?= e($baseUrl) ?>assets/css/public-layout.css"
+>
+
 <header
     id="site-header"
     class="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-xl transition-shadow duration-300"

@@ -341,3 +341,324 @@
     );
 
 })();
+
+/* ==========================================
+   FTMK WAYFINDER
+   INTERACTIVE FACILITY CARD SPOTLIGHT
+   ========================================== */
+
+(() => {
+
+    "use strict";
+
+    const initializeFacilityEffects = () => {
+
+        // Only activate on Facilities Directory.
+
+        const directory = document.querySelector(
+
+            ".wf-directory #main-content"
+
+        );
+
+        if (!directory) return;
+
+        const reducedMotion = window.matchMedia(
+
+            "(prefers-reduced-motion: reduce)"
+
+        );
+
+        const desktopPointer = window.matchMedia(
+
+            "(hover: hover) and (pointer: fine)"
+
+        );
+
+        let activeCard = null;
+
+        // ======================================
+        // RESET CARD POSITION
+        // ======================================
+
+        const resetCard = card => {
+
+            if (!card) return;
+
+            card.style.setProperty(
+
+                "--rotate-x",
+
+                "0deg"
+
+            );
+
+            card.style.setProperty(
+
+                "--rotate-y",
+
+                "0deg"
+
+            );
+
+            if (activeCard === card) {
+
+                activeCard = null;
+
+            }
+
+        };
+
+        // ======================================
+        // CURSOR MOVEMENT
+        // ======================================
+
+        directory.addEventListener(
+
+            "pointermove",
+
+            event => {
+
+                if (
+
+                    event.pointerType === "touch"
+
+                    || reducedMotion.matches
+
+                    || !desktopPointer.matches
+
+                ) {
+
+                    resetCard(activeCard);
+
+                    return;
+
+                }
+
+                const card = event.target.closest(
+
+                    ".wf-facility-card"
+
+                );
+
+                if (!card) {
+
+                    resetCard(activeCard);
+
+                    return;
+
+                }
+
+                if (
+
+                    activeCard
+
+                    && activeCard !== card
+
+                ) {
+
+                    resetCard(activeCard);
+
+                }
+
+                activeCard = card;
+
+                const rect = card.getBoundingClientRect();
+
+                if (!rect.width || !rect.height) {
+
+                    return;
+
+                }
+
+                // Cursor position inside the card.
+
+                const x = Math.max(
+
+                    0,
+
+                    Math.min(
+
+                        rect.width,
+
+                        event.clientX - rect.left
+
+                    )
+
+                );
+
+                const y = Math.max(
+
+                    0,
+
+                    Math.min(
+
+                        rect.height,
+
+                        event.clientY - rect.top
+
+                    )
+
+                );
+
+                // ==================================
+                // GOLDEN SPOTLIGHT POSITION
+                // ==================================
+
+                card.style.setProperty(
+
+                    "--mouse-x",
+
+                    `${x / rect.width * 100}%`
+
+                );
+
+                card.style.setProperty(
+
+                    "--mouse-y",
+
+                    `${y / rect.height * 100}%`
+
+                );
+
+                // ==================================
+                // SUBTLE 3D CARD TILT
+                // ==================================
+
+                const rotateX =
+
+                    (y / rect.height - 0.5) * -5;
+
+                const rotateY =
+
+                    (x / rect.width - 0.5) * 5;
+
+                card.style.setProperty(
+
+                    "--rotate-x",
+
+                    `${rotateX}deg`
+
+                );
+
+                card.style.setProperty(
+
+                    "--rotate-y",
+
+                    `${rotateY}deg`
+
+                );
+
+            },
+
+            {
+                passive: true
+            }
+
+        );
+
+        // ======================================
+        // RESET WHEN CURSOR LEAVES THE CARD
+        // ======================================
+
+        directory.addEventListener(
+
+            "pointerout",
+
+            event => {
+
+                const card = event.target.closest(
+
+                    ".wf-facility-card"
+
+                );
+
+                if (!card) return;
+
+                if (
+
+                    event.relatedTarget instanceof Node
+
+                    && card.contains(event.relatedTarget)
+
+                ) {
+
+                    return;
+
+                }
+
+                resetCard(card);
+
+            }
+
+        );
+
+        // ======================================
+        // RESET WHEN LEAVING THE DIRECTORY
+        // ======================================
+
+        directory.addEventListener(
+
+            "pointerleave",
+
+            () => resetCard(activeCard)
+
+        );
+
+        directory.addEventListener(
+
+            "pointercancel",
+
+            () => resetCard(activeCard)
+
+        );
+
+        window.addEventListener(
+
+            "blur",
+
+            () => resetCard(activeCard)
+
+        );
+
+        // ======================================
+        // ACCESSIBILITY PREFERENCES
+        // ======================================
+
+        reducedMotion.addEventListener(
+
+            "change",
+
+            () => resetCard(activeCard)
+
+        );
+
+        desktopPointer.addEventListener(
+
+            "change",
+
+            () => resetCard(activeCard)
+
+        );
+
+    };
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initializeFacilityEffects,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initializeFacilityEffects();
+
+    }
+
+})();

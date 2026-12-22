@@ -2,34 +2,20 @@
 
     "use strict";
 
-    // ==========================================
-    // FTMK WAYFINDER - NARA CAMPUS ASSISTANT
-    // ==========================================
-
-    const root = document.getElementById(
-        "wf-chatbot"
-    );
+    const root = document.getElementById("wf-chatbot");
 
     if (!root) return;
 
     const get = id => document.getElementById(id);
 
     const panel = get("wf-chat-panel");
-
     const toggle = get("wf-chat-toggle");
-
     const close = get("wf-chat-close");
-
     const reset = get("wf-chat-reset");
-
     const log = get("wf-chat-messages");
-
     const quick = get("wf-chat-quick");
-
     const form = get("wf-chat-form");
-
     const input = get("wf-chat-input");
-
     const send = get("wf-chat-send");
 
     const ms = root.dataset.language === "ms";
@@ -39,7 +25,7 @@
     let busy = false;
 
     // ==========================================
-    // SCROLL CONVERSATION
+    // CHAT SCROLL
     // ==========================================
 
     const scroll = () => {
@@ -57,15 +43,11 @@
         const el = document.createElement(tag);
 
         if (cls) {
-
             el.className = cls;
-
         }
 
         if (typeof text === "string") {
-
             el.textContent = text;
-
         }
 
         return el;
@@ -73,7 +55,7 @@
     };
 
     // ==========================================
-    // MESSAGE BUBBLE
+    // CHAT MESSAGE
     // ==========================================
 
     const bubble = (text, user = false) => {
@@ -82,8 +64,8 @@
 
             "div",
 
-            "wf-chat-message"
-            + (user ? " wf-chat-user" : ""),
+            "wf-chat-message" +
+            (user ? " wf-chat-user" : ""),
 
             text
 
@@ -110,12 +92,12 @@
             t(
 
                 "Hi! I'm NARA, your campus assistant. "
-                + "Ask me where a facility is, "
-                + "or how to use FTMK Wayfinder.",
+                + "Ask me where a facility is, or how "
+                + "to use FTMK Wayfinder.",
 
                 "Hai! Saya NARA, pembantu kampus anda. "
-                + "Tanya saya lokasi fasiliti "
-                + "atau cara menggunakan FTMK Wayfinder."
+                + "Tanya saya lokasi fasiliti atau cara "
+                + "menggunakan FTMK Wayfinder."
 
             )
 
@@ -126,26 +108,34 @@
     };
 
     // ==========================================
-    // VALIDATE INTERNAL URL
+    // SECURE URL VALIDATION
+    // FIX: GET DIRECTIONS & VIEW DETAILS
     // ==========================================
 
     const safeUrl = value => {
+
+        if (
+            typeof value !== "string" ||
+            !value.trim()
+        ) {
+            return null;
+        }
 
         try {
 
             const url = new URL(
                 value,
-                location.origin
+                window.location.origin
             );
 
             const base = new URL(
                 root.dataset.base,
-                location.origin
+                window.location.origin
             );
 
-            return
+            return (
 
-            url.origin === location.origin
+                url.origin === window.location.origin
 
                 && url.pathname.startsWith(
                     base.pathname
@@ -155,9 +145,7 @@
                     url.protocol
                 )
 
-                ? url.href
-
-                : null;
+            ) ? url.href : null;
 
         } catch {
 
@@ -168,7 +156,7 @@
     };
 
     // ==========================================
-    // ACTION BUTTONS
+    // FACILITY ACTION BUTTONS
     // ==========================================
 
     const actions = list => {
@@ -178,20 +166,24 @@
             "wf-chat-actions"
         );
 
-        for (const item of Array.isArray(list)
+        const items = Array.isArray(list)
             ? list
-            : []) {
+            : [];
+
+        for (const item of items) {
+
+            if (!item) continue;
 
             const url = safeUrl(item.url);
 
             if (
-                !url
-                || typeof item.label !== "string"
+                !url ||
+                typeof item.label !== "string"
             ) {
                 continue;
             }
 
-            const a = element(
+            const button = element(
 
                 "a",
 
@@ -201,9 +193,9 @@
 
             );
 
-            a.href = url;
+            button.href = url;
 
-            row.append(a);
+            row.append(button);
 
         }
 
@@ -230,33 +222,37 @@
 
         );
 
-        for (const item of Array.isArray(data.cards)
-
+        const cards = Array.isArray(data.cards)
             ? data.cards.slice(0, 5)
+            : [];
 
-            : []) {
+        for (const item of cards) {
 
             const card = element(
                 "div",
                 "wf-chat-card"
             );
 
+            const name = element(
+                "strong",
+                "",
+                item.name
+            );
+
+            const info = element(
+                "p",
+                "",
+                item.info
+            );
+
+            const buttons = actions(
+                item.actions
+            );
+
             card.append(
-
-                element(
-                    "strong",
-                    "",
-                    item.name
-                ),
-
-                element(
-                    "p",
-                    "",
-                    item.info
-                ),
-
-                actions(item.actions)
-
+                name,
+                info,
+                buttons
             );
 
             log.append(card);
@@ -264,11 +260,8 @@
         }
 
         if (
-
-            Array.isArray(data.actions)
-
-            && data.actions.length
-
+            Array.isArray(data.actions) &&
+            data.actions.length
         ) {
 
             log.append(
@@ -298,13 +291,13 @@
             String(value)
         );
 
-        quick.querySelectorAll("button")
+        quick.querySelectorAll(
+            "button"
+        ).forEach(button => {
 
-            .forEach(button => {
+            button.disabled = value;
 
-                button.disabled = value;
-
-            });
+        });
 
     };
 
@@ -373,9 +366,9 @@
 
             throw new Error(
 
-                data.message
+                data.message ||
 
-                || t(
+                t(
                     "Please try again.",
                     "Sila cuba lagi."
                 )
@@ -389,24 +382,16 @@
     };
 
     // ==========================================
-    // SEND MESSAGE TO NARA
+    // SEND QUESTION
     // ==========================================
 
     const ask = async raw => {
 
         const message = raw.trim();
 
-        if (!message || busy) {
+        if (!message || busy) return;
 
-            return;
-
-        }
-
-        if (message.length > 250) {
-
-            return;
-
-        }
+        if (message.length > 250) return;
 
         input.value = "";
 
@@ -439,7 +424,9 @@
         try {
 
             const data = await request({
+
                 message
+
             });
 
             typing.remove();
@@ -452,13 +439,13 @@
 
             bubble(
 
-                error.message
+                error.message ||
 
-                || t(
+                t(
 
                     "Unable to connect to NARA.",
 
-                    "Tidak dapat berhubung dengan NARA."
+                    "Tidak dapat disambungkan kepada NARA."
 
                 )
 
@@ -471,7 +458,9 @@
             if (!panel.hidden) {
 
                 input.focus({
+
                     preventScroll: true
+
                 });
 
             }
@@ -485,8 +474,11 @@
     // ==========================================
 
     const show = (
+
         opened,
+
         restoreFocus = true
+
     ) => {
 
         panel.hidden = !opened;
@@ -522,13 +514,17 @@
             scroll();
 
             input.focus({
+
                 preventScroll: true
+
             });
 
         } else if (restoreFocus) {
 
             toggle.focus({
+
                 preventScroll: true
+
             });
 
         }
@@ -536,26 +532,62 @@
     };
 
     // ==========================================
-    // EVENT LISTENERS
+    // TOGGLE BUTTON
     // ==========================================
 
     toggle.addEventListener(
 
         "click",
 
-        () => show(panel.hidden)
+        () => {
+
+            show(panel.hidden);
+
+        }
 
     );
+
+    // ==========================================
+    // CLOSE BUTTON
+    // ==========================================
 
     close.addEventListener(
 
         "click",
 
-        () => show(false)
+        () => {
+
+            show(false);
+
+        }
 
     );
 
-    // Close using Escape key
+    // ==========================================
+    // CLOSE WHEN CLICKING OUTSIDE
+    // ==========================================
+
+    document.addEventListener(
+
+        "click",
+
+        event => {
+
+            if (panel.hidden) return;
+
+            if (root.contains(event.target)) {
+                return;
+            }
+
+            show(false, false);
+
+        }
+
+    );
+
+    // ==========================================
+    // CLOSE USING ESCAPE KEY
+    // ==========================================
 
     document.addEventListener(
 
@@ -565,9 +597,9 @@
 
             if (
 
-                event.key === "Escape"
+                event.key === "Escape" &&
 
-                && !panel.hidden
+                !panel.hidden
 
             ) {
 
@@ -579,7 +611,9 @@
 
     );
 
-    // Submit message
+    // ==========================================
+    // SUBMIT QUESTION
+    // ==========================================
 
     form.addEventListener(
 
@@ -595,7 +629,9 @@
 
     );
 
-    // Quick suggestions
+    // ==========================================
+    // QUICK SUGGESTIONS
+    // ==========================================
 
     quick.addEventListener(
 
@@ -617,7 +653,9 @@
 
     );
 
-    // Reset conversation
+    // ==========================================
+    // RESET CONVERSATION
+    // ==========================================
 
     reset.addEventListener(
 
@@ -632,7 +670,9 @@
             try {
 
                 await request({
+
                     reset: true
+
                 });
 
                 intro();
@@ -646,26 +686,6 @@
                 setBusy(false);
 
             }
-
-        }
-
-    );
-
-    // ==========================================
-    // CLOSE WHEN CLICKING OUTSIDE
-    // ==========================================
-
-    document.addEventListener(
-
-        "click",
-
-        event => {
-
-            if (panel.hidden) return;
-
-            if (root.contains(event.target)) return;
-
-            show(false, false);
 
         }
 

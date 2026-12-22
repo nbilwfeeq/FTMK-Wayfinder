@@ -187,6 +187,9 @@ function pageUrl($number, $search, $type, $floor)
     <link rel="stylesheet"
           href="<?php echo $baseUrl; ?>assets/css/app.css">
 
+    <link rel="stylesheet"
+        href="<?= e($baseUrl) ?>assets/css/facilities.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 

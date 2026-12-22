@@ -560,3 +560,315 @@ html.dark .wf-chat {
         height: min(590px, calc(100dvh - 94px));
     }
 }
+
+/* ==========================================
+   NARA - PREMIUM FACILITY ACTION BUTTONS
+   FTMK WAYFINDER
+   ========================================== */
+
+.wf-chat .wf-chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   BASE BUTTON DESIGN
+   ========================================== */
+
+.wf-chat .wf-chat-action {
+
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 auto;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 13px;
+
+    border-radius: 11px;
+
+    border: 1px solid var(--wf-chat-border);
+
+    background: var(--wf-chat-soft);
+
+    color: var(--wf-chat-text);
+
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        background-color 220ms ease,
+
+        background-position 650ms ease,
+
+        border-color 220ms ease,
+
+        box-shadow 220ms ease,
+
+        color 220ms ease;
+
+}
+
+/* ==========================================
+   PRIMARY - GET DIRECTIONS
+   ========================================== */
+
+.wf-chat .wf-chat-action:first-child {
+
+    background-color: #FAB61A;
+
+    background-image: linear-gradient(115deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.42) 48%,
+            transparent 66%);
+
+    background-size: 250% 100%;
+
+    background-position: 100% 0;
+
+    background-repeat: no-repeat;
+
+    color: #111111;
+
+    border-color: #FAB61A;
+
+    box-shadow:
+
+        0 3px 8px rgba(250, 182, 26, 0.12);
+
+}
+
+/* ==========================================
+   ARROW ICON
+   ========================================== */
+
+.wf-chat .wf-chat-action::after {
+
+    content: "\2192" / "";
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    transition:
+
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+.wf-chat .wf-chat-action:first-child::after {
+
+    content: "\2197" / "";
+
+}
+
+/* ==========================================
+   HOVER ANIMATIONS
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-chat .wf-chat-action:hover {
+
+        transform: translateY(-3px);
+
+        border-color: rgba(250, 182, 26, 0.75);
+
+        text-decoration: none;
+
+    }
+
+    /* Primary button hover */
+
+    .wf-chat .wf-chat-action:first-child:hover {
+
+        background-color: #FFC83D;
+
+        background-position: 0% 0;
+
+        color: #111111;
+
+        border-color: #FFC83D;
+
+        box-shadow:
+
+            0 7px 18px rgba(250, 182, 26, 0.24),
+
+            0 0 0 3px rgba(250, 182, 26, 0.08);
+
+    }
+
+    /* Secondary button hover */
+
+    .wf-chat .wf-chat-action:not(:first-child):hover {
+
+        background-color: rgba(250, 182, 26, 0.09);
+
+        border-color: #FAB61A;
+
+        color: #9A6B00;
+
+        box-shadow:
+
+            0 5px 12px rgba(0, 0, 0, 0.06);
+
+    }
+
+    /* Secondary arrow movement */
+
+    .wf-chat .wf-chat-action:hover::after {
+
+        transform: translateX(3px);
+
+    }
+
+    /* Primary arrow movement */
+
+    .wf-chat .wf-chat-action:first-child:hover::after {
+
+        transform: translate(2px, -2px);
+
+    }
+
+}
+
+/* ==========================================
+   DARK MODE
+   ========================================== */
+
+html.dark .wf-chat .wf-chat-action:not(:first-child) {
+
+    background-color: #2C2C2C;
+
+    border-color: #424242;
+
+    color: #F5F5F5;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    html.dark .wf-chat .wf-chat-action:not(:first-child):hover {
+
+        background-color: rgba(250, 182, 26, 0.12);
+
+        border-color: #FAB61A;
+
+        color: #FAB61A;
+
+        box-shadow:
+
+            0 5px 12px rgba(0, 0, 0, 0.25);
+
+    }
+
+}
+
+/* ==========================================
+   BUTTON PRESS EFFECT
+   ========================================== */
+
+.wf-chat .wf-chat-action:active {
+
+    transform: translateY(0) scale(0.96);
+
+    box-shadow: none;
+
+    transition-duration: 100ms;
+
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+.wf-chat .wf-chat-action:focus-visible {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 3px;
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .wf-chat .wf-chat-actions {
+
+        gap: 7px;
+
+    }
+
+    .wf-chat .wf-chat-action {
+
+        min-height: 44px;
+
+        padding: 10px 11px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wf-chat .wf-chat-action,
+
+    .wf-chat .wf-chat-action::after {
+
+        transition: none;
+
+        animation: none;
+
+        transform: none;
+
+    }
+
+    .wf-chat .wf-chat-action:hover,
+
+    .wf-chat .wf-chat-action:active,
+
+    .wf-chat .wf-chat-action:hover::after {
+
+        transform: none;
+
+    }
+
+}

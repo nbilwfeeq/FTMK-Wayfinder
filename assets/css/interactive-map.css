@@ -1,0 +1,1338 @@
+/* ==========================================
+   FTMK WAYFINDER
+   PREMIUM INTERACTIVE MAP INTERFACE
+
+   UI styling only.
+   Navigation engine remains unchanged.
+   ========================================== */
+
+:root {
+
+    --wf-nav-yellow: #FAB61A;
+
+    --wf-nav-yellow-hover: #FFC83D;
+
+    --wf-nav-surface: #FFFFFF;
+
+    --wf-nav-soft: #F5F5F7;
+
+    --wf-nav-text: #171717;
+
+    --wf-nav-muted: #737373;
+
+    --wf-nav-border: #E5E5E7;
+
+    --wf-nav-accent: #946200;
+
+    --wf-nav-glow: rgba(250, 182, 26, 0.10);
+
+    --wf-nav-shadow: rgba(0, 0, 0, 0.08);
+
+}
+
+html.dark {
+
+    --wf-nav-surface: #202020;
+
+    --wf-nav-soft: #292929;
+
+    --wf-nav-text: #F5F5F5;
+
+    --wf-nav-muted: #AAAAAA;
+
+    --wf-nav-border: #383838;
+
+    --wf-nav-accent: #FAB61A;
+
+    --wf-nav-glow: rgba(250, 182, 26, 0.09);
+
+    --wf-nav-shadow: rgba(0, 0, 0, 0.30);
+
+}
+
+/* ==========================================
+   01. OUTER INTERACTIVE MAP PAGE
+   ========================================== */
+
+.wayfinder-map-page .wayfinder-map-heading h1 {
+
+    color: var(--wf-nav-text);
+
+    letter-spacing: -0.055em;
+
+}
+
+/* Page heading description */
+
+.wayfinder-map-page .wayfinder-map-heading p {
+
+    color: var(--wf-nav-muted);
+
+}
+
+/* Eyebrow indicator */
+
+.wayfinder-map-page .wayfinder-map-eyebrow::before {
+
+    box-shadow:
+
+        0 0 0 5px rgba(250, 182, 26, 0.10),
+
+        0 0 18px rgba(250, 182, 26, 0.28);
+
+}
+
+/* ==========================================
+   BROWSE FACILITIES BUTTON
+   ========================================== */
+
+.wayfinder-map-page .wayfinder-map-browse {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    color:
+        var(--wf-nav-text);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 999px;
+
+    transition:
+
+        transform 250ms ease,
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+.wayfinder-map-page .wayfinder-map-browse svg:last-child {
+
+    transition:
+        transform 300ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wayfinder-map-page .wayfinder-map-browse:hover {
+
+        transform: translateY(-3px);
+
+        background-color:
+            var(--wf-nav-glow);
+
+        border-color: #FAB61A;
+
+        color:
+            var(--wf-nav-accent);
+
+        box-shadow:
+
+            0 8px 20px var(--wf-nav-shadow);
+
+    }
+
+    .wayfinder-map-page .wayfinder-map-browse:hover svg:last-child {
+
+        transform: translate(2px, -2px);
+
+    }
+
+}
+
+.wayfinder-map-page .wayfinder-map-browse:active {
+
+    transform: scale(0.97);
+
+}
+
+/* ==========================================
+   NAVIGATION WORKSPACE FRAME
+   ========================================== */
+
+.wayfinder-map-page .wayfinder-map-workspace {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    border-color:
+        var(--wf-nav-border);
+
+    box-shadow:
+
+        0 16px 50px var(--wf-nav-shadow);
+
+    transition:
+
+        box-shadow 300ms ease,
+
+        border-color 300ms ease;
+
+}
+
+/* Toolbar */
+
+.wayfinder-map-page .wayfinder-map-toolbar {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    border-color:
+        var(--wf-nav-border);
+
+}
+
+.wayfinder-map-page .wayfinder-map-toolbar-icon {
+
+    background-color:
+        rgba(250, 182, 26, 0.13);
+
+    color:
+        var(--wf-nav-accent);
+
+    transition:
+
+        background-color 250ms ease,
+
+        color 250ms ease;
+
+}
+
+.wayfinder-map-page .wayfinder-map-toolbar-icon svg {
+
+    transition:
+        transform 300ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wayfinder-map-page .wayfinder-map-toolbar-brand:hover .wayfinder-map-toolbar-icon {
+
+        background-color: #FAB61A;
+
+        color: #111111;
+
+    }
+
+    .wayfinder-map-page .wayfinder-map-toolbar-brand:hover .wayfinder-map-toolbar-icon svg {
+
+        transform: scale(1.10);
+
+    }
+
+}
+
+/* ==========================================
+   02. INDOOR NAVIGATION INTERFACE
+   ========================================== */
+
+/*
+   Scoped to the indoor navigation layout.
+
+   Do not change the map canvas,
+   iframe dimensions or SVG transforms.
+*/
+
+body>.container>.layout>.sidebar,
+
+body>.container>.layout>.navigation-map-section,
+
+body>.container>.steps {
+
+    font-family:
+
+        "Inter",
+
+        -apple-system,
+
+        BlinkMacSystemFont,
+
+        "Segoe UI",
+
+        sans-serif;
+
+    color:
+        var(--wf-nav-text);
+
+}
+
+/* ==========================================
+   NAVIGATION PROGRESS STEPS
+   ========================================== */
+
+body>.container>.steps .step {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 12px;
+
+    color:
+        var(--wf-nav-muted);
+
+    font-weight: 600;
+
+    transition:
+
+        background-color 300ms ease,
+
+        border-color 300ms ease,
+
+        color 300ms ease,
+
+        box-shadow 300ms ease;
+
+}
+
+body>.container>.steps .step.active {
+
+    background-color: #FAB61A;
+
+    border-color: #FAB61A;
+
+    color: #111111;
+
+    box-shadow:
+
+        0 5px 16px rgba(250, 182, 26, 0.17);
+
+}
+
+/* ==========================================
+   SIDEBAR NAVIGATION CARDS
+   ========================================== */
+
+body>.container>.layout>.sidebar>.card {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    border: 1px solid var(--wf-nav-border);
+
+    border-radius: 20px;
+
+    box-shadow:
+
+        0 4px 16px var(--wf-nav-shadow);
+
+    transition:
+
+        border-color 300ms ease,
+
+        box-shadow 350ms ease,
+
+        background-color 300ms ease;
+
+}
+
+/* Sidebar card headings */
+
+body>.container>.layout>.sidebar>.card h2 {
+
+    color:
+        var(--wf-nav-text);
+
+    font-weight: 700;
+
+    letter-spacing: -0.025em;
+
+}
+
+/* Muted text */
+
+body>.container>.layout>.sidebar>.card label,
+
+body>.container>.layout>.sidebar>.card .muted,
+
+body>.container>.layout>.sidebar>.card legend {
+
+    color:
+        var(--wf-nav-muted);
+
+}
+
+/* Golden ambient glow */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body>.container>.layout>.sidebar>.card:hover {
+
+        border-color:
+
+            rgba(250, 182, 26, 0.65);
+
+        background-image:
+
+            radial-gradient(ellipse at top right,
+
+                var(--wf-nav-glow),
+
+                transparent 72%);
+
+        box-shadow:
+
+            0 12px 30px var(--wf-nav-shadow),
+
+            0 0 0 1px rgba(250, 182, 26, 0.05);
+
+    }
+
+}
+
+/* Keep focus indication on active panel */
+
+body>.container>.layout>.sidebar>.card:focus-within {
+
+    border-color:
+
+        rgba(250, 182, 26, 0.75);
+
+}
+
+/* ==========================================
+   03. LOCATION & DESTINATION INPUTS
+   ========================================== */
+
+body>.container>.layout>.sidebar :is(input[type="search"],
+
+    input[type="text"],
+
+    input:not([type]),
+
+    select,
+
+    input[type="file"]:not([hidden])) {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    color:
+        var(--wf-nav-text);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 12px;
+
+    transition:
+
+        border-color 250ms ease,
+
+        background-color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+/* Search placeholders */
+
+body>.container>.layout>.sidebar input::placeholder {
+
+    color:
+        var(--wf-nav-muted);
+
+    opacity: 1;
+
+}
+
+/* Search focus */
+
+body>.container>.layout>.sidebar :is(input[type="search"],
+
+    input[type="text"],
+
+    input:not([type]),
+
+    select,
+
+    input[type="file"]:not([hidden])):focus {
+
+    border-color: #FAB61A;
+
+    box-shadow:
+
+        0 0 0 4px rgba(250, 182, 26, 0.12);
+
+    outline: none;
+
+}
+
+/* Input hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body>.container>.layout>.sidebar :is(input[type="search"],
+
+        input[type="text"],
+
+        input:not([type]),
+
+        select,
+
+        input[type="file"]:not([hidden])):not(:disabled):hover {
+
+        border-color:
+
+            rgba(250, 182, 26, 0.75);
+
+    }
+
+}
+
+/* ==========================================
+   SEARCH RESULT SUGGESTIONS
+   ========================================== */
+
+/*
+   Style accessible suggestion lists when
+   the existing search uses these roles.
+
+   Visibility, positioning and selection
+   are still controlled by the original code.
+*/
+
+body>.container>.layout>.sidebar [role="listbox"] {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    color:
+        var(--wf-nav-text);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 14px;
+
+    box-shadow:
+
+        0 10px 30px var(--wf-nav-shadow);
+
+}
+
+body>.container>.layout>.sidebar [role="option"] {
+
+    color:
+        var(--wf-nav-text);
+
+    transition:
+
+        background-color 200ms ease,
+
+        color 200ms ease;
+
+}
+
+body>.container>.layout>.sidebar [role="option"]:hover,
+
+body>.container>.layout>.sidebar [role="option"][aria-selected="true"] {
+
+    background-color:
+        var(--wf-nav-glow);
+
+    color:
+        var(--wf-nav-accent);
+
+}
+
+/* ==========================================
+   04. IMAGE UPLOAD BUTTON
+   ========================================== */
+
+body>.container>.layout>.sidebar input[type="file"]::file-selector-button {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    color:
+        var(--wf-nav-text);
+
+    border: 1px solid var(--wf-nav-border);
+
+    border-radius: 8px;
+
+    padding: 8px 12px;
+
+    margin-inline-end: 10px;
+
+    font: inherit;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        color 250ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    body>.container>.layout>.sidebar input[type="file"]:not(:disabled) ::file-selector-button:hover {
+
+        background-color: #FAB61A;
+
+        border-color: #FAB61A;
+
+        color: #111111;
+
+    }
+
+}
+
+/* ==========================================
+   UPLOADED IMAGE PREVIEW
+   ========================================== */
+
+body>.container>.layout>.sidebar #preview {
+
+    border-radius: 12px;
+
+}
+
+/* Progress indicator */
+
+body>.container>.layout>.sidebar #progressBar {
+
+    accent-color: #FAB61A;
+
+}
+
+/* ==========================================
+   DETECTED LOCATION PANEL
+   ========================================== */
+
+body>.container>.layout>.sidebar .location {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    border-left-color: #FAB61A;
+
+    border-radius: 10px;
+
+}
+
+body>.container>.layout>.sidebar #roomName {
+
+    color:
+        var(--wf-nav-text);
+
+}
+
+body>.container>.layout>.sidebar #floorLevel {
+
+    color:
+        var(--wf-nav-muted);
+
+}
+
+/* ==========================================
+   05. ROUTE PREFERENCE CARDS
+   ========================================== */
+
+body>.container>.layout>.sidebar .route-preferences label {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 12px;
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+body>.container>.layout>.sidebar .route-preferences strong {
+
+    color:
+        var(--wf-nav-text);
+
+    font-weight: 700;
+
+}
+
+body>.container>.layout>.sidebar .route-preferences input {
+
+    accent-color: #FAB61A;
+
+}
+
+/* Selected route preference */
+
+body>.container>.layout>.sidebar .route-preferences label:has(input:checked) {
+
+    background-color:
+        var(--wf-nav-glow);
+
+    border-color: #FAB61A;
+
+    box-shadow:
+
+        0 0 0 1px rgba(250, 182, 26, 0.10);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    body>.container>.layout>.sidebar .route-preferences label:hover {
+
+        border-color:
+            rgba(250, 182, 26, 0.75);
+
+        background-color:
+            var(--wf-nav-glow);
+
+    }
+
+}
+
+/* ==========================================
+   06. PRIMARY ACTION BUTTONS
+   ========================================== */
+
+/*
+   Only style actual navigation controls.
+
+   The .mf-floor buttons used to render
+   the 3D building are NOT included.
+*/
+
+body>.container>.layout>.sidebar #scanButton,
+
+body>.container>.layout>.sidebar #routeButton,
+
+body>.container>.layout>.navigation-map-section #campus-open-floor {
+
+    background-color: #FAB61A;
+
+    background-image:
+
+        linear-gradient(115deg,
+
+            transparent 30%,
+
+            rgba(255, 255, 255, 0.42) 48%,
+
+            transparent 66%);
+
+    background-size: 250% 100%;
+
+    background-position: 100% 0;
+
+    background-repeat: no-repeat;
+
+    color: #111111;
+
+    border-radius: 12px;
+
+    font-weight: 700;
+
+    transition:
+
+        background-color 250ms ease,
+
+        background-position 650ms ease,
+
+        transform 220ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+/* Primary hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body>.container>.layout>.sidebar #scanButton:not(:disabled):hover,
+
+    body>.container>.layout>.sidebar #routeButton:not(:disabled):hover,
+
+    body>.container>.layout>.navigation-map-section #campus-open-floor:not(:disabled):hover {
+
+        background-color: #FFC83D;
+
+        background-position: 0% 0;
+
+        transform: translateY(-2px);
+
+        box-shadow:
+
+            0 9px 24px rgba(250, 182, 26, 0.22);
+
+    }
+
+}
+
+/* Primary click */
+
+body>.container>.layout>.sidebar #scanButton:not(:disabled):active,
+
+body>.container>.layout>.sidebar #routeButton:not(:disabled):active,
+
+body>.container>.layout>.navigation-map-section #campus-open-floor:not(:disabled):active {
+
+    transform: scale(0.97);
+
+    transition-duration: 100ms;
+
+}
+
+/* ==========================================
+   07. SECONDARY BUTTONS
+   ========================================== */
+
+body>.container>.layout>.sidebar button.secondary,
+
+body>.container>.layout>.navigation-map-section button.secondary {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    color:
+        var(--wf-nav-text);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 10px;
+
+    transition:
+
+        background-color 250ms ease,
+
+        color 250ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        transform 220ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    body>.container>.layout>.sidebar button.secondary:not(:disabled):hover,
+
+    body>.container>.layout>.navigation-map-section button.secondary:not(:disabled):hover {
+
+        background-color:
+            var(--wf-nav-glow);
+
+        border-color: #FAB61A;
+
+        color:
+            var(--wf-nav-accent);
+
+        box-shadow:
+
+            0 5px 12px var(--wf-nav-shadow);
+
+    }
+
+}
+
+body>.container>.layout>.sidebar button.secondary:not(:disabled):active,
+
+body>.container>.layout>.navigation-map-section button.secondary:not(:disabled):active {
+
+    transform: scale(0.96);
+
+}
+
+/* ==========================================
+   08. INTERACTIVE MAP PANEL
+   ========================================== */
+
+/*
+   Outer map panel styling only.
+
+   No modifications to:
+   - Map canvas
+   - SVG dimensions
+   - Touch gestures
+   - 3D stage
+   - Floor transforms
+   - Map coordinate calculations
+*/
+
+body>.container>.layout>.navigation-map-section {
+
+    background-color:
+        var(--wf-nav-surface);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 20px;
+
+    box-shadow:
+
+        0 6px 22px var(--wf-nav-shadow);
+
+}
+
+/* Map header */
+
+.navigation-map-section .map-header h2 {
+
+    color:
+        var(--wf-nav-text);
+
+    font-weight: 700;
+
+    letter-spacing: -0.025em;
+
+}
+
+.navigation-map-section .map-header p {
+
+    color:
+        var(--wf-nav-muted);
+
+}
+
+/* ==========================================
+   09. 3D OVERVIEW & LEVEL BUTTONS
+   ========================================== */
+
+.navigation-map-section .mf-tabs button {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    color:
+        var(--wf-nav-text);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition:
+
+        border-color 250ms ease,
+
+        background-color 250ms ease,
+
+        color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        transform 200ms ease;
+
+}
+
+/* Currently active view */
+
+.navigation-map-section .mf-tabs button[aria-pressed="true"] {
+
+    background-color: #FAB61A;
+
+    border-color: #FAB61A;
+
+    color: #111111;
+
+    box-shadow:
+
+        0 4px 14px rgba(250, 182, 26, 0.18);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .navigation-map-section .mf-tabs button:not([aria-pressed="true"]):not(:disabled):hover {
+
+        background-color:
+            var(--wf-nav-glow);
+
+        border-color: #FAB61A;
+
+        color:
+            var(--wf-nav-accent);
+
+    }
+
+}
+
+.navigation-map-section .mf-tabs button:not(:disabled):active {
+
+    transform: scale(0.96);
+
+}
+
+/* ==========================================
+   10. MAP ZOOM CONTROLS
+   ========================================== */
+
+.navigation-map-section .map-zoom-tools output {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    border: 1px solid var(--wf-nav-border);
+
+    border-radius: 9px;
+
+    padding: 10px 12px;
+
+    color:
+        var(--wf-nav-text);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.navigation-map-section .map-zoom-tools .muted {
+
+    color:
+        var(--wf-nav-muted);
+
+}
+
+/* ==========================================
+   11. 3D CONTROL SLIDERS
+   ========================================== */
+
+/*
+   Only the colour of the existing controls.
+
+   Min/max values and slider event listeners
+   remain exactly as originally implemented.
+*/
+
+.navigation-map-section #mf-controls label {
+
+    color:
+        var(--wf-nav-muted);
+
+    font-weight: 600;
+
+}
+
+.navigation-map-section #mf-controls input[type="range"] {
+
+    accent-color: #FAB61A;
+
+}
+
+/* ==========================================
+   12. CAMPUS LEVEL CONTROL BUTTONS
+
+   UI controls only.
+   3D building stays unchanged.
+   ========================================== */
+
+.navigation-map-section .campus-levels button {
+
+    background-color: #292929;
+
+    border-color: #414141;
+
+    border-radius: 10px;
+
+    color: #F5F5F5;
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        color 250ms ease;
+
+}
+
+.navigation-map-section .campus-levels button[aria-pressed="true"] {
+
+    background-color: #FAB61A;
+
+    border-color: #FAB61A;
+
+    color: #111111;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .navigation-map-section .campus-levels button:not([aria-pressed="true"]):not(:disabled):hover {
+
+        background-color: #393321;
+
+        border-color: #FAB61A;
+
+        color: #FAB61A;
+
+    }
+
+}
+
+/* ==========================================
+   13. MAP LEGEND & INFORMATION
+   ========================================== */
+
+.navigation-map-section .map-legend {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    border: 1px solid var(--wf-nav-border);
+
+    border-radius: 12px;
+
+    color:
+        var(--wf-nav-muted);
+
+}
+
+.navigation-map-section .map-tip {
+
+    color:
+        var(--wf-nav-muted);
+
+}
+
+/*
+   Original map legend colours remain unchanged.
+
+   We do not modify:
+   .dot
+   .route-key
+   .map-label
+   .checkpoint-hit
+*/
+
+/* ==========================================
+   14. ROUTE SUMMARY
+   ========================================== */
+
+body>.container>.layout>.sidebar #route-summary {
+
+    border-color:
+        var(--wf-nav-border);
+
+}
+
+body>.container>.layout>.sidebar #route-summary h2,
+
+body>.container>.layout>.sidebar #route-summary strong {
+
+    color:
+        var(--wf-nav-text);
+
+}
+
+/* ==========================================
+   15. ROUTE CHECKPOINT CONTROLS
+   ========================================== */
+
+.navigation-map-section .checkpoint-panel {
+
+    border-color:
+        var(--wf-nav-border);
+
+}
+
+.navigation-map-section .checkpoint-buttons button {
+
+    background-color:
+        var(--wf-nav-soft);
+
+    border-color:
+        var(--wf-nav-border);
+
+    border-radius: 10px;
+
+    color:
+        var(--wf-nav-text);
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        color 250ms ease,
+
+        transform 200ms ease;
+
+}
+
+.navigation-map-section .checkpoint-buttons button[aria-pressed="true"] {
+
+    background-color: #FAB61A;
+
+    border-color: #FAB61A;
+
+    color: #111111;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .navigation-map-section .checkpoint-buttons button:not([aria-pressed="true"]):not(:disabled):hover {
+
+        background-color:
+            var(--wf-nav-glow);
+
+        border-color: #FAB61A;
+
+        color:
+            var(--wf-nav-accent);
+
+    }
+
+}
+
+/* ==========================================
+   16. TECHNICAL DETAILS
+   ========================================== */
+
+body>.container>.layout>.sidebar details.card summary {
+
+    color:
+        var(--wf-nav-text);
+
+    font-weight: 600;
+
+    transition:
+        color 250ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    body>.container>.layout>.sidebar details.card summary:hover {
+
+        color:
+            var(--wf-nav-accent);
+
+    }
+
+}
+
+/* ==========================================
+   17. KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+body>.container>.layout>.sidebar :is(button, summary):focus-visible,
+
+.navigation-map-section button:not(.mf-floor):focus-visible,
+
+.wayfinder-map-page .wayfinder-map-browse:focus-visible {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 3px;
+
+}
+
+/* ==========================================
+   18. MOBILE RESPONSIVE FINISHING
+   ========================================== */
+
+/*
+   No changes to the existing
+   mobile grid, canvas or camera visibility.
+*/
+
+@media (max-width: 800px) {
+
+    body>.container>.layout>.sidebar>.card,
+
+    body>.container>.layout>.navigation-map-section {
+
+        border-radius: 16px;
+
+    }
+
+    body>.container>.steps .step {
+
+        border-radius: 10px;
+
+    }
+
+    .navigation-map-section .mf-tabs button {
+
+        border-radius: 9px;
+
+    }
+
+}
+
+/* ==========================================
+   19. REDUCED MOTION
+   ========================================== */
+
+/*
+   Only disable newly styled UI transitions.
+
+   Existing route animation and map rendering
+   keep their own original accessibility rules.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wayfinder-map-page .wayfinder-map-browse,
+
+    .wayfinder-map-page .wayfinder-map-browse svg,
+
+    .wayfinder-map-page .wayfinder-map-toolbar-icon,
+
+    .wayfinder-map-page .wayfinder-map-toolbar-icon svg,
+
+    body>.container>.steps .step,
+
+    body>.container>.layout>.sidebar>.card,
+
+    body>.container>.layout>.sidebar button,
+
+    body>.container>.layout>.sidebar input,
+
+    body>.container>.layout>.sidebar select,
+
+    body>.container>.layout>.sidebar label,
+
+    .navigation-map-section button:not(.mf-floor) {
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}

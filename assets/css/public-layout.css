@@ -1,0 +1,1309 @@
+/* ==========================================
+   FTMK WAYFINDER
+   SIGNATURE PUBLIC LAYOUT
+
+   Shared Navbar & Footer
+   Visual enhancement only
+   ========================================== */
+
+
+/* ==========================================
+   01. PUBLIC NAVBAR VARIABLES
+   ========================================== */
+
+#site-header {
+
+    --public-yellow: #FAB61A;
+
+    --public-yellow-hover: #FFC83D;
+
+    --public-surface: #FFFFFF;
+
+    --public-soft: #F5F5F7;
+
+    --public-text: #171717;
+
+    --public-muted: #737373;
+
+    --public-border: #E5E5E7;
+
+    --public-accent: #946200;
+
+    --public-glow:
+        rgba(250, 182, 26, 0.10);
+
+    --public-shadow:
+        rgba(0, 0, 0, 0.08);
+
+    background-color:
+        rgba(255, 255, 255, 0.88);
+
+    background-image:
+
+        linear-gradient(110deg,
+
+            rgba(250, 182, 26, 0.025),
+
+            transparent 35%,
+
+            transparent 75%,
+
+            rgba(250, 182, 26, 0.025));
+
+    border-color:
+        var(--public-border);
+
+    box-shadow:
+
+        0 4px 22px rgba(0, 0, 0, 0.025);
+
+}
+
+
+/* ==========================================
+   02. DARK MODE NAVBAR
+   ========================================== */
+
+html.dark #site-header {
+
+    --public-surface: #202020;
+
+    --public-soft: #292929;
+
+    --public-text: #F5F5F5;
+
+    --public-muted: #AAAAAA;
+
+    --public-border: #383838;
+
+    --public-accent: #FAB61A;
+
+    --public-glow:
+        rgba(250, 182, 26, 0.10);
+
+    --public-shadow:
+        rgba(0, 0, 0, 0.30);
+
+    background-color:
+        rgba(32, 32, 32, 0.91);
+
+    box-shadow:
+
+        0 5px 25px rgba(0, 0, 0, 0.18);
+
+}
+
+
+/* ==========================================
+   03. NAVBAR BRANDING
+   ========================================== */
+
+#site-header>nav>a:first-child {
+
+    text-decoration: none;
+
+}
+
+#site-header>nav>a:first-child img {
+
+    transition:
+
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        filter 300ms ease;
+
+}
+
+#site-header>nav>a:first-child>div>span:first-child {
+
+    transition:
+        color 250ms ease;
+
+}
+
+#site-header>nav>a:first-child>div {
+
+    border-color:
+        var(--public-border);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header>nav>a:first-child:hover img {
+
+        transform: scale(1.045);
+
+        filter:
+
+            drop-shadow(0 3px 8px rgba(250, 182, 26, 0.15));
+
+    }
+
+    #site-header>nav>a:first-child:hover>div>span:first-child {
+
+        color:
+            var(--public-accent);
+
+    }
+
+}
+
+
+/* ==========================================
+   04. DESKTOP NAVIGATION LINKS
+   ========================================== */
+
+#site-header>nav>div>a.relative {
+
+    text-decoration: none;
+
+    transition:
+
+        color 250ms ease;
+
+}
+
+/*
+   Only inactive links receive a new underline.
+   The original active indicator remains intact.
+*/
+
+#site-header>nav>div>a.relative:not([aria-current="page"])::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: -4px;
+
+    height: 3px;
+
+    border-radius: 999px;
+
+    background-color: #FAB61A;
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        opacity 250ms ease;
+
+}
+
+/* Existing active indicator */
+
+#site-header>nav>div>a.relative[aria-current="page"]>span {
+
+    box-shadow:
+
+        0 0 12px rgba(250, 182, 26, 0.32);
+
+}
+
+#site-header>nav>div>a.relative[aria-current="page"] {
+
+    color:
+        var(--public-text);
+
+    font-weight: 600;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header>nav>div>a.relative:hover {
+
+        color:
+            var(--public-accent);
+
+    }
+
+    #site-header>nav>div>a.relative:not([aria-current="page"]) :is(svg) {
+
+        transition:
+            transform 250ms ease;
+
+    }
+
+    #site-header>nav>div>a.relative:not([aria-current="page"]):hover::after {
+
+        transform: scaleX(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+#site-header>nav>div>a.relative:not([aria-current="page"]):focus-visible::after {
+
+    transform: scaleX(1);
+
+    opacity: 1;
+
+}
+
+
+/* ==========================================
+   05. LANGUAGE SWITCH
+   ========================================== */
+
+#site-header [role="group"]:has(> a[hreflang]) {
+
+    background-color:
+        var(--public-soft);
+
+    border-color:
+        var(--public-border);
+
+    transition:
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+#site-header a[hreflang] {
+
+    text-decoration: none;
+
+    transition:
+
+        transform 220ms ease,
+
+        background-color 250ms ease,
+
+        color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+/* Active language */
+
+#site-header a[hreflang][aria-current="true"] {
+
+    background-color: #FAB61A;
+
+    color: #111111;
+
+    box-shadow:
+
+        0 3px 10px rgba(250, 182, 26, 0.23);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header [role="group"]:has(> a[hreflang]):hover {
+
+        border-color:
+            rgba(250, 182, 26, 0.45);
+
+    }
+
+    #site-header a[hreflang]:not([aria-current="true"]):hover {
+
+        background-color:
+            var(--public-surface);
+
+        color:
+            var(--public-accent);
+
+    }
+
+    #site-header a[hreflang][aria-current="true"]:hover {
+
+        background-color: #FFC83D;
+
+        box-shadow:
+
+            0 3px 12px rgba(250, 182, 26, 0.32);
+
+    }
+
+}
+
+#site-header a[hreflang]:active {
+
+    transform: scale(0.92);
+
+}
+
+
+/* ==========================================
+   06. THEME TOGGLE
+   ========================================== */
+
+#site-header .theme-toggle {
+
+    background-color:
+        var(--public-soft);
+
+    border-color:
+        var(--public-border);
+
+    color:
+        var(--public-accent);
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        color 250ms ease,
+
+        transform 220ms ease;
+
+}
+
+#site-header .theme-toggle svg {
+
+    transition:
+
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header .theme-toggle:hover {
+
+        background-color: #FAB61A;
+
+        border-color: #FAB61A;
+
+        color: #111111;
+
+        box-shadow:
+
+            0 0 0 4px rgba(250, 182, 26, 0.10),
+
+            0 5px 15px rgba(250, 182, 26, 0.18);
+
+    }
+
+    #site-header .theme-toggle:hover svg {
+
+        transform:
+
+            rotate(35deg) scale(1.08);
+
+    }
+
+}
+
+#site-header .theme-toggle:active {
+
+    transform: scale(0.92);
+
+}
+
+
+/* ==========================================
+   07. SIGN IN & ADMIN CONSOLE BUTTONS
+   ========================================== */
+
+/*
+   Retain the original button colours.
+   Add a golden shine during hover.
+*/
+
+#site-header a[href*="pages/login.php"],
+
+#site-header a[href*="admin/index.php"] {
+
+    background-image:
+
+        linear-gradient(115deg,
+
+            transparent 30%,
+
+            rgba(255, 255, 255, 0.42) 48%,
+
+            transparent 66%);
+
+    background-size: 250% 100%;
+
+    background-repeat: no-repeat;
+
+    background-position: 100% 0;
+
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+
+        background-color 250ms ease,
+
+        background-position 650ms ease,
+
+        color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+#site-header a[href*="pages/login.php"] svg,
+
+#site-header a[href*="admin/index.php"] svg {
+
+    transition:
+
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header a[href*="pages/login.php"]:hover,
+
+    #site-header a[href*="admin/index.php"]:hover {
+
+        transform: translateY(-2px);
+
+        background-color: #FAB61A;
+
+        background-position: 0% 0;
+
+        color: #111111;
+
+        box-shadow:
+
+            0 7px 20px rgba(250, 182, 26, 0.25),
+
+            0 0 0 3px rgba(250, 182, 26, 0.08);
+
+    }
+
+    #site-header a[href*="pages/login.php"]:hover svg,
+
+    #site-header a[href*="admin/index.php"]:hover svg {
+
+        transform: translate(2px, -2px);
+
+    }
+
+}
+
+#site-header a[href*="pages/login.php"]:active,
+
+#site-header a[href*="admin/index.php"]:active {
+
+    transform: scale(0.96);
+
+    transition-duration: 100ms;
+
+}
+
+
+/* ==========================================
+   08. STUDENT PROFILE TRIGGER
+   ========================================== */
+
+#site-header .navbar-account summary {
+
+    background-color:
+        var(--public-surface);
+
+    border-color:
+        var(--public-border);
+
+    color:
+        var(--public-text);
+
+    transition:
+
+        border-color 250ms ease,
+
+        background-color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+#site-header .navbar-account-avatar {
+
+    transition:
+
+        box-shadow 250ms ease,
+
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header .navbar-account summary:hover {
+
+        border-color: #FAB61A;
+
+        background-color:
+            var(--public-glow);
+
+        box-shadow:
+
+            0 0 0 3px rgba(250, 182, 26, 0.08);
+
+    }
+
+    #site-header .navbar-account summary:hover .navbar-account-avatar {
+
+        transform: scale(1.06);
+
+        box-shadow:
+
+            0 0 0 2px rgba(250, 182, 26, 0.25);
+
+    }
+
+}
+
+#site-header .navbar-account[open] summary {
+
+    border-color: #FAB61A;
+
+    box-shadow:
+
+        0 0 0 3px rgba(250, 182, 26, 0.12);
+
+}
+
+
+/* ==========================================
+   09. STUDENT PROFILE DROPDOWN
+   ========================================== */
+
+#site-header .navbar-account-menu {
+
+    background-color:
+        var(--public-surface);
+
+    background-image:
+
+        radial-gradient(ellipse at top right,
+
+            rgba(250, 182, 26, 0.07),
+
+            transparent 65%);
+
+    border-color:
+        var(--public-border);
+
+    border-radius: 20px;
+
+    color:
+        var(--public-text);
+
+    box-shadow:
+
+        0 18px 50px var(--public-shadow);
+
+}
+
+/*
+   Original dropdown position, width,
+   z-index and open animation remain.
+*/
+
+#site-header .navbar-account-heading {
+
+    border-color:
+        var(--public-border);
+
+}
+
+#site-header .navbar-account-heading span {
+
+    color:
+        var(--public-muted);
+
+}
+
+#site-header .navbar-account-divider {
+
+    background-color:
+        var(--public-border);
+
+    border-color:
+        var(--public-border);
+
+}
+
+
+/* ==========================================
+   10. PROFILE MENU ACTION
+   ========================================== */
+
+#site-header .navbar-profile-link {
+
+    border-radius: 12px;
+
+    transition:
+
+        background-color 250ms ease,
+
+        color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+#site-header .navbar-profile-arrow {
+
+    transition:
+
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header .navbar-profile-link:hover {
+
+        background-color:
+            var(--public-glow);
+
+        color:
+            var(--public-accent);
+
+    }
+
+    #site-header .navbar-profile-link:hover .navbar-profile-arrow {
+
+        transform: translateX(3px);
+
+    }
+
+}
+
+/* Current profile page */
+
+#site-header .navbar-profile-link.is-active {
+
+    background-color:
+        rgba(250, 182, 26, 0.12);
+
+    color:
+        var(--public-accent);
+
+}
+
+
+/* ==========================================
+   11. SIGN OUT BUTTON
+   ========================================== */
+
+/*
+   Preserve the red logout colour.
+   Only enhance hover feedback.
+*/
+
+#site-header .navbar-logout-button {
+
+    border-radius: 12px;
+
+    transition:
+
+        background-color 250ms ease,
+
+        color 250ms ease;
+
+}
+
+#site-header .navbar-logout-button svg {
+
+    transition:
+
+        transform 250ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header .navbar-logout-button:hover {
+
+        background-color:
+            rgba(239, 68, 68, 0.10);
+
+    }
+
+    #site-header .navbar-logout-button:hover svg {
+
+        transform: translateX(3px);
+
+    }
+
+}
+
+
+/* ==========================================
+   12. MOBILE MENU BUTTON
+   ========================================== */
+
+#site-header #mobile-menu-button {
+
+    transition:
+
+        background-color 250ms ease,
+
+        color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        transform 220ms ease;
+
+}
+
+/*
+   The original responsive visibility
+   and menu-toggle JavaScript remain.
+*/
+
+#site-header #mobile-menu-button[aria-expanded="true"] {
+
+    background-color:
+        rgba(250, 182, 26, 0.15);
+
+    color:
+        var(--public-accent);
+
+    box-shadow:
+
+        inset 0 0 0 1px rgba(250, 182, 26, 0.30);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header #mobile-menu-button:hover {
+
+        background-color:
+            var(--public-glow);
+
+        color:
+            var(--public-accent);
+
+    }
+
+}
+
+#site-header #mobile-menu-button:active {
+
+    transform: scale(0.92);
+
+}
+
+
+/* ==========================================
+   13. MOBILE NAVIGATION PANEL
+   ========================================== */
+
+#site-header #mobile-menu {
+
+    background-color:
+        var(--public-surface);
+
+    border-color:
+        var(--public-border);
+
+    box-shadow:
+
+        0 16px 35px var(--public-shadow);
+
+}
+
+/*
+   Do not modify display, overflow,
+   height or mobile breakpoints.
+*/
+
+#site-header #mobile-menu>div>a {
+
+    transition:
+
+        background-color 250ms ease,
+
+        color 250ms ease;
+
+}
+
+#site-header #mobile-menu>div>a svg {
+
+    transition:
+
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    #site-header #mobile-menu>div>a:hover {
+
+        background-color:
+            var(--public-glow);
+
+        color:
+            var(--public-accent);
+
+    }
+
+    #site-header #mobile-menu>div>a:hover svg {
+
+        transform: translateX(3px);
+
+    }
+
+}
+
+#site-header .navbar-mobile-account {
+
+    background-color:
+        var(--public-soft);
+
+    border-color:
+        var(--public-border);
+
+}
+
+
+/* ==========================================
+   14. NAVBAR KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+#site-header :is(a, button, summary):focus-visible {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   15. SIGNATURE FOOTER BACKGROUND
+   ========================================== */
+
+/*
+   Footer remains intentionally dark
+   in both light and dark mode.
+*/
+
+footer.wf-public-footer {
+
+    --footer-yellow: #FAB61A;
+
+    --footer-muted: rgba(255, 255, 255, 0.65);
+
+    background-color: #111111;
+
+    background-image:
+
+        linear-gradient(90deg,
+
+            transparent,
+
+            rgba(250, 182, 26, 0.65),
+
+            transparent),
+
+        radial-gradient(ellipse at 8% 0%,
+
+            rgba(250, 182, 26, 0.07),
+
+            transparent 42%),
+
+        radial-gradient(ellipse at 95% 100%,
+
+            rgba(250, 182, 26, 0.035),
+
+            transparent 38%);
+
+    background-repeat: no-repeat;
+
+    background-size:
+
+        100% 1px,
+
+        100% 100%,
+
+        100% 100%;
+
+    background-position:
+
+        top center,
+
+        center,
+
+        center;
+
+    color: #FFFFFF;
+
+}
+
+
+/* ==========================================
+   16. FOOTER BRANDING
+   ========================================== */
+
+footer.wf-public-footer .wf-footer-brand>a {
+
+    text-decoration: none;
+
+}
+
+footer.wf-public-footer .wf-footer-brand>a>div:first-child {
+
+    background-color: #FAB61A;
+
+    color: #111111;
+
+    box-shadow:
+
+        0 5px 18px rgba(250, 182, 26, 0.14);
+
+    transition:
+
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        box-shadow 300ms ease,
+
+        background-color 250ms ease;
+
+}
+
+footer.wf-public-footer .wf-footer-brand>a>div:last-child>span:first-child {
+
+    transition:
+
+        color 250ms ease;
+
+}
+
+footer.wf-public-footer .wf-footer-brand>p {
+
+    color:
+        var(--footer-muted);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    footer.wf-public-footer .wf-footer-brand>a:hover>div:first-child {
+
+        transform:
+
+            translateY(-3px) rotate(-6deg) scale(1.06);
+
+        background-color: #FFC83D;
+
+        box-shadow:
+
+            0 8px 28px rgba(250, 182, 26, 0.25),
+
+            0 0 0 4px rgba(250, 182, 26, 0.08);
+
+    }
+
+    footer.wf-public-footer .wf-footer-brand>a:hover>div:last-child>span:first-child {
+
+        color: #FAB61A;
+
+    }
+
+}
+
+
+/* ==========================================
+   17. FOOTER LOCATION BADGES
+   ========================================== */
+
+footer.wf-public-footer .wf-footer-brand>div>span.rounded-full {
+
+    border-color:
+        rgba(255, 255, 255, 0.12);
+
+    transition:
+
+        border-color 250ms ease,
+
+        background-color 250ms ease,
+
+        color 250ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    footer.wf-public-footer .wf-footer-brand>div>span.rounded-full:hover {
+
+        background-color:
+            rgba(250, 182, 26, 0.07);
+
+        border-color:
+            rgba(250, 182, 26, 0.35);
+
+        color: #FFFFFF;
+
+    }
+
+}
+
+
+/* ==========================================
+   18. FOOTER SECTION HEADINGS
+   ========================================== */
+
+footer.wf-public-footer h3 {
+
+    color: #FFFFFF;
+
+}
+
+/*
+   Small signature yellow accent.
+   Does not add extra text or change headings.
+*/
+
+footer.wf-public-footer .wf-footer-grid h3::after {
+
+    content: "";
+
+    display: block;
+
+    width: 22px;
+
+    height: 2px;
+
+    margin-top: 9px;
+
+    border-radius: 999px;
+
+    background-color: #FAB61A;
+
+    opacity: 0.85;
+
+    transition:
+
+        width 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    footer.wf-public-footer .wf-footer-grid>div:hover h3::after {
+
+        width: 42px;
+
+    }
+
+}
+
+
+/* ==========================================
+   19. FOOTER NAVIGATION LINKS
+   ========================================== */
+
+footer.wf-public-footer ul a {
+
+    display: inline-block;
+
+    max-width: 100%;
+
+    color:
+        var(--footer-muted);
+
+    text-decoration: none;
+
+    background-image:
+
+        linear-gradient(#FAB61A,
+            #FAB61A);
+
+    background-size: 0% 1px;
+
+    background-position: left bottom;
+
+    background-repeat: no-repeat;
+
+    padding-bottom: 2px;
+
+    transition:
+
+        color 250ms ease,
+
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        background-size 300ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    footer.wf-public-footer ul a:hover {
+
+        color: #FAB61A;
+
+        transform: translateX(4px);
+
+        background-size: 100% 1px;
+
+    }
+
+}
+
+footer.wf-public-footer ul a:focus-visible {
+
+    color: #FAB61A;
+
+    background-size: 100% 1px;
+
+}
+
+
+/* ==========================================
+   20. UNIVERSITY BRANDING LOGOS
+   ========================================== */
+
+/*
+   Preserve original logo artwork,
+   size, position and colour.
+*/
+
+footer.wf-public-footer img[src*="branding/ftmk-white.png"],
+
+footer.wf-public-footer img[src*="branding/utem-white.png"] {
+
+    transition:
+
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        filter 300ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    footer.wf-public-footer img[src*="branding/ftmk-white.png"]:hover,
+
+    footer.wf-public-footer img[src*="branding/utem-white.png"]:hover {
+
+        transform: translateY(-3px);
+
+        filter:
+
+            drop-shadow(0 4px 10px rgba(250, 182, 26, 0.16));
+
+    }
+
+}
+
+
+/* ==========================================
+   21. FOOTER SEPARATOR LINES
+   ========================================== */
+
+footer.wf-public-footer>div>.border-t {
+
+    border-color:
+        rgba(255, 255, 255, 0.12);
+
+}
+
+
+/* ==========================================
+   22. FOOTER KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+footer.wf-public-footer a:focus-visible {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 4px;
+
+    border-radius: 4px;
+
+}
+
+
+/* ==========================================
+   23. REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #site-header a,
+
+    #site-header button,
+
+    #site-header summary,
+
+    #site-header img,
+
+    #site-header svg,
+
+    #site-header .navbar-account-avatar,
+
+    #site-header .navbar-account-menu,
+
+    #site-header>nav>div>a.relative::after,
+
+    footer.wf-public-footer a,
+
+    footer.wf-public-footer img,
+
+    footer.wf-public-footer .wf-footer-brand>a>div:first-child,
+
+    footer.wf-public-footer h3::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+    #site-header>nav>a:first-child:hover img,
+
+    #site-header .theme-toggle:hover svg,
+
+    #site-header a[href*="pages/login.php"]:hover,
+
+    #site-header a[href*="admin/index.php"]:hover,
+
+    #site-header a[href*="pages/login.php"]:hover svg,
+
+    #site-header a[href*="admin/index.php"]:hover svg,
+
+    #site-header .navbar-account summary:hover .navbar-account-avatar,
+
+    footer.wf-public-footer ul a:hover,
+
+    footer.wf-public-footer img:hover,
+
+    footer.wf-public-footer .wf-footer-brand>a:hover>div:first-child {
+
+        transform: none !important;
+
+    }
+
+}

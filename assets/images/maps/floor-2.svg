@@ -1,2 +1,345 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 665" width="1140" height="665"><title>FTMK Level 2</title><style>.room:hover,.facility:hover,.room:focus,.facility:focus{stroke:#f4c44e;stroke-width:4;cursor:pointer} text{font-family:Arial,sans-serif;pointer-events:none}</style><g transform="translate(-119 -250) scale(.97)"><path id="corridor" fill="#F4E6D8" d="M185 582 L333 434 L368 468 L481 354 Q650 230 820 354 L935 470 L973 434 L1126 587 L1104 609 L1258 772 L1092 932 L1041 882 L1046 877 L984 818 L979 824 L872 717 L894 695 L793 638 L819 620 L680 470 L710 442 Q650 463 590 438 L618 479 L481 616 L508 643 L314 836 L255 776 L219 811 L148 740 L181 707 L151 674 L175 650 L148 646 Z" /><polygon id="f2-block-d" points="392,468 500,360 537,398 444,491 429,476 414,491" fill="#C52C05" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Block D" aria-label="Block D"><title>Block D</title></polygon><text x="473" y="423" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">BLOK D</text><polygon id="f2-block-e" points="441,556 556,441 594,479 468,604 451,587 461,577" fill="#104D57" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Block E" aria-label="Block E"><title>Block E</title></polygon><text x="516" y="520" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">BLOK E</text><polygon id="f2-block-c" points="768,398 806,360 925,480 904,501 886,484 870,500" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Block C" aria-label="Block C"><title>Block C</title></polygon><text x="830" y="421" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">BLOK C</text><polygon id="f2-block-b" points="704,471 742,433 870,560 832,598" fill="#906D09" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Block B" aria-label="Block B"><title>Block B</title></polygon><text x="785" y="514" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">BLOK B</text><polygon id="f2-block-a" points="589,328 623,314 675,314 713,328 713,418 688,411 627,411 589,418" fill="#0756B6" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Block A" aria-label="Block A"><title>Block A</title></polygon><text x="620" y="355" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">BLOK A</text><polygon id="f2-a-room-1" points="623,314 675,314 675,337 623,337" fill="#0756B6" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Bilik Bincang" aria-label="Bilik Bincang"><title>Bilik Bincang</title></polygon><text x="649" y="325" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">1</text><polygon id="f2-d-room-1" points="289,502 333,458 390,515 347,558" fill="#C52C05" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Bilik CLeaR FTMK" aria-label="Bilik CLeaR FTMK"><title>Bilik CLeaR FTMK</title></polygon><text x="342" y="509" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">1</text><polygon id="f2-d-room-2" points="248,543 289,502 347,558 305,600" fill="#C52C05" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Permainan Komputer" aria-label="Makmal Permainan Komputer"><title>Makmal Permainan Komputer</title></polygon><text x="299" y="553" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">2</text><polygon id="f2-d-room-3" points="209,582 248,543 305,600 266,639" fill="#C52C05" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Multimedia 2" aria-label="Makmal Multimedia 2"><title>Makmal Multimedia 2</title></polygon><text x="260" y="590" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">3</text><polygon id="f2-d-room-4" points="148,646 198,596 253,650 204,701" fill="#C52C05" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Multimedia 1" aria-label="Makmal Multimedia 1"><title>Makmal Multimedia 1</title></polygon><text x="200" y="649" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">4</text><polygon id="f2-e-room-1" points="384,628 426,585 484,643 442,685" fill="#707173" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Cybersecurity Competence Center (FAIX)" aria-label="Cybersecurity Competence Center (FAIX)"><title>Cybersecurity Competence Center (FAIX)</title></polygon><text x="434" y="634" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">1</text><polygon id="f2-e-room-2" points="346,666 384,628 442,685 403,724" fill="#104D57" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal CCNA &amp; CCNP" aria-label="Makmal CCNA &amp; CCNP"><title>Makmal CCNA &amp; CCNP</title></polygon><text x="395" y="673" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">2</text><polygon id="f2-e-room-3" points="306,706 346,666 403,724 364,763" fill="#104D57" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Fiber Optic" aria-label="Makmal Fiber Optic"><title>Makmal Fiber Optic</title></polygon><text x="356" y="712" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">3</text><polygon id="f2-c-room-1" points="903,528 973,458 1017,502 947,572" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Pangkalan Data 3" aria-label="Makmal Pangkalan Data 3"><title>Makmal Pangkalan Data 3</title></polygon><text x="959" y="515" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">1</text><polygon id="f2-c-room-2" points="947,572 1017,502 1061,546 991,616" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Pangkalan Data 2" aria-label="Makmal Pangkalan Data 2"><title>Makmal Pangkalan Data 2</title></polygon><text x="1003" y="558" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">2</text><polygon id="f2-c-room-3" points="991,616 1061,546 1102,587 1032,657" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Pangkalan Data 1" aria-label="Makmal Pangkalan Data 1"><title>Makmal Pangkalan Data 1</title></polygon><text x="1044" y="598" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">3</text><polygon id="f2-c-room-4" points="1061,686 1131,616 1180,665 1110,735" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Rangkaian 2" aria-label="Makmal Rangkaian 2"><title>Makmal Rangkaian 2</title></polygon><text x="1117" y="681" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">4</text><polygon id="f2-c-room-5" points="1130,754 1173,711 1192,730 1149,773" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Bilik C-Act" aria-label="Bilik C-Act"><title>Bilik C-Act</title></polygon><text x="1161" y="740" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">5</text><polygon id="f2-b-room-1" points="818,636 875,580 915,620 858,677" fill="#707173" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Kepintaran Buatan 3 (FAIX)" aria-label="Makmal Kepintaran Buatan 3 (FAIX)"><title>Makmal Kepintaran Buatan 3 (FAIX)</title></polygon><text x="868" y="626" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">1</text><polygon id="f2-b-room-2" points="896,716 951,661 994,704 938,759" fill="#707173" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Kepintaran Buatan 1 (FAIX)" aria-label="Makmal Kepintaran Buatan 1 (FAIX)"><title>Makmal Kepintaran Buatan 1 (FAIX)</title></polygon><text x="945" y="709" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">2</text><polygon id="f2-b-room-3" points="938,759 994,704 1038,748 982,802" fill="#707173" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Kepintaran Buatan 2 (FAIX)" aria-label="Makmal Kepintaran Buatan 2 (FAIX)"><title>Makmal Kepintaran Buatan 2 (FAIX)</title></polygon><text x="988" y="752" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">3</text><polygon id="f2-b-room-4" points="988,796 1038,744 1077,784 1028,834" fill="#906D09" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Bilik ReCap" aria-label="Bilik ReCap"><title>Bilik ReCap</title></polygon><text x="1031" y="789" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">4</text><polygon id="f2-b-room-5" points="1028,834 1077,784 1117,823 1067,873" fill="#707173" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Makmal Kepintaran Buatan 4 (FAIX)" aria-label="Makmal Kepintaran Buatan 4 (FAIX)"><title>Makmal Kepintaran Buatan 4 (FAIX)</title></polygon><text x="1072" y="830" fill="white" font-size="12" text-anchor="middle" dominant-baseline="middle">5</text><polygon id="f2-d-extra" points="375,498 391,482 406,497 390,514" fill="#C52C05" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Unlabelled area" aria-label="Unlabelled area"><title>Unlabelled area</title></polygon><polygon id="f2-c-extra1" points="1047,646 1084,623 1097,636 1065,665" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Unlabelled area" aria-label="Unlabelled area"><title>Unlabelled area</title></polygon><polygon id="f2-c-extra2" points="1112,736 1155,693 1173,711 1130,754" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Unlabelled area" aria-label="Unlabelled area"><title>Unlabelled area</title></polygon><polygon id="f2-c-extra3" points="1149,773 1192,730 1210,748 1167,790" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Unlabelled area" aria-label="Unlabelled area"><title>Unlabelled area</title></polygon><polygon id="f2-c-extra4" points="1166,823 1209,780 1232,803 1189,846" fill="#A21BAA" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Unlabelled area" aria-label="Unlabelled area"><title>Unlabelled area</title></polygon><polygon id="f2-e-extra" points="285,783 312,756 341,785 314,812" fill="#104D57" stroke="white" stroke-width="1.5" class="room" tabindex="0" data-label="Unlabelled area" aria-label="Unlabelled area"><title>Unlabelled area</title></polygon><g id="lift-1" transform="translate(664 379) rotate(0)" class="facility" tabindex="0" data-label="Lift" aria-label="Lift"><title>Lift</title><rect x="-11" y="-11" width="22" height="22" fill="#0756B6" stroke="white" /><path d="M-8 -3 H8 V9 H-8 Z M0 -3 V9 M-5 -5 V-9 M5 -9 V-5" stroke="white" fill="none" stroke-width="1.5" /></g><g id="toilet-1-male" transform="translate(701 379) rotate(0)" class="facility" tabindex="0" data-label="Tandas Lelaki" aria-label="Tandas Lelaki"><title>Tandas Lelaki</title><rect x="-11" y="-11" width="22" height="22" fill="#0756B6" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 V4 H2 V9 H0 V4 H-1 V9 H-3 Z" fill="white" /></g><g id="toilet-1-female" transform="translate(701 403) rotate(0)" class="facility" tabindex="0" data-label="Tandas Wanita" aria-label="Tandas Wanita"><title>Tandas Wanita</title><rect x="-11" y="-11" width="22" height="22" fill="#0756B6" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 L5 4 H2 V9 H-2 V4 H-5 Z" fill="white" /></g><g id="toilet-2-male" transform="translate(923 649) rotate(45)" class="facility" tabindex="0" data-label="Tandas Lelaki" aria-label="Tandas Lelaki"><title>Tandas Lelaki</title><rect x="-11" y="-11" width="22" height="22" fill="#906D09" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 V4 H2 V9 H0 V4 H-1 V9 H-3 Z" fill="white" /></g><g id="toilet-2-female" transform="translate(905 669) rotate(45)" class="facility" tabindex="0" data-label="Tandas Wanita" aria-label="Tandas Wanita"><title>Tandas Wanita</title><rect x="-11" y="-11" width="22" height="22" fill="#906D09" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 L5 4 H2 V9 H-2 V4 H-5 Z" fill="white" /></g><g id="toilet-3-male" transform="translate(290 748) rotate(45)" class="facility" tabindex="0" data-label="Tandas Lelaki" aria-label="Tandas Lelaki"><title>Tandas Lelaki</title><rect x="-11" y="-11" width="22" height="22" fill="#104D57" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 V4 H2 V9 H0 V4 H-1 V9 H-3 Z" fill="white" /></g><g id="toilet-3-female" transform="translate(272 768) rotate(45)" class="facility" tabindex="0" data-label="Tandas Wanita" aria-label="Tandas Wanita"><title>Tandas Wanita</title><rect x="-11" y="-11" width="22" height="22" fill="#104D57" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 L5 4 H2 V9 H-2 V4 H-5 Z" fill="white" /></g><g id="toilet-4-male" transform="translate(1118 880) rotate(45)" class="facility" tabindex="0" data-label="Tandas Lelaki" aria-label="Tandas Lelaki"><title>Tandas Lelaki</title><rect x="-11" y="-11" width="22" height="22" fill="#906D09" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 V4 H2 V9 H0 V4 H-1 V9 H-3 Z" fill="white" /></g><g id="toilet-4-female" transform="translate(1100 900) rotate(45)" class="facility" tabindex="0" data-label="Tandas Wanita" aria-label="Tandas Wanita"><title>Tandas Wanita</title><rect x="-11" y="-11" width="22" height="22" fill="#906D09" stroke="white" /><circle cx="0" cy="-6" r="2.3" fill="white" /><path d="M-3 -2 H3 L5 4 H2 V9 H-2 V4 H-5 Z" fill="white" /></g><g id="stairs-1" transform="translate(511 355) rotate(-45)" class="facility" tabindex="0" data-label="Staircase 1"><title>Staircase 1</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-2" transform="translate(433 489) rotate(45)" class="facility" tabindex="0" data-label="Staircase 2"><title>Staircase 2</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-3" transform="translate(251 639) rotate(45)" class="facility" tabindex="0" data-label="Staircase 3"><title>Staircase 3</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-4" transform="translate(582 454) rotate(45)" class="facility" tabindex="0" data-label="Staircase 4"><title>Staircase 4</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-5" transform="translate(446 573) rotate(45)" class="facility" tabindex="0" data-label="Staircase 5"><title>Staircase 5</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-6" transform="translate(319 729) rotate(45)" class="facility" tabindex="0" data-label="Staircase 6"><title>Staircase 6</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-7" transform="translate(794 354) rotate(45)" class="facility" tabindex="0" data-label="Staircase 7"><title>Staircase 7</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-8" transform="translate(881 497) rotate(-45)" class="facility" tabindex="0" data-label="Staircase 8"><title>Staircase 8</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-9" transform="translate(711 452) rotate(-45)" class="facility" tabindex="0" data-label="Staircase 9"><title>Staircase 9</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-10" transform="translate(868 572) rotate(-45)" class="facility" tabindex="0" data-label="Staircase 10"><title>Staircase 10</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-11" transform="translate(940 661) rotate(-45)" class="facility" tabindex="0" data-label="Staircase 11"><title>Staircase 11</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-12" transform="translate(1056 641) rotate(-45)" class="facility" tabindex="0" data-label="Staircase 12"><title>Staircase 12</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-13" transform="translate(1190 776) rotate(-45)" class="facility" tabindex="0" data-label="Staircase 13"><title>Staircase 13</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g><g id="stairs-14" transform="translate(1143 856) rotate(45)" class="facility" tabindex="0" data-label="Staircase 14"><title>Staircase 14</title><rect x="-10" y="-6" width="20" height="12" fill="#f4e6d8" stroke="#b76cae" /><path d="M-8 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M-2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M0 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M2 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M4 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M6 -5 V5" stroke="#b76cae" stroke-width="0.8" /><path d="M8 -5 V5" stroke="#b76cae" stroke-width="0.8" /></g></g><text x="25" y="35" font-size="18" fill="#555">FTMK / LEVEL 2</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1140 665">
+  <!-- Generator: Adobe Illustrator 30.7.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 114)  -->
+  <defs>
+    <style>
+      .st0, .st1 {
+        fill: #9eb6c4;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5 {
+        stroke: #fff;
+      }
+
+      .st0, .st1, .st2, .st4, .st5 {
+        stroke-miterlimit: 3.88;
+      }
+
+      .st0, .st2, .st4, .st5 {
+        stroke-width: 1.46px;
+      }
+
+      .st6, .st7 {
+        fill: #fff;
+      }
+
+      .st1 {
+        stroke-width: .97px;
+      }
+
+      .st2 {
+        fill: #6d6e71;
+      }
+
+      .st3, .st4 {
+        fill: #c8bda6;
+      }
+
+      .st3, .st8, .st9 {
+        stroke-miterlimit: 3.88;
+      }
+
+      .st3, .st9 {
+        stroke-width: .97px;
+      }
+
+      .st7 {
+        font-size: 11.64px;
+      }
+
+      .st7, .st10 {
+        font-family: ArialMT, Arial;
+        isolation: isolate;
+      }
+
+      .st8 {
+        stroke-width: .78px;
+      }
+
+      .st8, .st9 {
+        stroke: #231f20;
+      }
+
+      .st11, .st9 {
+        fill: #f4e6d8;
+      }
+
+      .st5 {
+        fill: none;
+      }
+
+      .st10 {
+        fill: #555;
+        font-size: 18px;
+      }
+    </style>
+  </defs>
+  <g>
+    <path id="corridor" class="st11" d="M60.45,314.54l143.56-143.56,33.95,32.98,109.61-110.58c109.29-80.19,218.9-80.19,328.83,0l111.55,112.52,36.86-34.92,148.41,148.41-21.34,21.34,149.38,158.11-161.02,155.2-49.47-48.5,4.85-4.85-60.14-57.23-4.85,5.82-103.79-103.79,21.34-21.34-97.97-55.29,25.22-17.46-134.83-145.5,29.1-27.16c-38.8,13.58-77.6,12.29-116.4-3.88l27.16,39.77-132.89,132.89,26.19,26.19-188.18,187.21-57.23-58.2-34.92,33.95-68.87-68.87,32.01-32.01-29.1-32.01,23.28-23.28-26.19-3.88,35.89-62.08Z"/>
+    <polygon id="f2-block-d" class="st2" data-label="Block D" points="261.24 203.96 366 99.2 401.89 136.06 311.68 226.27 297.13 211.72 282.58 226.27 261.24 203.96"/>
+    <text class="st7" transform="translate(318.46 160.31)"><tspan x="0" y="0">BLOK D</tspan></text>
+    <polygon id="f2-block-e" class="st2" data-label="Block E" points="308.77 289.32 420.32 177.77 457.18 214.63 334.96 335.88 318.47 319.39 328.17 309.69 308.77 289.32"/>
+    <text class="st7" transform="translate(360.49 254.4)"><tspan x="0" y="0">BLOK E</tspan></text>
+    <polygon id="f2-block-c" class="st2" data-label="Block C" points="625.96 136.06 662.82 99.2 778.25 215.6 757.88 235.97 740.42 219.48 724.9 235 625.96 136.06"/>
+    <text class="st7" transform="translate(664.75 158.37)"><tspan x="0" y="0">BLOK C</tspan></text>
+    <polygon id="f2-block-b" class="st2" data-label="Block B" points="563.88 206.87 600.74 170.01 724.9 293.2 688.04 330.06 563.88 206.87"/>
+    <text class="st7" transform="translate(621.42 248.58)"><tspan x="0" y="0">BLOK B</tspan></text>
+    <polygon id="f2-block-a" class="st0" data-label="Block A" points="452.33 68.16 485.31 54.58 535.75 54.58 572.61 68.16 572.61 155.46 548.36 148.67 489.19 148.67 452.33 155.46 452.33 68.16"/>
+    <text class="st7" transform="translate(461.69 94.35)"><tspan x="0" y="0">BLOK A</tspan></text>
+    <polygon id="f2-a-room-1" class="st0" data-label="Bilik Bincang" points="485.31 54.58 535.75 54.58 535.75 76.89 485.31 76.89 485.31 54.58"/>
+    <text class="st7" transform="translate(507.29 65.25)"><tspan x="0" y="0">1</tspan></text>
+    <polygon id="f2-d-room-1" class="st4" data-label="Bilik CLeaR FTMK" points="161.33 236.94 204.01 194.26 259.3 249.55 217.59 291.26 161.33 236.94"/>
+    <text class="st7" transform="translate(209.5 243.73)"><tspan x="0" y="0">1</tspan></text>
+    <polygon id="f2-d-room-2" class="st4" data-label="Makmal Permainan Komputer" points="121.56 276.71 161.33 236.94 217.59 291.26 176.85 332 121.56 276.71"/>
+    <text class="st7" transform="translate(167.79 286.41)"><tspan x="0" y="0">2</tspan></text>
+    <polygon id="f2-d-room-3" class="st4" data-label="Makmal Multimedia 2" points="83.73 314.54 121.56 276.71 176.85 332 139.02 369.83 83.73 314.54"/>
+    <text class="st7" transform="translate(129.96 322.3)"><tspan x="0" y="0">3</tspan></text>
+    <polygon id="f2-d-room-4" class="st4" data-label="Makmal Multimedia 1" points="24.56 376.62 73.06 328.12 126.41 380.5 78.88 429.97 24.56 376.62"/>
+    <text class="st7" transform="translate(71.76 379.53)"><tspan x="0" y="0">4</tspan></text>
+    <polygon id="f2-e-room-1" class="st4" data-label="Cybersecurity Competence Center (FAIX)" points="253.48 359.16 294.22 317.45 350.48 373.71 309.74 414.45 253.48 359.16"/>
+    <text class="st7" transform="translate(298.74 364.98)"><tspan x="0" y="0">1</tspan></text>
+    <polygon id="f2-e-room-2" class="st4" data-label="Makmal CCNA &amp; CCNP" points="216.62 396.02 253.48 359.16 309.74 414.45 271.91 452.28 216.62 396.02"/>
+    <text class="st7" transform="translate(260.91 402.81)"><tspan x="0" y="0">2</tspan></text>
+    <polygon id="f2-e-room-3" class="st4" data-label="Makmal Fiber Optic" points="177.82 434.82 216.62 396.02 271.91 452.28 234.08 490.11 177.82 434.82"/>
+    <text class="st7" transform="translate(223.08 440.64)"><tspan x="0" y="0">3</tspan></text>
+    <polygon id="f2-c-room-1" class="st4" data-label="Makmal Pangkalan Data 3" points="756.91 262.16 824.81 194.26 867.49 236.94 799.59 304.84 756.91 262.16"/>
+    <text class="st7" transform="translate(807.99 249.55)"><tspan x="0" y="0">1</tspan></text>
+    <polygon id="f2-c-room-2" class="st4" data-label="Makmal Pangkalan Data 2" points="799.59 304.84 867.49 236.94 910.17 279.62 842.27 347.52 799.59 304.84"/>
+    <text class="st7" transform="translate(850.67 291.26)"><tspan x="0" y="0">2</tspan></text>
+    <polygon id="f2-c-room-3" class="st4" data-label="Makmal Pangkalan Data 1" points="842.27 347.52 910.17 279.62 949.94 319.39 882.04 387.29 842.27 347.52"/>
+    <text class="st7" transform="translate(890.44 330.06)"><tspan x="0" y="0">3</tspan></text>
+    <polygon id="f2-c-room-4" class="st4" data-label="Makmal Rangkaian 2" points="910.17 415.42 978.07 347.52 1025.6 395.05 957.7 462.95 910.17 415.42"/>
+    <text class="st7" transform="translate(961.25 410.57)"><tspan x="0" y="0">4</tspan></text>
+    <polygon id="f2-c-room-5" class="st4" data-label="Bilik C-Act" points="977.1 481.38 1018.81 439.67 1037.24 458.1 995.53 499.81 977.1 481.38"/>
+    <text class="st7" transform="translate(1003.9336 467.8003)"><tspan x="0" y="0">5</tspan></text>
+    <polygon id="f2-b-room-1" class="st4" data-label="Makmal Kepintaran Buatan 3 (FAIX)" points="674.46 366.92 729.75 312.6 768.55 351.4 713.26 406.69 674.46 366.92"/>
+    <text class="st7" transform="translate(719.72 357.22)"><tspan x="0" y="0">1</tspan></text>
+    <polygon id="f2-b-room-2" class="st4" data-label="Makmal Kepintaran Buatan 1 (FAIX)" points="750.12 444.52 803.47 391.17 845.18 432.88 790.86 486.23 750.12 444.52"/>
+    <text class="st7" transform="translate(794.41 437.73)"><tspan x="0" y="0">2</tspan></text>
+    <polygon id="f2-b-room-3" class="st4" data-label="Makmal Kepintaran Buatan 2 (FAIX)" points="790.86 486.23 845.18 432.88 887.86 475.56 833.54 527.94 790.86 486.23"/>
+    <text class="st7" transform="translate(836.12 479.44)"><tspan x="0" y="0">3</tspan></text>
+    <polygon id="f2-b-room-4" class="st4" data-label="Bilik ReCap" points="839.36 522.12 887.86 471.68 925.69 510.48 878.16 558.98 839.36 522.12"/>
+    <text class="st7" transform="translate(877.83 515.33)"><tspan x="0" y="0">4</tspan></text>
+    <polygon id="f2-b-room-5" class="st4" data-label="Makmal Kepintaran Buatan 4 (FAIX)" points="878.16 558.98 925.69 510.48 964.49 548.31 915.99 596.81 878.16 558.98"/>
+    <text class="st7" transform="translate(917.6 555.1)"><tspan x="0" y="0">5</tspan></text>
+    <polygon id="f2-d-extra" class="st2" data-label="Unlabelled area" points="244.75 233.06 260.27 217.54 274.82 232.09 259.3 248.58 244.75 233.06"/>
+    <polygon id="f2-c-extra1" class="st2" data-label="Unlabelled area" points="896.59 376.62 932.48 354.31 945.09 366.92 914.05 395.05 896.59 376.62"/>
+    <polygon id="f2-c-extra2" class="st2" data-label="Unlabelled area" points="959.64 463.92 1001.35 422.21 1018.81 439.67 977.1 481.38 959.64 463.92"/>
+    <polygon id="f2-c-extra3" class="st2" data-label="Unlabelled area" points="995.53 499.81 1037.24 458.1 1054.7 475.56 1012.99 516.3 995.53 499.81"/>
+    <polygon id="f2-c-extra4" class="st2" data-label="Unlabelled area" points="1012.02 548.31 1053.73 506.6 1076.04 528.91 1034.33 570.62 1012.02 548.31"/>
+    <polygon id="f2-e-extra" class="st2" data-label="Unlabelled area" points="157.45 509.51 183.64 483.32 211.77 511.45 185.58 537.64 157.45 509.51"/>
+    <g id="lift-1" data-label="Lift">
+      <rect class="st1" x="514.41" y="106.96" width="21.34" height="21.34"/>
+      <path class="st5" d="M517.32,114.72h15.52v11.64h-15.52v-11.64ZM525.08,114.72v11.64M520.23,112.78v-3.88M529.93,108.9v3.88"/>
+    </g>
+    <g id="toilet-1-male" data-label="Tandas Lelaki">
+      <rect class="st1" x="550.3" y="106.96" width="21.34" height="21.34"/>
+      <circle class="st6" cx="560.97" cy="111.81" r="2.23"/>
+      <path class="st6" d="M558.06,115.69h5.82v5.82h-.97v4.85h-1.94v-4.85h-.97v4.85h-1.94v-10.67Z"/>
+    </g>
+    <g id="toilet-1-female" data-label="Tandas Wanita">
+      <rect class="st1" x="550.3" y="130.24" width="21.34" height="21.34"/>
+      <circle class="st6" cx="560.97" cy="135.09" r="2.23"/>
+      <path class="st6" d="M558.06,138.97h5.82l1.94,5.82h-2.91v4.85h-3.88v-4.85h-2.91l1.94-5.82Z"/>
+    </g>
+    <g id="toilet-2-male" data-label="Tandas Lelaki">
+      <rect class="st3" x="765.64" y="368.86" width="21.34" height="21.34" transform="translate(-40.99 660.1) rotate(-45)"/>
+      <circle class="st6" cx="780.43" cy="375.41" r="2.23"/>
+      <path class="st6" d="M775.62,376.1l4.12,4.12-4.12,4.12-.69-.69-3.43,3.43-1.37-1.37,3.43-3.43-.69-.69-3.43,3.43-1.37-1.37,7.54-7.54Z"/>
+    </g>
+    <g id="toilet-2-female" data-label="Tandas Wanita">
+      <rect class="st3" x="748.18" y="388.26" width="21.34" height="21.34" transform="translate(-59.82 653.43) rotate(-45)"/>
+      <circle class="st6" cx="762.97" cy="394.81" r="2.23"/>
+      <path class="st6" d="M758.16,395.5l4.12,4.12-2.74,5.49-2.06-2.06-3.43,3.43-2.74-2.74,3.43-3.43-2.06-2.06,5.49-2.74Z"/>
+    </g>
+    <g id="toilet-3-male" data-label="Tandas Lelaki">
+      <rect class="st3" x="151.63" y="464.89" width="21.34" height="21.34" transform="translate(-288.74 254.05) rotate(-45)"/>
+      <circle class="st6" cx="166.42" cy="471.44" r="2.23"/>
+      <path class="st6" d="M161.61,472.13l4.12,4.12-4.12,4.12-.69-.69-3.43,3.43-1.37-1.37,3.43-3.43-.69-.69-3.43,3.43-1.37-1.37,7.54-7.54Z"/>
+    </g>
+    <g id="toilet-3-female" data-label="Tandas Wanita">
+      <rect class="st3" x="134.17" y="484.29" width="21.34" height="21.34" transform="translate(-307.57 247.39) rotate(-45)"/>
+      <circle class="st6" cx="148.96" cy="490.84" r="2.23"/>
+      <path class="st6" d="M144.15,491.53l4.12,4.12-2.74,5.49-2.06-2.06-3.43,3.43-2.74-2.74,3.43-3.43-2.06-2.06,5.49-2.74Z"/>
+    </g>
+    <g id="toilet-4-male" data-label="Tandas Lelaki">
+      <rect class="st3" x="954.79" y="592.93" width="21.34" height="21.34" transform="translate(-144.03 859.47) rotate(-45)"/>
+      <circle class="st6" cx="969.58" cy="599.48" r="2.23"/>
+      <path class="st6" d="M964.77,600.17l4.12,4.12-4.12,4.12-.69-.69-3.43,3.43-1.37-1.37,3.43-3.43-.69-.69-3.43,3.43-1.37-1.37,7.54-7.54Z"/>
+    </g>
+    <g id="toilet-4-female" data-label="Tandas Wanita">
+      <rect class="st3" x="937.33" y="612.33" width="21.34" height="21.34" transform="translate(-162.86 852.81) rotate(-45)"/>
+      <circle class="st6" cx="952.12" cy="618.88" r="2.23"/>
+      <path class="st6" d="M947.31,619.57l4.12,4.12-2.74,5.49-2.06-2.06-3.43,3.43-2.74-2.74,3.43-3.43-2.06-2.06,5.49-2.74Z"/>
+    </g>
+    <g id="stairs-1" data-label="Staircase 1">
+      <rect class="st9" x="366.97" y="88.53" width="19.4" height="11.64" transform="translate(43.61 293.98) rotate(-45)"/>
+      <path class="st8" d="M367.75,96.41l6.86,6.86"/>
+      <path class="st8" d="M369.13,95.04l6.86,6.86"/>
+      <path class="st8" d="M370.5,93.66l6.86,6.86"/>
+      <path class="st8" d="M371.87,92.29l6.86,6.86"/>
+      <path class="st8" d="M373.24,90.92l6.86,6.86"/>
+      <path class="st8" d="M374.61,89.55l6.86,6.86"/>
+      <path class="st8" d="M375.98,88.18l6.86,6.86"/>
+      <path class="st8" d="M377.36,86.81l6.86,6.86"/>
+      <path class="st8" d="M378.73,85.43l6.86,6.86"/>
+    </g>
+    <g id="stairs-2" data-label="Staircase 2">
+      <rect class="st9" x="295.19" y="214.63" width="11.64" height="19.4" transform="translate(-70.46 278.55) rotate(-45)"/>
+      <path class="st8" d="M298.95,215.41l-6.86,6.86"/>
+      <path class="st8" d="M300.32,216.79l-6.86,6.86"/>
+      <path class="st8" d="M301.7,218.16l-6.86,6.86"/>
+      <path class="st8" d="M303.07,219.53l-6.86,6.86"/>
+      <path class="st8" d="M304.44,220.9l-6.86,6.86"/>
+      <path class="st8" d="M305.81,222.27l-6.86,6.86"/>
+      <path class="st8" d="M307.18,223.64l-6.86,6.86"/>
+      <path class="st8" d="M308.55,225.02l-6.86,6.86"/>
+      <path class="st8" d="M309.93,226.39l-6.86,6.86"/>
+    </g>
+    <g id="stairs-3" data-label="Staircase 3">
+      <rect class="st9" x="118.65" y="360.13" width="11.64" height="19.4" transform="translate(-225.05 196.33) rotate(-45)"/>
+      <path class="st8" d="M122.41,360.91l-6.86,6.86"/>
+      <path class="st8" d="M123.78,362.29l-6.86,6.86"/>
+      <path class="st8" d="M125.16,363.66l-6.86,6.86"/>
+      <path class="st8" d="M126.53,365.03l-6.86,6.86"/>
+      <path class="st8" d="M127.9,366.4l-6.86,6.86"/>
+      <path class="st8" d="M129.27,367.77l-6.86,6.86"/>
+      <path class="st8" d="M130.64,369.14l-6.86,6.86"/>
+      <path class="st8" d="M132.01,370.52l-6.86,6.86"/>
+      <path class="st8" d="M133.39,371.89l-6.86,6.86"/>
+    </g>
+    <g id="stairs-4" data-label="Staircase 4">
+      <rect class="st9" x="439.72" y="180.68" width="11.64" height="19.4" transform="translate(-4.12 370.81) rotate(-45)"/>
+      <path class="st8" d="M443.48,181.46l-6.86,6.86"/>
+      <path class="st8" d="M444.85,182.84l-6.86,6.86"/>
+      <path class="st8" d="M446.23,184.21l-6.86,6.86"/>
+      <path class="st8" d="M447.6,185.58l-6.86,6.86"/>
+      <path class="st8" d="M448.97,186.95l-6.86,6.86"/>
+      <path class="st8" d="M450.34,188.32l-6.86,6.86"/>
+      <path class="st8" d="M451.71,189.69l-6.86,6.86"/>
+      <path class="st8" d="M453.08,191.07l-6.86,6.86"/>
+      <path class="st8" d="M454.46,192.44l-6.86,6.86"/>
+    </g>
+    <g id="stairs-5" data-label="Staircase 5">
+      <rect class="st9" x="307.8" y="296.11" width="11.64" height="19.4" transform="translate(-124.38 311.33) rotate(-45)"/>
+      <path class="st8" d="M311.56,296.89l-6.86,6.86"/>
+      <path class="st8" d="M312.93,298.27l-6.86,6.86"/>
+      <path class="st8" d="M314.31,299.64l-6.86,6.86"/>
+      <path class="st8" d="M315.68,301.01l-6.86,6.86"/>
+      <path class="st8" d="M317.05,302.38l-6.86,6.86"/>
+      <path class="st8" d="M318.42,303.75l-6.86,6.86"/>
+      <path class="st8" d="M319.79,305.12l-6.86,6.86"/>
+      <path class="st8" d="M321.16,306.5l-6.86,6.86"/>
+      <path class="st8" d="M322.54,307.87l-6.86,6.86"/>
+    </g>
+    <g id="stairs-6" data-label="Staircase 6">
+      <rect class="st9" x="184.61" y="447.43" width="11.64" height="19.4" transform="translate(-267.46 268.54) rotate(-45)"/>
+      <path class="st8" d="M188.37,448.21l-6.86,6.86"/>
+      <path class="st8" d="M189.74,449.59l-6.86,6.86"/>
+      <path class="st8" d="M191.12,450.96l-6.86,6.86"/>
+      <path class="st8" d="M192.49,452.33l-6.86,6.86"/>
+      <path class="st8" d="M193.86,453.7l-6.86,6.86"/>
+      <path class="st8" d="M195.23,455.07l-6.86,6.86"/>
+      <path class="st8" d="M196.6,456.44l-6.86,6.86"/>
+      <path class="st8" d="M197.97,457.82l-6.86,6.86"/>
+      <path class="st8" d="M199.35,459.19l-6.86,6.86"/>
+    </g>
+    <g id="stairs-7" data-label="Staircase 7">
+      <rect class="st9" x="645.36" y="83.68" width="11.64" height="19.4" transform="translate(124.7 487.8) rotate(-45)"/>
+      <path class="st8" d="M649.12,84.46l-6.86,6.86"/>
+      <path class="st8" d="M650.49,85.84l-6.86,6.86"/>
+      <path class="st8" d="M651.87,87.21l-6.86,6.86"/>
+      <path class="st8" d="M653.24,88.58l-6.86,6.86"/>
+      <path class="st8" d="M654.61,89.95l-6.86,6.86"/>
+      <path class="st8" d="M655.98,91.32l-6.86,6.86"/>
+      <path class="st8" d="M657.35,92.69l-6.86,6.86"/>
+      <path class="st8" d="M658.72,94.07l-6.86,6.86"/>
+      <path class="st8" d="M660.1,95.44l-6.86,6.86"/>
+    </g>
+    <g id="stairs-8" data-label="Staircase 8">
+      <rect class="st9" x="725.87" y="226.27" width="19.4" height="11.64" transform="translate(51.33 588.1) rotate(-45)"/>
+      <path class="st8" d="M726.65,234.15l6.86,6.86"/>
+      <path class="st8" d="M728.03,232.78l6.86,6.86"/>
+      <path class="st8" d="M729.4,231.4l6.86,6.86"/>
+      <path class="st8" d="M730.77,230.03l6.86,6.86"/>
+      <path class="st8" d="M732.14,228.66l6.86,6.86"/>
+      <path class="st8" d="M733.51,227.29l6.86,6.86"/>
+      <path class="st8" d="M734.88,225.92l6.86,6.86"/>
+      <path class="st8" d="M736.26,224.55l6.86,6.86"/>
+      <path class="st8" d="M737.63,223.17l6.86,6.86"/>
+    </g>
+    <g id="stairs-9" data-label="Staircase 9">
+      <rect class="st9" x="560.97" y="182.62" width="19.4" height="11.64" transform="translate(33.9 458.72) rotate(-45)"/>
+      <path class="st8" d="M561.75,190.5l6.86,6.86"/>
+      <path class="st8" d="M563.13,189.13l6.86,6.86"/>
+      <path class="st8" d="M564.5,187.75l6.86,6.86"/>
+      <path class="st8" d="M565.87,186.38l6.86,6.86"/>
+      <path class="st8" d="M567.24,185.01l6.86,6.86"/>
+      <path class="st8" d="M568.61,183.64l6.86,6.86"/>
+      <path class="st8" d="M569.98,182.27l6.86,6.86"/>
+      <path class="st8" d="M571.36,180.9l6.86,6.86"/>
+      <path class="st8" d="M572.73,179.52l6.86,6.86"/>
+    </g>
+    <g id="stairs-10" data-label="Staircase 10">
+      <rect class="st9" x="713.26" y="299.02" width="19.4" height="11.64" transform="translate(-3.8 600.5) rotate(-45)"/>
+      <path class="st8" d="M714.04,306.9l6.86,6.86"/>
+      <path class="st8" d="M715.42,305.53l6.86,6.86"/>
+      <path class="st8" d="M716.79,304.15l6.86,6.86"/>
+      <path class="st8" d="M718.16,302.78l6.86,6.86"/>
+      <path class="st8" d="M719.53,301.41l6.86,6.86"/>
+      <path class="st8" d="M720.9,300.04l6.86,6.86"/>
+      <path class="st8" d="M722.27,298.67l6.86,6.86"/>
+      <path class="st8" d="M723.65,297.3l6.86,6.86"/>
+      <path class="st8" d="M725.02,295.92l6.86,6.86"/>
+    </g>
+    <g id="stairs-11" data-label="Staircase 11">
+      <rect class="st9" x="783.1" y="385.35" width="19.4" height="11.64" transform="translate(-44.39 675.17) rotate(-45)"/>
+      <path class="st8" d="M783.88,393.23l6.86,6.86"/>
+      <path class="st8" d="M785.26,391.86l6.86,6.86"/>
+      <path class="st8" d="M786.63,390.48l6.86,6.86"/>
+      <path class="st8" d="M788,389.11l6.86,6.86"/>
+      <path class="st8" d="M789.37,387.74l6.86,6.86"/>
+      <path class="st8" d="M790.74,386.37l6.86,6.86"/>
+      <path class="st8" d="M792.11,385l6.86,6.86"/>
+      <path class="st8" d="M793.49,383.63l6.86,6.86"/>
+      <path class="st8" d="M794.86,382.25l6.86,6.86"/>
+    </g>
+    <g id="stairs-12" data-label="Staircase 12">
+      <rect class="st9" x="895.62" y="365.95" width="19.4" height="11.64" transform="translate(2.28 749.05) rotate(-45)"/>
+      <path class="st8" d="M896.4,373.83l6.86,6.86"/>
+      <path class="st8" d="M897.78,372.46l6.86,6.86"/>
+      <path class="st8" d="M899.15,371.08l6.86,6.86"/>
+      <path class="st8" d="M900.52,369.71l6.86,6.86"/>
+      <path class="st8" d="M901.89,368.34l6.86,6.86"/>
+      <path class="st8" d="M903.26,366.97l6.86,6.86"/>
+      <path class="st8" d="M904.63,365.6l6.86,6.86"/>
+      <path class="st8" d="M906.01,364.23l6.86,6.86"/>
+      <path class="st8" d="M907.38,362.85l6.86,6.86"/>
+    </g>
+    <g id="stairs-13" data-label="Staircase 13">
+      <rect class="st9" x="1025.6" y="496.9" width="19.4" height="11.64" transform="translate(-52.24 879.31) rotate(-45)"/>
+      <path class="st8" d="M1026.38,504.78l6.86,6.86"/>
+      <path class="st8" d="M1027.76,503.41l6.86,6.86"/>
+      <path class="st8" d="M1029.13,502.03l6.86,6.86"/>
+      <path class="st8" d="M1030.5,500.66l6.86,6.86"/>
+      <path class="st8" d="M1031.87,499.29l6.86,6.86"/>
+      <path class="st8" d="M1033.24,497.92l6.86,6.86"/>
+      <path class="st8" d="M1034.61,496.55l6.86,6.86"/>
+      <path class="st8" d="M1035.99,495.18l6.86,6.86"/>
+      <path class="st8" d="M1037.36,493.8l6.86,6.86"/>
+    </g>
+    <g id="stairs-14" data-label="Staircase 14">
+      <rect class="st9" x="983.89" y="570.62" width="11.64" height="19.4" transform="translate(-120.47 869.8) rotate(-45)"/>
+      <path class="st8" d="M987.65,571.4l-6.86,6.86"/>
+      <path class="st8" d="M989.02,572.78l-6.86,6.86"/>
+      <path class="st8" d="M990.4,574.15l-6.86,6.86"/>
+      <path class="st8" d="M991.77,575.52l-6.86,6.86"/>
+      <path class="st8" d="M993.14,576.89l-6.86,6.86"/>
+      <path class="st8" d="M994.51,578.26l-6.86,6.86"/>
+      <path class="st8" d="M995.88,579.63l-6.86,6.86"/>
+      <path class="st8" d="M997.25,581.01l-6.86,6.86"/>
+      <path class="st8" d="M998.63,582.38l-6.86,6.86"/>
+    </g>
+  </g>
+  <text class="st10" transform="translate(25 35)"><tspan x="0" y="0">FTMK / LEVEL 2</tspan></text>
+</svg>

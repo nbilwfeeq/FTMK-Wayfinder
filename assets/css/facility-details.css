@@ -1,0 +1,653 @@
+/* ==========================================
+   FTMK WAYFINDER
+   PREMIUM FACILITY DETAILS
+   ========================================== */
+
+@property --wf-details-light {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+/* ==========================================
+   LIGHT MODE VARIABLES
+   ========================================== */
+
+.wf-details {
+
+    --details-yellow: #FAB61A;
+    --details-surface: #FFFFFF;
+    --details-soft: #F5F5F7;
+    --details-text: #171717;
+    --details-muted: #737373;
+    --details-border: #E7E7E7;
+    --details-icon: #FFF4D6;
+    --details-accent: #946200;
+    --details-navigation: #FFF4D6;
+
+    --details-glow-intensity: 0.20;
+
+    --details-shadow:
+        rgba(0, 0, 0, 0.08);
+
+}
+
+/* ==========================================
+   DARK MODE VARIABLES
+   ========================================== */
+
+html.dark .wf-details {
+
+    --details-surface: #202020;
+    --details-soft: #292929;
+    --details-text: #F5F5F5;
+    --details-muted: #AAAAAA;
+    --details-border: #383838;
+    --details-icon: #40341D;
+    --details-accent: #FAB61A;
+    --details-navigation: #29251C;
+
+    --details-glow-intensity: 0.27;
+
+    --details-shadow:
+        rgba(0, 0, 0, 0.28);
+
+}
+
+/* ==========================================
+   MAIN DETAIL PANELS
+   ========================================== */
+
+.wf-details #main-content .wf-detail-layout>div>section,
+
+.wf-details #main-content .wf-detail-layout>aside>section {
+
+    background-color:
+        var(--details-surface);
+
+    border-color:
+        var(--details-border);
+
+    box-shadow:
+        0 4px 18px var(--details-shadow);
+
+}
+
+/* ==========================================
+   SMALL FACILITY INFORMATION CARDS
+   ========================================== */
+
+.wf-details #main-content .wf-detail-facts>div {
+
+    background-color:
+        var(--details-soft);
+
+    box-shadow:
+
+        inset 0 0 0 1px var(--details-border);
+
+    transform:
+
+        perspective(800px) rotateX(var(--details-rotate-x, 0deg)) rotateY(var(--details-rotate-y, 0deg));
+
+}
+
+.wf-details #main-content .wf-detail-facts>div>p:last-child {
+
+    color:
+        var(--details-text);
+
+}
+
+.wf-details #main-content .wf-detail-facts>div>svg {
+
+    color:
+        var(--details-accent);
+
+    transition:
+
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        color 250ms ease;
+
+}
+
+/* ==========================================
+   SHARED CURSOR SPOTLIGHT
+   ========================================== */
+
+.wf-details #main-content .wf-detail-layout>div>section,
+
+.wf-details #main-content .wf-detail-layout>aside>section,
+
+.wf-details #main-content .wf-detail-facts>div {
+
+    --details-mouse-x: 50%;
+    --details-mouse-y: 50%;
+
+    --wf-details-light: 0;
+
+    background-image:
+
+        radial-gradient(circle 240px at var(--details-mouse-x) var(--details-mouse-y),
+
+            rgba(250,
+                182,
+                26,
+                var(--wf-details-light)),
+
+            transparent 100%);
+
+    transition:
+
+        --wf-details-light 300ms ease,
+
+        transform 220ms ease-out,
+
+        translate 350ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        background-color 300ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 350ms ease;
+
+}
+
+/* ==========================================
+   SECTION SPOTLIGHT HOVER
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-details #main-content .wf-detail-layout section.is-detail-spotlight {
+
+        --wf-details-light:
+            var(--details-glow-intensity);
+
+        border-color: #FAB61A;
+
+        box-shadow:
+
+            0 12px 32px var(--details-shadow),
+
+            inset 0 0 0 1px rgba(250, 182, 26, 0.65);
+
+    }
+
+    /* ======================================
+       FACT CARD HOVER + 3D TILT
+       ====================================== */
+
+    .wf-details #main-content .wf-detail-facts>div.is-detail-spotlight {
+
+        --wf-details-light:
+            var(--details-glow-intensity);
+
+        translate: 0 -4px;
+
+        box-shadow:
+
+            inset 0 0 0 1px rgba(250, 182, 26, 0.85),
+
+            0 12px 25px var(--details-shadow);
+
+    }
+
+    .wf-details #main-content .wf-detail-facts>div.is-detail-spotlight>svg {
+
+        transform:
+
+            translateY(-2px) rotate(-5deg) scale(1.10);
+
+        color:
+            var(--details-accent);
+
+    }
+
+}
+
+/* ==========================================
+   SECTION ICONS
+   ========================================== */
+
+.wf-details #main-content .wf-detail-layout div[class~="bg-[#FFF4D6]"] {
+
+    background-color:
+        var(--details-icon);
+
+    color:
+        var(--details-accent);
+
+    transition:
+
+        background-color 250ms ease,
+
+        color 250ms ease;
+
+}
+
+/* ==========================================
+   SECTION ACCENT LABELS
+   ========================================== */
+
+.wf-details #main-content [class~="text-[#A36B00]"],
+
+.wf-details #main-content [class~="text-[#8A5C00]"] {
+
+    color:
+        var(--details-accent);
+
+}
+
+/* ==========================================
+   NAVIGATION CARD
+   ========================================== */
+
+.wf-details #main-content .wf-direction-layout .wf-directions-card,
+
+.wf-details #main-content .wf-detail-layout .wf-directions-card {
+
+    background-color:
+        var(--details-navigation);
+
+    color:
+        var(--details-text);
+
+    box-shadow:
+
+        inset 0 0 0 1px rgba(250, 182, 26, 0.22),
+
+        0 8px 24px var(--details-shadow);
+
+}
+
+/* Navigation icon */
+
+.wf-details #main-content .wf-directions-card>div:first-child {
+
+    background-color: #FAB61A;
+
+    color: #111111;
+
+    transition:
+
+        transform 300ms ease,
+
+        box-shadow 300ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-details #main-content .wf-directions-card.is-detail-spotlight>div:first-child {
+
+        transform:
+
+            rotate(-6deg) scale(1.06);
+
+        box-shadow:
+
+            0 8px 20px rgba(250, 182, 26, 0.22);
+
+    }
+
+}
+
+/* ==========================================
+   PRIMARY - GET DIRECTIONS BUTTON
+   ========================================== */
+
+/*
+   Includes mobile directions without changing
+   its original position, visibility or sizing.
+*/
+
+.wf-details #main-content .wf-directions-card>a.bg-ftmk-black,
+
+.wf-details #main-content a.wf-mobile-directions,
+
+.wf-details #main-content a.bg-ftmk-yellow[href*="facilities.php"] {
+
+    background-color: #FAB61A;
+
+    background-image:
+
+        linear-gradient(115deg,
+
+            transparent 30%,
+
+            rgba(255, 255, 255, 0.42) 48%,
+
+            transparent 66%);
+
+    background-size: 250% 100%;
+
+    background-position: 100% 0;
+
+    background-repeat: no-repeat;
+
+    color: #111111;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+
+        background-color 250ms ease,
+
+        background-position 650ms ease,
+
+        box-shadow 250ms ease,
+
+        translate 250ms ease,
+
+        scale 180ms ease;
+
+}
+
+.wf-details #main-content .wf-directions-card>a.bg-ftmk-black {
+
+    box-shadow:
+
+        0 4px 12px rgba(250, 182, 26, 0.18);
+
+}
+
+/* Navigation button icon */
+
+.wf-details #main-content .wf-directions-card>a.bg-ftmk-black svg,
+
+.wf-details #main-content a.wf-mobile-directions svg {
+
+    flex-shrink: 0;
+
+    transition:
+
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+/* ==========================================
+   PRIMARY BUTTON HOVER
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-details #main-content .wf-directions-card>a.bg-ftmk-black:hover,
+
+    .wf-details #main-content a.bg-ftmk-yellow[href*="facilities.php"]:hover {
+
+        translate: 0 -3px;
+
+        background-color: #FFC83D;
+
+        background-position: 0% 0;
+
+        color: #111111;
+
+        box-shadow:
+
+            0 10px 26px rgba(250, 182, 26, 0.26),
+
+            0 0 0 4px rgba(250, 182, 26, 0.08);
+
+    }
+
+    .wf-details #main-content a.wf-mobile-directions:hover {
+
+        background-color: #FFC83D;
+
+        background-position: 0% 0;
+
+        box-shadow:
+
+            0 8px 20px rgba(250, 182, 26, 0.22);
+
+    }
+
+    .wf-details #main-content .wf-directions-card>a.bg-ftmk-black:hover svg,
+
+    .wf-details #main-content a.wf-mobile-directions:hover svg {
+
+        transform:
+
+            translate(2px, -2px) rotate(-8deg);
+
+    }
+
+}
+
+/* ==========================================
+   PRIMARY BUTTON PRESS EFFECT
+   ========================================== */
+
+.wf-details #main-content .wf-directions-card>a.bg-ftmk-black:active,
+
+.wf-details #main-content a.bg-ftmk-yellow[href*="facilities.php"]:active {
+
+    translate: 0 0;
+
+    scale: 0.96;
+
+    transition-duration: 100ms;
+
+}
+
+.wf-details #main-content a.wf-mobile-directions:active {
+
+    background-color: #E5A20D;
+
+}
+
+/* ==========================================
+   SECONDARY - VIEW CAMPUS MAP BUTTON
+   ========================================== */
+
+.wf-details #main-content .wf-directions-card>a[href*="pages/map.php"]:not(.bg-ftmk-black) {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--details-border);
+
+    border-radius: 999px;
+
+    background-color:
+        var(--details-surface);
+
+    color:
+        var(--details-text);
+
+    text-align: center;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+
+        translate 250ms ease,
+
+        scale 180ms ease,
+
+        border-color 250ms ease,
+
+        color 250ms ease,
+
+        background-color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-details #main-content .wf-directions-card>a[href*="pages/map.php"]:not(.bg-ftmk-black):hover {
+
+        translate: 0 -2px;
+
+        background-color:
+            rgba(250, 182, 26, 0.10);
+
+        border-color: #FAB61A;
+
+        color:
+            var(--details-accent);
+
+        box-shadow:
+
+            0 6px 16px var(--details-shadow);
+
+    }
+
+}
+
+.wf-details #main-content .wf-directions-card>a[href*="pages/map.php"]:not(.bg-ftmk-black):active {
+
+    translate: 0 0;
+
+    scale: 0.96;
+
+}
+
+/* ==========================================
+   BACK TO FACILITIES
+   ========================================== */
+
+.wf-details #main-content>div>a[href*="pages/facilities.php"] {
+
+    transition:
+
+        color 250ms ease;
+
+}
+
+.wf-details #main-content>div>a[href*="pages/facilities.php"] svg {
+
+    transition:
+
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-details #main-content>div>a[href*="pages/facilities.php"]:hover {
+
+        color:
+            var(--details-accent);
+
+    }
+
+    .wf-details #main-content>div>a[href*="pages/facilities.php"]:hover svg {
+
+        transform: translateX(-5px);
+
+    }
+
+}
+
+/* ==========================================
+   QUICK FACTS DIVIDERS
+   ========================================== */
+
+.wf-details #main-content .wf-detail-layout>aside section .border-t {
+
+    border-color:
+        var(--details-border);
+
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+.wf-details #main-content a:focus-visible {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 4px;
+
+}
+
+/* ==========================================
+   MOBILE / TOUCH DEVICES
+   ========================================== */
+
+@media (hover: none),
+(pointer: coarse) {
+
+    .wf-details #main-content .wf-detail-facts>div {
+
+        transform: none;
+
+        translate: none;
+
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wf-details #main-content .wf-detail-layout section,
+
+    .wf-details #main-content .wf-detail-facts>div {
+
+        --wf-details-light: 0 !important;
+
+        transform: none !important;
+
+        translate: none !important;
+
+        transition: none !important;
+
+    }
+
+    .wf-details #main-content a,
+
+    .wf-details #main-content svg,
+
+    .wf-details #main-content .wf-directions-card>div:first-child {
+
+        transition: none !important;
+
+        translate: none !important;
+
+        scale: none !important;
+
+    }
+
+    .wf-details #main-content .wf-detail-facts>div>svg,
+
+    .wf-details #main-content .wf-directions-card svg,
+
+    .wf-details #main-content .wf-directions-card>div:first-child,
+
+    .wf-details #main-content>div>a[href*="pages/facilities.php"] svg {
+
+        transform: none !important;
+
+    }
+
+}

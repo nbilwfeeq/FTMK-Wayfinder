@@ -131,6 +131,9 @@ if ($facility !== null) {
     <link rel="stylesheet"
           href="<?php echo $baseUrl; ?>assets/css/app.css">
 
+    <link rel="stylesheet"
+          href="<?= e($baseUrl) ?>assets/css/facility-details.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -146,6 +149,11 @@ if ($facility !== null) {
 
     <script
         src="<?php echo $baseUrl; ?>assets/js/app.js"
+        defer>
+    </script>
+
+    <script
+        src="<?= e($baseUrl) ?>assets/js/facility-details.js"
         defer>
     </script>
 

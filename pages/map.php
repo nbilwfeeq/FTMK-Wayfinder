@@ -321,6 +321,11 @@ $navigationUrl = $baseUrl
         href="<?= e($baseUrl) ?>assets/css/app.css"
     >
 
+    <link
+        rel="stylesheet"
+        href="<?= e($baseUrl) ?>assets/css/interactive-map.css"
+    >
+
     <!-- Initialize Theme -->
 
     <script>
