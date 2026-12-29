@@ -7,6 +7,36 @@ require_once __DIR__ . '/../includes/public-search-analytics.php';
 $wfPublicAnalyticsConfig =
     wfPublicSearchAnalyticsConfig($baseUrl);
 
+/*
+ * Student Search History is rendered only for an authenticated student.
+ * The API independently verifies the session on every request.
+ */
+$wfStudentHistoryEnabled = false;
+$wfStudentHistoryToken = '';
+
+if (isset($_SESSION['auth']) && ($_SESSION['auth']['role'] ?? '') === 'student') {
+    require_once __DIR__ . '/../services/AuthService.php';
+    $wfHistoryAuth = new AuthService($pdo);
+    $wfHistoryUser = $wfHistoryAuth->currentUser();
+
+    if ($wfHistoryUser && ($wfHistoryUser['role'] ?? '') === 'student') {
+        $wfHistoryStudent = $pdo->prepare(
+            'SELECT student_id FROM students WHERE user_id = ? LIMIT 1'
+        );
+        $wfHistoryStudent->execute([(int) $wfHistoryUser['user_id']]);
+
+        if ($wfHistoryStudent->fetchColumn() !== false) {
+            $wfStudentHistoryEnabled = true;
+            $wfStudentHistoryToken = $_SESSION['wf_analytics_csrf'] ?? '';
+
+            if (!is_string($wfStudentHistoryToken) || !preg_match('/^[a-f0-9]{64}$/D', $wfStudentHistoryToken)) {
+                $wfStudentHistoryToken = bin2hex(random_bytes(32));
+                $_SESSION['wf_analytics_csrf'] = $wfStudentHistoryToken;
+            }
+        }
+    }
+}
+
 
 $page = APP_NAME . ' | ' . t('facilities');
 
@@ -215,6 +245,16 @@ function pageUrl($number, $search, $type, $floor)
         $baseUrl
     );
     ?>
+    <?php if ($wfStudentHistoryEnabled): ?>
+        <script type="application/json" id="wf-student-search-history-config"><?=
+            json_encode([
+                'endpoint' => $baseUrl . 'api/student-search-history.php',
+                'token' => $wfStudentHistoryToken,
+                'language' => $language
+            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE)
+        ?></script>
+        <script src="<?= e($baseUrl) ?>assets/js/student-search-history.js" defer></script>
+    <?php endif; ?>
 
 </head>
 

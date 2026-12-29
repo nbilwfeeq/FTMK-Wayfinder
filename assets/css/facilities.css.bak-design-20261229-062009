@@ -1,0 +1,1145 @@
+/* ==========================================
+   FTMK WAYFINDER
+   PREMIUM FACILITIES DIRECTORY
+   ========================================== */
+
+.wf-directory {
+
+    --directory-yellow: #FAB61A;
+
+    --directory-surface: #FFFFFF;
+
+    --directory-soft: #F5F5F7;
+
+    --directory-text: #171717;
+
+    --directory-muted: #737373;
+
+    --directory-border: #E7E7E7;
+
+    --directory-icon: #FFF4D6;
+
+    --directory-accent-text: #946200;
+
+    --directory-shadow:
+        rgba(0, 0, 0, 0.08);
+
+    --directory-glow:
+        rgba(250, 182, 26, 0.10);
+
+}
+
+/* ==========================================
+   DARK MODE VARIABLES
+   ========================================== */
+
+html.dark .wf-directory {
+
+    --directory-surface: #202020;
+
+    --directory-soft: #2C2C2C;
+
+    --directory-text: #F5F5F5;
+
+    --directory-muted: #AAAAAA;
+
+    --directory-border: #383838;
+
+    --directory-icon: #3D321B;
+
+    --directory-accent-text: #FAB61A;
+
+    --directory-shadow:
+        rgba(0, 0, 0, 0.28);
+
+    --directory-glow:
+        rgba(250, 182, 26, 0.07);
+
+}
+
+/* ==========================================
+   STATISTICS CARDS
+   ========================================== */
+
+.wf-directory #main-content .wf-directory-stats>div {
+
+    background-color:
+        var(--directory-surface);
+
+    border-color:
+        var(--directory-border);
+
+    transition:
+
+        border-color 300ms ease,
+
+        box-shadow 350ms ease;
+
+}
+
+/* Statistics yellow indicator */
+
+.wf-directory #main-content .wf-directory-stats>div>div:last-child {
+
+    transition:
+
+        width 450ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        box-shadow 300ms ease;
+
+}
+
+/* ==========================================
+   SEARCH AND FILTER CONTAINER
+   ========================================== */
+
+.wf-directory #main-content .wf-directory-filters {
+
+    background-color:
+        var(--directory-surface);
+
+    border-color:
+        var(--directory-border);
+
+    box-shadow:
+        0 8px 30px var(--directory-shadow);
+
+}
+
+/* ==========================================
+   SEARCH INPUT
+   ========================================== */
+
+.wf-directory #main-content #facility-search-box {
+
+    border-color:
+        var(--directory-border);
+
+    background-color:
+        var(--directory-soft);
+
+    transition:
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        background-color 250ms ease;
+
+}
+
+.wf-directory #main-content #facility-search-box input {
+
+    background: transparent;
+
+    box-shadow: none;
+
+    outline: none;
+
+}
+
+.wf-directory #main-content #facility-search-box:focus-within {
+
+    border-color: #FAB61A !important;
+
+    box-shadow:
+
+        0 0 0 4px rgba(250, 182, 26, 0.12);
+
+}
+
+.wf-directory #main-content #facility-search-box svg {
+
+    transition:
+
+        color 250ms ease,
+
+        transform 250ms ease;
+
+}
+
+.wf-directory #main-content #facility-search-box:focus-within svg {
+
+    color: var(--directory-accent-text);
+
+    transform: scale(1.08);
+
+}
+
+/* ==========================================
+   FILTER SELECT INPUTS
+   ========================================== */
+
+.wf-directory #main-content .wf-directory-filters select {
+
+    border-color:
+        var(--directory-border);
+
+    background-color:
+        var(--directory-soft);
+
+    color:
+        var(--directory-text);
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+.wf-directory #main-content .wf-directory-filters select:focus {
+
+    border-color: #FAB61A;
+
+    box-shadow:
+
+        0 0 0 4px rgba(250, 182, 26, 0.12);
+
+    outline: none;
+
+}
+
+/* ==========================================
+   PRIMARY SEARCH BUTTON
+   ========================================== */
+
+.wf-directory #main-content .wf-directory-filters button[type="submit"],
+
+.wf-directory #main-content a.bg-ftmk-yellow[href="facilities.php"] {
+
+    background-color: #FAB61A;
+
+    background-image:
+
+        linear-gradient(115deg,
+
+            transparent 30%,
+
+            rgba(255, 255, 255, 0.40) 48%,
+
+            transparent 66%);
+
+    background-size: 250% 100%;
+
+    background-position: 100% 0;
+
+    background-repeat: no-repeat;
+
+    color: #111111;
+
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    min-height: 46px;
+
+    justify-content: center;
+
+    transition:
+
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        background-color 250ms ease,
+
+        background-position 650ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+/* ==========================================
+   RESET FILTER BUTTON
+   ========================================== */
+
+.wf-directory #main-content .wf-directory-filters a[href="facilities.php"] {
+
+    border-color:
+        var(--directory-border);
+
+    color:
+        var(--directory-text);
+
+    background-color:
+        var(--directory-soft);
+
+    min-height: 46px;
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        color 250ms ease,
+
+        transform 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+.wf-directory #main-content .wf-directory-filters a[href="facilities.php"] svg {
+
+    transition:
+
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+/* ==========================================
+   FACILITY CARD
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color:
+        var(--directory-surface);
+
+    border: 1px solid var(--directory-border);
+
+    border-radius: 26px;
+
+    box-shadow:
+
+        0 3px 12px rgba(0, 0, 0, 0.025);
+
+    transition:
+
+        translate 400ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        border-color 300ms ease,
+
+        background-color 350ms ease,
+
+        box-shadow 350ms ease;
+
+}
+
+/* Golden ambient glow */
+
+.wf-directory #main-content .wf-facility-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+
+        radial-gradient(ellipse at top right,
+
+            var(--directory-glow),
+
+            transparent 70%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    transition:
+
+        opacity 400ms ease;
+
+}
+
+/* ==========================================
+   FACILITY ICON
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card>div:first-child>div:first-child {
+
+    background-color:
+        var(--directory-icon);
+
+    color:
+        var(--directory-accent-text);
+
+    transition:
+
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        background-color 250ms ease,
+
+        color 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+/* ==========================================
+   FACILITY TITLE
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card h3 {
+
+    color:
+        var(--directory-text);
+
+    transition:
+
+        color 250ms ease;
+
+}
+
+/* ==========================================
+   FACILITY DESCRIPTION
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card p {
+
+    color:
+        var(--directory-muted);
+
+}
+
+/* ==========================================
+   FACILITY CATEGORY PILL
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card .facility-type-pill {
+
+    background-color:
+        var(--directory-soft);
+
+    border: 1px solid var(--directory-border);
+
+    color:
+        var(--directory-muted);
+
+    transition:
+
+        color 250ms ease,
+
+        border-color 250ms ease,
+
+        background-color 250ms ease;
+
+}
+
+/* ==========================================
+   FACILITY CARD DIVIDER
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card .border-t {
+
+    border-color:
+        var(--directory-border);
+
+    transition:
+
+        border-color 250ms ease;
+
+}
+
+/* ==========================================
+   VIEW DETAILS BUTTON
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card a[href*="facility-details.php"] {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--directory-border);
+
+    border-radius: 13px;
+
+    background-color:
+        var(--directory-soft);
+
+    color:
+        var(--directory-text);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+
+        background-color 300ms ease,
+
+        border-color 300ms ease,
+
+        color 300ms ease,
+
+        box-shadow 300ms ease;
+
+}
+
+/*
+   Important:
+
+   Do not add position: relative
+   or transform to this anchor.
+
+   The original stretched-link overlay
+   keeps the entire facility card clickable.
+*/
+
+.wf-directory #main-content .wf-facility-card a[href*="facility-details.php"] svg {
+
+    width: 17px;
+
+    height: 17px;
+
+    flex-shrink: 0;
+
+    transition:
+
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+/* ==========================================
+   DESKTOP HOVER INTERACTIONS
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    /* Statistics cards */
+
+    .wf-directory #main-content .wf-directory-stats>div:hover {
+
+        border-color:
+            rgba(250, 182, 26, 0.55);
+
+        box-shadow:
+
+            0 10px 25px var(--directory-shadow);
+
+    }
+
+    .wf-directory #main-content .wf-directory-stats>div:hover>div:last-child {
+
+        width: 64px;
+
+        box-shadow:
+
+            0 0 12px rgba(250, 182, 26, 0.30);
+
+    }
+
+    /* Search box */
+
+    .wf-directory #main-content #facility-search-box:hover {
+
+        border-color:
+            rgba(250, 182, 26, 0.65);
+
+    }
+
+    /* Filter dropdown */
+
+    .wf-directory #main-content .wf-directory-filters select:hover {
+
+        border-color:
+            rgba(250, 182, 26, 0.65);
+
+    }
+
+    /* Primary search button */
+
+    .wf-directory #main-content .wf-directory-filters button[type="submit"]:hover,
+
+    .wf-directory #main-content a.bg-ftmk-yellow[href="facilities.php"]:hover {
+
+        transform: translateY(-3px);
+
+        background-color: #FFC83D;
+
+        background-position: 0% 0;
+
+        box-shadow:
+
+            0 9px 24px rgba(250, 182, 26, 0.24),
+
+            0 0 0 4px rgba(250, 182, 26, 0.08);
+
+    }
+
+    /* Reset filters */
+
+    .wf-directory #main-content .wf-directory-filters a[href="facilities.php"]:hover {
+
+        transform: translateY(-2px);
+
+        background-color:
+            var(--directory-glow);
+
+        border-color: #FAB61A;
+
+        color:
+            var(--directory-accent-text);
+
+    }
+
+    .wf-directory #main-content .wf-directory-filters a[href="facilities.php"]:hover svg {
+
+        transform: rotate(-35deg);
+
+    }
+
+    /* Facility card hover */
+
+    .wf-directory #main-content .wf-facility-card:hover {
+
+        translate: 0 -6px;
+
+        border-color:
+
+            rgba(250, 182, 26, 0.80);
+
+        box-shadow:
+
+            0 20px 45px var(--directory-shadow),
+
+            0 0 0 1px rgba(250, 182, 26, 0.07);
+
+    }
+
+    .wf-directory #main-content .wf-facility-card:hover::before {
+
+        opacity: 1;
+
+    }
+
+    /* Facility icon animation */
+
+    .wf-directory #main-content .wf-facility-card:hover>div:first-child>div:first-child {
+
+        transform:
+
+            scale(1.08) rotate(-5deg);
+
+        background-color: #FAB61A;
+
+        color: #111111;
+
+        box-shadow:
+
+            0 7px 20px rgba(250, 182, 26, 0.22);
+
+    }
+
+    /* Facility title hover */
+
+    .wf-directory #main-content .wf-facility-card:hover h3 {
+
+        color:
+            var(--directory-accent-text);
+
+    }
+
+    /* Category badge hover */
+
+    .wf-directory #main-content .wf-facility-card:hover .facility-type-pill {
+
+        background-color:
+            var(--directory-glow) !important;
+
+        border-color:
+
+            rgba(250, 182, 26, 0.35) !important;
+
+        color:
+            var(--directory-accent-text) !important;
+
+    }
+
+    /* View details hover */
+
+    .wf-directory #main-content .wf-facility-card:hover a[href*="facility-details.php"] {
+
+        background-color: #FAB61A;
+
+        border-color: #FAB61A;
+
+        color: #111111;
+
+        box-shadow:
+
+            0 5px 16px rgba(250, 182, 26, 0.18);
+
+    }
+
+    .wf-directory #main-content .wf-facility-card:hover a[href*="facility-details.php"] svg {
+
+        translate: none;
+
+        transform: translate(3px, -3px);
+
+    }
+
+}
+
+/* ==========================================
+   KEYBOARD FOCUS
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card:focus-within {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 3px;
+
+    border-color: #FAB61A;
+
+}
+
+.wf-directory #main-content .wf-facility-card:focus-within a[href*="facility-details.php"] {
+
+    background-color: #FAB61A;
+
+    border-color: #FAB61A;
+
+    color: #111111;
+
+}
+
+.wf-directory #main-content .wf-directory-filters:is(button, a):focus-visible {
+
+    outline: 2px solid #FAB61A;
+
+    outline-offset: 4px;
+
+}
+
+/* ==========================================
+   PAGINATION BUTTONS
+   ========================================== */
+
+.wf-directory #main-content nav a[href*="facilities.php?"] {
+
+    border-color:
+        var(--directory-border);
+
+    transition:
+
+        background-color 250ms ease,
+
+        border-color 250ms ease,
+
+        color 250ms ease,
+
+        transform 250ms ease,
+
+        box-shadow 250ms ease;
+
+}
+
+.wf-directory #main-content nav a[href*="facilities.php?"]:not([aria-current="page"]) {
+
+    background-color:
+        var(--directory-surface);
+
+    color:
+        var(--directory-text);
+
+}
+
+.wf-directory #main-content nav a[aria-current="page"] {
+
+    background-color: #FAB61A;
+
+    color: #111111;
+
+    box-shadow:
+
+        0 4px 12px rgba(250, 182, 26, 0.20);
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-directory #main-content nav a[href*="facilities.php?"] :not([aria-current="page"]):hover {
+
+        border-color: #FAB61A;
+
+        background-color:
+            var(--directory-glow);
+
+        color:
+            var(--directory-accent-text);
+
+        transform: translateY(-2px);
+
+    }
+
+}
+
+/* ==========================================
+   CLICK / PRESS EFFECT
+   ========================================== */
+
+.wf-directory #main-content .wf-directory-filters button[type="submit"]:active,
+
+.wf-directory #main-content .wf-directory-filters a:active,
+
+.wf-directory #main-content nav a[href*="facilities.php?"]:active {
+
+    transform: scale(0.96);
+
+    transition-duration: 100ms;
+
+}
+
+/* Press effect without breaking
+   the card's stretched link */
+
+.wf-directory #main-content .wf-facility-card:active a[href*="facility-details.php"] {
+
+    background-color: #E5A20D;
+
+    border-color: #E5A20D;
+
+    color: #111111;
+
+    box-shadow: none;
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+   ========================================== */
+
+@media (max-width: 640px) {
+
+    .wf-directory #main-content .wf-facility-card {
+
+        border-radius: 22px;
+
+    }
+
+    .wf-directory #main-content .wf-facility-card a[href*="facility-details.php"] {
+
+        min-height: 46px;
+
+    }
+
+    .wf-directory #main-content .wf-directory-filters button[type="submit"],
+
+    .wf-directory #main-content .wf-directory-filters a[href="facilities.php"] {
+
+        min-height: 46px;
+
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wf-directory #main-content *,
+
+    .wf-directory #main-content *::before,
+
+    .wf-directory #main-content *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+        transform: none !important;
+
+        translate: none !important;
+
+    }
+
+}
+
+/* ==========================================
+   FTMK WAYFINDER
+   CURSOR SPOTLIGHT & 3D CARD TILT
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card {
+
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+
+    --spotlight-color:
+        rgba(250, 182, 26, 0.20);
+
+    position: relative;
+
+    isolation: isolate;
+
+    transform:
+
+        perspective(800px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+
+    transition:
+
+        transform 220ms ease-out,
+
+        translate 350ms cubic-bezier(0.22, 1, 0.36, 1),
+
+        border-color 300ms ease,
+
+        box-shadow 350ms ease,
+
+        background-color 300ms ease;
+
+}
+
+/* ==========================================
+   DARK MODE SPOTLIGHT
+   ========================================== */
+
+html.dark .wf-directory #main-content .wf-facility-card {
+
+    --spotlight-color:
+        rgba(250, 182, 26, 0.27);
+
+}
+
+/* ==========================================
+   CURSOR FOLLOWING GOLDEN LIGHT
+   ========================================== */
+
+.wf-directory #main-content .wf-facility-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+
+        radial-gradient(circle 200px at var(--mouse-x) var(--mouse-y),
+
+            var(--spotlight-color),
+
+            transparent 100%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    transition:
+
+        opacity 350ms ease;
+
+}
+
+/* ==========================================
+   INTERACTIVE HOVER
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .wf-directory #main-content .wf-facility-card:hover {
+
+        translate: 0 -4px;
+
+        border-color: #FAB61A;
+
+        box-shadow:
+
+            0 18px 45px var(--directory-shadow),
+
+            0 0 0 1px rgba(250, 182, 26, 0.12);
+
+    }
+
+    .wf-directory #main-content .wf-facility-card:hover::before {
+
+        opacity: 1;
+
+    }
+
+}
+
+/* ==========================================
+   MOBILE / TOUCH DEVICES
+   ========================================== */
+
+@media (hover: none),
+(pointer: coarse) {
+
+    .wf-directory #main-content .wf-facility-card {
+
+        transform: none;
+
+        translate: none;
+
+    }
+
+    .wf-directory #main-content .wf-facility-card::before {
+
+        opacity: 0;
+
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wf-directory #main-content .wf-facility-card {
+
+        transform: none !important;
+
+        translate: none !important;
+
+        transition: none !important;
+
+    }
+
+    .wf-directory #main-content .wf-facility-card::before {
+
+        opacity: 0 !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+/* FTMK STUDENT SEARCH HISTORY — added by installer */
+.wf-directory #main-content .wf-search-history-anchor {
+    position: relative;
+}
+
+.wf-directory #main-content .wf-search-history-panel {
+    position: relative;
+    z-index: 30;
+    margin-top: 8px;
+    overflow: hidden;
+    border: 1px solid var(--directory-border);
+    border-radius: 16px;
+    background: var(--directory-surface);
+    color: var(--directory-text);
+    box-shadow: 0 14px 36px var(--directory-shadow);
+}
+
+.wf-directory #main-content .wf-search-history-panel[hidden] {
+    display: none;
+}
+
+.wf-search-history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 8px;
+    color: var(--directory-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.wf-search-history-clear {
+    border: 0;
+    background: transparent;
+    color: var(--directory-accent-text);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.wf-search-history-clear:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.wf-search-history-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border: 0;
+    border-top: 1px solid var(--directory-border);
+    background: transparent;
+    color: var(--directory-text);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+}
+
+.wf-search-history-item:hover,
+.wf-search-history-item:focus-visible {
+    background: var(--directory-soft);
+    outline: none;
+}
+
+.wf-search-history-icon {
+    flex: 0 0 auto;
+    color: var(--directory-accent-text);
+    font-size: 16px;
+}
+
+.wf-search-history-term {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wf-search-history-date {
+    flex: 0 0 auto;
+    color: var(--directory-muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.wf-search-history-empty {
+    padding: 12px 16px 16px;
+    color: var(--directory-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 520px) {
+    .wf-search-history-date {
+        display: none;
+    }
+}
