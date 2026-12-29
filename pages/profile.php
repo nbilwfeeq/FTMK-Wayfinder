@@ -998,6 +998,9 @@ $profileConfig = [
     <link rel="stylesheet"
           href="<?= e($baseUrl) ?>assets/css/student-profile.css">
 
+    <link rel="stylesheet"
+          href="<?= e($baseUrl) ?>assets/css/student-search-records.css">
+
     <!-- Lucide Icons -->
 
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
@@ -2042,7 +2045,7 @@ $profileConfig = [
 
                             </div>
 
-                            <span class="sp-panel-number">05</span>
+                            <span class="sp-panel-number">04</span>
 
                         </div>
 
@@ -2076,7 +2079,7 @@ $profileConfig = [
                             </button>
 
                             <button type="button"
-                                    class="sp-button sp-button-ghost"
+                                    class="sp-button sp-button-secondary"
                                     data-record-reset>
                                 <i data-lucide="rotate-ccw"></i>
                                 <span><?= e(sp('search_records_clear')) ?></span>
@@ -2157,7 +2160,7 @@ $profileConfig = [
 
                             <span class="sp-panel-number">
 
-                                04
+                                05
 
                             </span>
 
