@@ -252,6 +252,107 @@ $profileTranslations = [
         'Keutamaan penampilan disimpan dalam pelayar ini.'
     ],
 
+
+    'search_records' => [
+        'Search records',
+        'Rekod carian'
+    ],
+
+    'search_records_description' => [
+        'A personal record of the facilities and places you have searched for.',
+        'Rekod peribadi fasiliti dan lokasi yang pernah anda cari.'
+    ],
+
+    'search_records_empty' => [
+        'No search records yet.',
+        'Belum ada rekod carian.'
+    ],
+
+    'search_records_empty_hint' => [
+        'Your searches will appear here when you explore FTMK Wayfinder.',
+        'Carian anda akan dipaparkan di sini apabila anda meneroka FTMK Wayfinder.'
+    ],
+
+    'search_records_keyword' => [
+        'Search keyword',
+        'Kata kunci carian'
+    ],
+
+    'search_records_source' => [
+        'Search location',
+        'Lokasi carian'
+    ],
+
+    'all_sources' => [
+        'All locations',
+        'Semua lokasi'
+    ],
+
+    'source_homepage' => [
+        'Homepage',
+        'Laman utama'
+    ],
+
+    'source_facilities' => [
+        'Facilities',
+        'Direktori fasiliti'
+    ],
+
+    'source_campus_map' => [
+        'Campus map',
+        'Peta kampus'
+    ],
+
+    'search_records_filter' => [
+        'Filter',
+        'Tapis'
+    ],
+
+    'search_records_clear' => [
+        'Reset',
+        'Set semula'
+    ],
+
+    'search_records_loading' => [
+        'Loading your search records...',
+        'Memuatkan rekod carian anda...'
+    ],
+
+    'search_records_error' => [
+        'Unable to load search records. Please try again.',
+        'Rekod carian tidak dapat dimuatkan. Sila cuba lagi.'
+    ],
+
+    'search_records_total' => [
+        'search records',
+        'rekod carian'
+    ],
+
+    'search_records_previous' => [
+        'Previous',
+        'Sebelumnya'
+    ],
+
+    'search_records_next' => [
+        'Next',
+        'Seterusnya'
+    ],
+
+    'search_records_type_keyword' => [
+        'Keyword',
+        'Kata kunci'
+    ],
+
+    'search_records_type_filter' => [
+        'Filter',
+        'Penapis'
+    ],
+
+    'search_records_type_selection' => [
+        'Selection',
+        'Pilihan'
+    ],
+
     'account_information' => [
         'Account information',
         'Maklumat akaun'
@@ -897,6 +998,9 @@ $profileConfig = [
     <link rel="stylesheet"
           href="<?= e($baseUrl) ?>assets/css/student-profile.css">
 
+    <link rel="stylesheet"
+          href="<?= e($baseUrl) ?>assets/css/student-search-records.css">
+
     <!-- Lucide Icons -->
 
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
@@ -905,6 +1009,11 @@ $profileConfig = [
     <!-- Student Profile JavaScript -->
 
     <script src="<?= e($baseUrl) ?>assets/js/student-profile.js"
+            defer></script>
+
+    <!-- Student Search Records -->
+
+    <script src="<?= e($baseUrl) ?>assets/js/student-search-records.js"
             defer></script>
 
 </head>
@@ -1298,6 +1407,23 @@ $profileConfig = [
                                 <span>
 
                                     <?= e(sp('academic_information')) ?>
+
+                                </span>
+
+                                <i data-lucide="chevron-right"
+                                   class="sp-nav-arrow"></i>
+
+                            </a>
+
+                            <a href="#search-records"
+                               class="sp-nav-link"
+                               data-profile-nav>
+
+                                <i data-lucide="history"></i>
+
+                                <span>
+
+                                    <?= e(sp('search_records')) ?>
 
                                 </span>
 
@@ -1895,6 +2021,113 @@ $profileConfig = [
                     </section>
 
                     <!-- ==========================
+                         SEARCH RECORDS
+                         ========================== -->
+
+                    <section class="sp-panel"
+                             id="search-records"
+                             data-search-records
+                             data-endpoint="<?= e($baseUrl) ?>api/student-search-records.php">
+
+                        <div class="sp-panel-heading">
+
+                            <div class="sp-panel-icon">
+
+                                <i data-lucide="history"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2><?= e(sp('search_records')) ?></h2>
+
+                                <p><?= e(sp('search_records_description')) ?></p>
+
+                            </div>
+
+                            <span class="sp-panel-number">04</span>
+
+                        </div>
+
+                        <div class="sp-record-toolbar">
+
+                            <label class="sp-record-search">
+                                <i data-lucide="search"></i>
+                                <input type="search"
+                                       data-record-keyword
+                                       maxlength="100"
+                                       placeholder="<?= e(sp('search_records_keyword')) ?>"
+                                       aria-label="<?= e(sp('search_records_keyword')) ?>">
+                            </label>
+
+                            <label class="sp-record-source">
+                                <span><?= e(sp('search_records_source')) ?></span>
+                                <select data-record-source
+                                        aria-label="<?= e(sp('search_records_source')) ?>">
+                                    <option value=""><?= e(sp('all_sources')) ?></option>
+                                    <option value="homepage"><?= e(sp('source_homepage')) ?></option>
+                                    <option value="facilities"><?= e(sp('source_facilities')) ?></option>
+                                    <option value="campus_map"><?= e(sp('source_campus_map')) ?></option>
+                                </select>
+                            </label>
+
+                            <button type="button"
+                                    class="sp-button sp-button-secondary"
+                                    data-record-filter>
+                                <i data-lucide="filter"></i>
+                                <span><?= e(sp('search_records_filter')) ?></span>
+                            </button>
+
+                            <button type="button"
+                                    class="sp-button sp-button-secondary"
+                                    data-record-reset>
+                                <i data-lucide="rotate-ccw"></i>
+                                <span><?= e(sp('search_records_clear')) ?></span>
+                            </button>
+
+                        </div>
+
+                        <div class="sp-record-summary"
+                             data-record-summary
+                             aria-live="polite"></div>
+
+                        <div class="sp-record-state"
+                             data-record-state
+                             role="status"
+                             aria-live="polite">
+                            <?= e(sp('search_records_loading')) ?>
+                        </div>
+
+                        <div class="sp-record-list"
+                             data-record-list></div>
+
+                        <div class="sp-record-pagination"
+                             data-record-pagination
+                             hidden>
+
+                            <button type="button"
+                                    class="sp-button sp-button-secondary"
+                                    data-record-previous
+                                    disabled>
+                                <i data-lucide="chevron-left"></i>
+                                <span><?= e(sp('search_records_previous')) ?></span>
+                            </button>
+
+                            <span data-record-page></span>
+
+                            <button type="button"
+                                    class="sp-button sp-button-secondary"
+                                    data-record-next
+                                    disabled>
+                                <span><?= e(sp('search_records_next')) ?></span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ==========================
                          ACCOUNT SECURITY
                          ========================== -->
 
@@ -1927,7 +2160,7 @@ $profileConfig = [
 
                             <span class="sp-panel-number">
 
-                                04
+                                05
 
                             </span>
 
@@ -2125,7 +2358,7 @@ $profileConfig = [
 
                             <span class="sp-panel-number">
 
-                                05
+                                06
 
                             </span>
 
