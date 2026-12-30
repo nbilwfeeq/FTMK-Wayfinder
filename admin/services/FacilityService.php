@@ -14,6 +14,8 @@ final class FacilityService
         'meeting',
         'common_area',
         'recreation',
+        'toilet',
+        'surau',
         'other'
     ];
 

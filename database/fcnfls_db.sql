@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 20, 2026 at 04:28 AM
--- Server version: 10.4.25-MariaDB
--- PHP Version: 8.1.10
+-- Generation Time: Dec 30, 2026 at 12:29 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -30,12 +30,12 @@ SET time_zone = "+00:00";
 CREATE TABLE `admin_activity_logs` (
   `log_id` bigint(20) UNSIGNED NOT NULL,
   `user_id` int(10) UNSIGNED DEFAULT NULL,
-  `action` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `module` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `action` varchar(100) NOT NULL,
+  `module` varchar(100) NOT NULL,
   `entity_id` int(10) UNSIGNED DEFAULT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `old_data` longtext COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `new_data` longtext COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `old_data` longtext DEFAULT NULL,
+  `new_data` longtext DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -108,7 +108,35 @@ INSERT INTO `admin_activity_logs` (`log_id`, `user_id`, `action`, `module`, `ent
 (62, 3, 'UPDATE', 'profile', NULL, 'Administrator changed account password.', NULL, NULL, '2026-12-19 20:20:56'),
 (63, 3, 'UPDATE', 'profile', NULL, 'Administrator updated personal information.', NULL, NULL, '2026-12-19 20:23:30'),
 (64, 3, 'LOGOUT', 'auth', NULL, 'Administrator signed out successfully.', NULL, NULL, '2026-12-19 20:23:45'),
-(65, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-19 20:25:55');
+(65, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-19 20:25:55'),
+(66, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-22 04:00:27'),
+(67, 3, 'LOGOUT', 'auth', NULL, 'Administrator signed out successfully.', NULL, NULL, '2026-12-22 04:01:08'),
+(68, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-22 04:02:03'),
+(69, 3, 'LOGOUT', 'auth', NULL, 'Administrator signed out successfully.', NULL, NULL, '2026-12-22 04:05:40'),
+(70, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-30 01:35:18'),
+(71, 3, 'LOGOUT', 'auth', NULL, 'Administrator signed out successfully.', NULL, NULL, '2026-12-30 01:42:20'),
+(72, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-30 10:01:41'),
+(73, 3, 'CREATE', 'facilities', NULL, 'Created facility #75: Toilet 1 - Level 1', NULL, NULL, '2026-12-30 10:18:23'),
+(74, 3, 'CREATE', 'facilities', NULL, 'Created facility #76: Toilet 2 - Level 1', NULL, NULL, '2026-12-30 10:21:52'),
+(75, 3, 'CREATE', 'facilities', NULL, 'Created facility #77: Toilet 3 - Level 1', NULL, NULL, '2026-12-30 10:23:12'),
+(76, 3, 'CREATE', 'facilities', NULL, 'Created facility #78: Toilet 4 - Level 1', NULL, NULL, '2026-12-30 10:24:12'),
+(77, 3, 'CREATE', 'facilities', NULL, 'Created facility #79: Toilet 5 - Level 1', NULL, NULL, '2026-12-30 10:25:03'),
+(78, 3, 'CREATE', 'facilities', NULL, 'Created facility #80: Toilet 1 - Level 2', NULL, NULL, '2026-12-30 10:35:21'),
+(79, 3, 'CREATE', 'facilities', NULL, 'Created facility #81: Toilet 2 - Level 2', NULL, NULL, '2026-12-30 10:36:14'),
+(80, 3, 'CREATE', 'facilities', NULL, 'Created facility #82: Toilet 3 - Level 2', NULL, NULL, '2026-12-30 10:37:19'),
+(81, 3, 'CREATE', 'facilities', NULL, 'Created facility #83: Toilet 5 - Level 2', NULL, NULL, '2026-12-30 10:38:56'),
+(82, 3, 'CREATE', 'facilities', NULL, 'Created facility #84: Toilet 1 - Level 3', NULL, NULL, '2026-12-30 10:39:57'),
+(83, 3, 'CREATE', 'facilities', NULL, 'Created facility #85: Toilet 2 - Level 3', NULL, NULL, '2026-12-30 10:41:43'),
+(84, 3, 'CREATE', 'facilities', NULL, 'Created facility #86: Toilet 3 - Level 3', NULL, NULL, '2026-12-30 10:42:36'),
+(85, 3, 'CREATE', 'facilities', NULL, 'Created facility #87: Toilet 4 - Level 3', NULL, NULL, '2026-12-30 10:43:37'),
+(86, 3, 'CREATE', 'facilities', NULL, 'Created facility #88: Toilet 5 - Level 3', NULL, NULL, '2026-12-30 10:44:35'),
+(87, 3, 'CREATE', 'facilities', NULL, 'Created facility #89: Toilet 2 - Level 4', NULL, NULL, '2026-12-30 10:45:38'),
+(88, 3, 'CREATE', 'facilities', NULL, 'Created facility #90: Men Prayer Room', NULL, NULL, '2026-12-30 11:00:24'),
+(89, 3, 'CREATE', 'facilities', NULL, 'Created facility #91: Women Prayer Room', NULL, NULL, '2026-12-30 11:01:38'),
+(90, 3, 'LOGOUT', 'auth', NULL, 'Administrator signed out successfully.', NULL, NULL, '2026-12-30 11:02:26'),
+(91, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-30 11:04:09'),
+(92, 3, 'LOGOUT', 'auth', NULL, 'Administrator signed out successfully.', NULL, NULL, '2026-12-30 11:05:54'),
+(93, 3, 'LOGIN', 'auth', NULL, 'Administrator signed in through the public portal.', NULL, NULL, '2026-12-30 11:11:19');
 
 -- --------------------------------------------------------
 
@@ -119,13 +147,13 @@ INSERT INTO `admin_activity_logs` (`log_id`, `user_id`, `action`, `module`, `ent
 CREATE TABLE `admin_profiles` (
   `admin_id` int(10) UNSIGNED NOT NULL,
   `user_id` int(10) UNSIGNED NOT NULL,
-  `fullname` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `profile_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fullname` varchar(150) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `profile_image` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `profile_image_data` mediumblob DEFAULT NULL,
-  `profile_image_mime` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `profile_image_mime` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -147,7 +175,7 @@ CREATE TABLE `auth_login_attempts` (
   `window_started_at` datetime NOT NULL,
   `locked_until` datetime DEFAULT NULL,
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `auth_login_attempts`
@@ -165,14 +193,14 @@ INSERT INTO `auth_login_attempts` (`attempt_key`, `failed_attempts`, `window_sta
 CREATE TABLE `facilities` (
   `facility_id` int(10) UNSIGNED NOT NULL,
   `floor_id` int(10) UNSIGNED NOT NULL,
-  `block_code` char(1) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `block_code` char(1) DEFAULT NULL,
   `map_room_number` int(10) UNSIGNED DEFAULT NULL,
-  `facility_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `facility_name_ms` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `facility_type` enum('lecture','lab','research_lab','studio','meeting','common_area','recreation','other') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `facility_name` varchar(150) NOT NULL,
+  `facility_name_ms` varchar(150) DEFAULT NULL,
+  `facility_type` enum('lecture','lab','research_lab','studio','meeting','common_area','recreation','toilet','surau','other') NOT NULL,
   `capacity` int(10) UNSIGNED DEFAULT NULL,
-  `location_description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `location_description_ms` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `location_description` text DEFAULT NULL,
+  `location_description_ms` text DEFAULT NULL,
   `map_shape` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`map_shape`)),
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
@@ -252,7 +280,24 @@ INSERT INTO `facilities` (`facility_id`, `floor_id`, `block_code`, `map_room_num
 (71, 4, 'B', 2, 'INFORSNET Research Lab (FAIX)', 'Makmal Penyelidikan INFORSNET (FAIX)', 'research_lab', NULL, 'Block B, Level 4', 'Blok B, Aras 4', NULL, '2026-11-16 17:13:36', '2026-11-16 17:26:26'),
 (72, 4, 'C', 1, 'Programming Lab 3', 'Makmal Pengaturcaraan 3', 'lab', NULL, 'Block C, Level 4', 'Blok C, Aras 4', NULL, '2026-11-16 17:13:36', '2026-11-16 17:26:26'),
 (73, 4, 'C', 2, 'Programming Lab 4', 'Makmal Pengaturcaraan 4', 'lab', NULL, 'Block C, Level 4', 'Blok C, Aras 4', NULL, '2026-11-16 17:13:36', '2026-11-16 17:26:26'),
-(74, 4, 'C', 3, 'BITD Workshop', 'Bengkel BITD', 'lab', NULL, 'Block C, Level 4', 'Blok C, Aras 4', NULL, '2026-11-16 17:13:36', '2026-11-16 17:26:26');
+(74, 4, 'C', 3, 'BITD Workshop', 'Bengkel BITD', 'lab', NULL, 'Block C, Level 4', 'Blok C, Aras 4', NULL, '2026-11-16 17:13:36', '2026-11-16 17:26:26'),
+(75, 1, 'E', 90, 'Toilet 1 - Level 1', 'Tandas 1 - Aras 1', 'toilet', NULL, 'Block E, Level 1', 'Blok E, Aras 1', NULL, '2026-12-30 10:18:23', '2026-12-30 10:18:23'),
+(76, 1, 'A', 91, 'Toilet 2 - Level 1', 'Tandas 2 - Aras 1', 'toilet', NULL, 'Block A, Level 1', 'Blok A, Aras 1', NULL, '2026-12-30 10:21:52', '2026-12-30 10:21:52'),
+(77, 1, 'B', 92, 'Toilet 3 - Level 1', 'Tandas 3 - Aras 1', 'toilet', NULL, 'Block B, Level 1', 'Blok B, Aras 1', NULL, '2026-12-30 10:23:12', '2026-12-30 10:23:12'),
+(78, 1, 'C', 93, 'Toilet 4 - Level 1', 'Tandas 4 - Aras 1', 'toilet', NULL, 'Block C, Level 1', 'Blok C, Aras 1', NULL, '2026-12-30 10:24:12', '2026-12-30 10:24:12'),
+(79, 1, 'B', 94, 'Toilet 5 - Level 1', 'Tandas 5 - Aras 1', 'toilet', NULL, 'Block B, Level 1', 'Blok B, Aras 1', NULL, '2026-12-30 10:25:03', '2026-12-30 10:25:03'),
+(80, 2, 'E', 90, 'Toilet 1 - Level 2', 'Tandas 1 - Aras 2', 'toilet', NULL, 'Block E, Level 2', 'Blok E, Aras 2', NULL, '2026-12-30 10:35:21', '2026-12-30 10:35:21'),
+(81, 2, 'A', 91, 'Toilet 2 - Level 2', 'Tandas 2 - Aras 2', 'toilet', NULL, 'Block A, Level 2', 'Blok A, Aras 1', NULL, '2026-12-30 10:36:14', '2026-12-30 10:36:14'),
+(82, 2, 'B', 92, 'Toilet 3 - Level 2', 'Tandas 3 - Aras 2', 'toilet', NULL, 'Block B, Level 2', 'Blok B, Aras 2', NULL, '2026-12-30 10:37:19', '2026-12-30 10:37:19'),
+(83, 2, 'B', 94, 'Toilet 5 - Level 2', 'Tandas 5 - Aras 2', 'toilet', NULL, 'Block B, Level 2', 'Blok B, Aras 2', NULL, '2026-12-30 10:38:56', '2026-12-30 10:38:56'),
+(84, 3, 'E', 90, 'Toilet 1 - Level 3', 'Tandas 1 - Aras 3', 'toilet', NULL, 'Block E, Level 3', 'Blok E, Aras 3', NULL, '2026-12-30 10:39:57', '2026-12-30 10:39:57'),
+(85, 3, 'A', 91, 'Toilet 2 - Level 3', 'Tandas 2 - Aras 3', 'toilet', NULL, 'Block A, Level 3', 'Blok A, Aras 3', NULL, '2026-12-30 10:41:43', '2026-12-30 10:41:43'),
+(86, 3, 'B', 92, 'Toilet 3 - Level 3', 'Tandas 3 - Aras 3', 'toilet', NULL, 'Block B, Level 3', 'Blok B, Aras 3', NULL, '2026-12-30 10:42:36', '2026-12-30 10:42:36'),
+(87, 3, 'C', 93, 'Toilet 4 - Level 3', 'Tandas 4 - Aras 3', 'toilet', NULL, 'Block C, Level 3', 'Blok C, Aras 3', NULL, '2026-12-30 10:43:37', '2026-12-30 10:43:37'),
+(88, 3, 'B', 94, 'Toilet 5 - Level 3', 'Tandas 5 - Aras 3', 'toilet', NULL, 'Block B, Level 3', 'Blok B, Aras 3', NULL, '2026-12-30 10:44:35', '2026-12-30 10:44:35'),
+(89, 4, 'A', 91, 'Toilet 2 - Level 4', 'Tandas 2 - Aras 4', 'toilet', NULL, 'Block A, Level 4', 'Blok A, Aras 4', NULL, '2026-12-30 10:45:38', '2026-12-30 10:45:38'),
+(90, 1, 'A', 100, 'Men Prayer Room', 'Surau Muslimin', 'surau', NULL, NULL, NULL, NULL, '2026-12-30 11:00:24', '2026-12-30 11:00:24'),
+(91, 1, 'A', 101, 'Women Prayer Room', 'Surau Muslimat', 'surau', NULL, NULL, NULL, NULL, '2026-12-30 11:01:38', '2026-12-30 11:01:38');
 
 -- --------------------------------------------------------
 
@@ -263,8 +308,8 @@ INSERT INTO `facilities` (`facility_id`, `floor_id`, `block_code`, `map_room_num
 CREATE TABLE `floors` (
   `floor_id` int(10) UNSIGNED NOT NULL,
   `floor_no` int(11) NOT NULL,
-  `map_image_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `map_image_url` varchar(255) DEFAULT NULL,
+  `description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -287,8 +332,8 @@ CREATE TABLE `search_logs` (
   `search_id` int(10) UNSIGNED NOT NULL,
   `student_id` int(10) UNSIGNED NOT NULL,
   `facility_id` int(10) UNSIGNED DEFAULT NULL,
-  `search_keyword` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `search_type` enum('keyword','filter') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'keyword',
+  `search_keyword` varchar(255) DEFAULT NULL,
+  `search_type` enum('keyword','filter') NOT NULL DEFAULT 'keyword',
   `searched_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -301,12 +346,12 @@ CREATE TABLE `search_logs` (
 CREATE TABLE `students` (
   `student_id` int(10) UNSIGNED NOT NULL,
   `user_id` int(10) UNSIGNED NOT NULL,
-  `fullname` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `matrix_no` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `course` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fullname` varchar(150) NOT NULL,
+  `matrix_no` varchar(30) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `course` varchar(150) NOT NULL,
   `profile_image_data` mediumblob DEFAULT NULL,
-  `profile_image_mime` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `profile_image_mime` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -376,7 +421,8 @@ INSERT INTO `students` (`student_id`, `user_id`, `fullname`, `matrix_no`, `email
 (60, 61, 'DEMO Student 057', 'DEMO2026057', 'wf_demo_2026_student_057@wayfinder.invalid', 'BITD', NULL, NULL),
 (61, 62, 'DEMO Student 058', 'DEMO2026058', 'wf_demo_2026_student_058@wayfinder.invalid', 'BITS', NULL, NULL),
 (62, 63, 'DEMO Student 059', 'DEMO2026059', 'wf_demo_2026_student_059@wayfinder.invalid', 'BITM', NULL, NULL),
-(63, 64, 'DEMO Student 060', 'DEMO2026060', 'wf_demo_2026_student_060@wayfinder.invalid', 'BITE', NULL, NULL);
+(63, 64, 'DEMO Student 060', 'DEMO2026060', 'wf_demo_2026_student_060@wayfinder.invalid', 'BITE', NULL, NULL),
+(67, 68, 'Tini', 'B032510039', 'b032510039@student.utem.edu.my', 'BITA', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -386,9 +432,9 @@ INSERT INTO `students` (`student_id`, `user_id`, `fullname`, `matrix_no`, `email
 
 CREATE TABLE `system_settings` (
   `setting_id` int(10) UNSIGNED NOT NULL,
-  `setting_key` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `setting_value` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
   `updated_by` int(10) UNSIGNED DEFAULT NULL,
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -415,11 +461,11 @@ INSERT INTO `system_settings` (`setting_id`, `setting_key`, `setting_value`, `de
 
 CREATE TABLE `users` (
   `user_id` int(10) UNSIGNED NOT NULL,
-  `username` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password_hash` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `role` enum('student','admin') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'student',
+  `username` varchar(100) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `role` enum('student','admin') NOT NULL DEFAULT 'student',
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
-  `status` enum('active','inactive','suspended') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `status` enum('active','inactive','suspended') NOT NULL DEFAULT 'active',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `last_login_at` datetime DEFAULT NULL,
@@ -433,7 +479,7 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`user_id`, `username`, `password_hash`, `role`, `is_active`, `status`, `created_at`, `updated_at`, `last_login_at`, `session_version`) VALUES
 (1, 'nbilwfeeq', '$2y$10$GOmNFBaLEZw.l9R7v727aOre65kYhHgIx7YQCWUxBGAl4bN6PBgyi', 'student', 1, 'active', '2026-11-26 16:15:06', '2026-12-19 20:13:03', '2026-12-20 04:13:03', 1),
 (2, 'syirahdhani', '$2y$10$XDu4qC5nyHpMWt8Ri6raRuC7wS4lFezV0a.ZM04KCeHAsSJOjyZe2', 'student', 1, 'active', '2026-11-26 16:31:39', '2026-11-29 09:27:45', NULL, 1),
-(3, 'admin', '$2y$10$WeNh3z3QdhGPYRPVDOx57eC0uDo8Gq1pNMfQOT8nLDW6ji8qG3WMe', 'admin', 1, 'active', '2026-11-28 19:59:19', '2026-12-19 20:25:55', '2026-12-20 04:25:55', 2),
+(3, 'admin', '$2y$10$WeNh3z3QdhGPYRPVDOx57eC0uDo8Gq1pNMfQOT8nLDW6ji8qG3WMe', 'admin', 1, 'active', '2026-11-28 19:59:19', '2026-12-30 11:11:19', '2026-12-30 19:11:19', 2),
 (4, 'teststudent', '$2y$10$pX7K0VnIgQ2.stD.CqsGleS.kwNh59C75g3G.nW85N/TiNZOqyX16', 'student', 1, 'active', '2026-11-29 10:19:36', '2026-11-30 04:43:07', '2026-11-29 18:19:44', 1),
 (5, 'wf_demo_2026_student_001', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-10-08 07:13:00', '2026-10-08 07:13:00', NULL, 1),
 (6, 'wf_demo_2026_student_002', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-10-09 04:26:00', '2026-10-09 04:26:00', NULL, 1),
@@ -494,7 +540,8 @@ INSERT INTO `users` (`user_id`, `username`, `password_hash`, `role`, `is_active`
 (61, 'wf_demo_2026_student_057', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-03 09:21:00', '2026-12-03 09:21:00', NULL, 1),
 (62, 'wf_demo_2026_student_058', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-04 06:34:00', '2026-12-04 06:34:00', NULL, 1),
 (63, 'wf_demo_2026_student_059', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-05 03:47:00', '2026-12-05 03:47:00', NULL, 1),
-(64, 'wf_demo_2026_student_060', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-06 00:00:00', '2026-12-06 00:00:00', NULL, 1);
+(64, 'wf_demo_2026_student_060', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-06 00:00:00', '2026-12-06 00:00:00', NULL, 1),
+(68, 'tinimohammad', '$2y$10$EpdxUqJ4IcXU9jCpXbRbwe1cpsrUqBc3ikReiYRWUfkIWepscVf1y', 'student', 1, 'active', '2026-12-30 01:44:16', '2026-12-30 11:06:02', '2026-12-30 19:06:02', 1);
 
 -- --------------------------------------------------------
 
@@ -507,13 +554,13 @@ CREATE TABLE `wayfinder_activity_events` (
   `event_key` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `student_id` int(10) UNSIGNED DEFAULT NULL,
   `facility_id` int(10) UNSIGNED DEFAULT NULL,
-  `event_type` enum('search','route','recognition') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `source` enum('homepage','facilities','campus_map') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `search_type` enum('keyword','filter','selection') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `search_keyword` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `route_preference` enum('shortest','lift','stairs') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `location_method` enum('image_upload','camera') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `outcome` enum('generated','unavailable','matched','ambiguous','not_found','error') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `event_type` enum('search','route','recognition') NOT NULL,
+  `source` enum('homepage','facilities','campus_map') NOT NULL,
+  `search_type` enum('keyword','filter','selection') DEFAULT NULL,
+  `search_keyword` varchar(150) DEFAULT NULL,
+  `route_preference` enum('shortest','lift','stairs') DEFAULT NULL,
+  `location_method` enum('image_upload','camera') DEFAULT NULL,
+  `outcome` enum('generated','unavailable','matched','ambiguous','not_found','error') DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2037,7 +2084,57 @@ INSERT INTO `wayfinder_activity_events` (`event_id`, `event_key`, `student_id`, 
 (1509, 'd00d5eeddec2026a0000000000000795', 54, 74, 'search', 'homepage', 'keyword', 'BITD Workshop', NULL, NULL, NULL, '2026-12-04 09:57:46'),
 (1510, 'd00d5eeddec2026a0000000000000807', NULL, 74, 'search', 'facilities', 'keyword', 'BITD Workshop', NULL, NULL, NULL, '2026-12-14 07:37:18'),
 (1511, 'd00d5eeddec2026a0000000000000874', 6, 74, 'search', 'campus_map', 'keyword', 'BITD Workshop', NULL, NULL, NULL, '2026-12-04 03:17:06'),
-(1512, 'd00d5eeddec2026a0000000000000955', 26, 74, 'search', 'facilities', 'selection', 'BITD Workshop', NULL, NULL, NULL, '2026-11-08 09:11:28');
+(1512, 'd00d5eeddec2026a0000000000000955', 26, 74, 'search', 'facilities', 'selection', 'BITD Workshop', NULL, NULL, NULL, '2026-11-08 09:11:28'),
+(2061, '3ab5f442b557b710106ca395bede9fa6', NULL, 46, 'search', 'facilities', 'selection', NULL, NULL, NULL, NULL, '2026-12-22 04:01:18'),
+(2062, '7ae5cf0e51a88e852e6c62df3d055ddc', NULL, 74, 'search', 'campus_map', 'selection', NULL, NULL, NULL, NULL, '2026-12-22 04:01:33'),
+(2063, '18c287dfae58d675b0fa0e2999a5a30c', NULL, 46, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-22 04:01:33'),
+(2064, 'b2f7379939078b7caed8b3be724e34ff', NULL, 46, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-22 04:01:38'),
+(2065, 'bf34d9a4bb5ae6096725d965a4e0160f', 67, NULL, 'search', 'facilities', 'keyword', 'bilik kuliah 14', NULL, NULL, NULL, '2026-12-30 09:40:50'),
+(2066, '34e1700e54a093a2b3a7cc7e5319a564', 67, NULL, 'search', 'facilities', 'keyword', 'bilik kuliah 14', NULL, NULL, NULL, '2026-12-30 09:40:52'),
+(2067, '0c024794b1c0d453ff05cf695ed63a85', 67, NULL, 'search', 'facilities', 'keyword', 'bilik kuliah 14', NULL, NULL, NULL, '2026-12-30 09:40:54'),
+(2068, 'db766c8e0d4cbe72977ecead1182bd79', 67, 23, 'search', 'facilities', 'selection', 'bilik kuliah 14', NULL, NULL, NULL, '2026-12-30 09:40:55'),
+(2069, 'b7323bfad5fa8689db37ed2d48dd21cb', 67, 46, 'search', 'campus_map', 'selection', NULL, NULL, NULL, NULL, '2026-12-30 09:41:05'),
+(2070, '9774a31ac8db9541c73bb7efa405c6cc', 67, 23, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 09:41:05'),
+(2071, '45cf23d050f7a0314891969c758d26d5', 67, 23, 'route', 'campus_map', NULL, NULL, 'lift', NULL, 'generated', '2026-12-30 09:41:16'),
+(2072, '708162e192076164b3b63ceb52a93963', 67, 62, 'search', 'homepage', 'selection', 'bilik', NULL, NULL, NULL, '2026-12-30 09:50:05'),
+(2073, '76ed4c1e0e43febe6e6ae8b8f702dfaa', 67, 30, 'search', 'campus_map', 'selection', NULL, NULL, NULL, NULL, '2026-12-30 09:50:15'),
+(2074, '3f8b8c220600a9d9006dc49a6e4e2d91', 67, 62, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 09:50:15'),
+(2075, '15c30c7fee475e5445b81c92d18a9f9e', 67, 62, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 09:50:17'),
+(2076, '761fc24b31bfecdb38ca0a7597549e45', 67, 62, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 09:50:20'),
+(2077, '42cf61566e8cc58cf01dc85447c4c85c', 67, NULL, 'search', 'facilities', 'keyword', 'surau', NULL, NULL, NULL, '2026-12-30 11:02:43'),
+(2078, 'fe9674c63f7748e840a2db2bb5a6f56d', 67, 91, 'search', 'facilities', 'selection', 'surau', NULL, NULL, NULL, '2026-12-30 11:02:52'),
+(2079, '693fa2555c57d62ae35279d007f82ee0', 67, 23, 'search', 'campus_map', 'keyword', 'bilik kuliah 14', NULL, NULL, NULL, '2026-12-30 11:03:10'),
+(2080, 'c2e451a49ceef662f83577597426b20a', 67, 91, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:03:10'),
+(2081, 'ac24960b385b06770ab145a7d2edd22c', 67, 91, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:03:13'),
+(2082, '1befe3ef006b171ef9db4185c9db831b', 67, NULL, 'search', 'facilities', 'keyword', 'surau', NULL, NULL, NULL, '2026-12-30 11:06:08'),
+(2083, '95fba761c44a59c552a0aa054ce18a33', 67, 91, 'search', 'facilities', 'selection', 'surau', NULL, NULL, NULL, '2026-12-30 11:06:11'),
+(2084, '8df24c33d1ec5ef7bdd017b9a3ce7f65', 67, 23, 'search', 'campus_map', 'keyword', 'bilik kuliah', NULL, NULL, NULL, '2026-12-30 11:06:25'),
+(2085, '419f91e27434fd006502781710bf04b7', 67, 91, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:06:25'),
+(2086, '476a37e29bc9bbff275d752d753c91de', 67, 91, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:06:28'),
+(2087, '7b56b2e6258b76619c4ae1604054b984', 67, 84, 'search', 'campus_map', 'keyword', 'toilet', NULL, NULL, NULL, '2026-12-30 11:09:04'),
+(2088, '8cf99c79e1f573921a74c7db08babc33', 67, 84, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:09:04'),
+(2089, '07c3a2c06b028a4c476046b3b0fe265f', 67, 84, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:09:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `wayfinder_student_search_history`
+--
+
+CREATE TABLE `wayfinder_student_search_history` (
+  `search_id` bigint(20) UNSIGNED NOT NULL,
+  `student_id` int(10) UNSIGNED NOT NULL,
+  `search_term` varchar(150) NOT NULL,
+  `searched_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `wayfinder_student_search_history`
+--
+
+INSERT INTO `wayfinder_student_search_history` (`search_id`, `student_id`, `search_term`, `searched_at`) VALUES
+(1, 67, 'surau', '2026-12-30 11:02:43'),
+(2, 67, 'surau', '2026-12-30 11:06:08');
 
 --
 -- Indexes for dumped tables
@@ -2128,6 +2225,13 @@ ALTER TABLE `wayfinder_activity_events`
   ADD KEY `idx_wf_event_source` (`source`,`created_at`);
 
 --
+-- Indexes for table `wayfinder_student_search_history`
+--
+ALTER TABLE `wayfinder_student_search_history`
+  ADD PRIMARY KEY (`search_id`),
+  ADD KEY `idx_student_search_recent` (`student_id`,`searched_at`,`search_id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -2135,7 +2239,7 @@ ALTER TABLE `wayfinder_activity_events`
 -- AUTO_INCREMENT for table `admin_activity_logs`
 --
 ALTER TABLE `admin_activity_logs`
-  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=94;
 
 --
 -- AUTO_INCREMENT for table `admin_profiles`
@@ -2147,7 +2251,7 @@ ALTER TABLE `admin_profiles`
 -- AUTO_INCREMENT for table `facilities`
 --
 ALTER TABLE `facilities`
-  MODIFY `facility_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
+  MODIFY `facility_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=92;
 
 --
 -- AUTO_INCREMENT for table `floors`
@@ -2165,7 +2269,7 @@ ALTER TABLE `search_logs`
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
-  MODIFY `student_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
+  MODIFY `student_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
 
 --
 -- AUTO_INCREMENT for table `system_settings`
@@ -2177,13 +2281,19 @@ ALTER TABLE `system_settings`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
 
 --
 -- AUTO_INCREMENT for table `wayfinder_activity_events`
 --
 ALTER TABLE `wayfinder_activity_events`
-  MODIFY `event_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2061;
+  MODIFY `event_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2090;
+
+--
+-- AUTO_INCREMENT for table `wayfinder_student_search_history`
+--
+ALTER TABLE `wayfinder_student_search_history`
+  MODIFY `search_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
@@ -2232,6 +2342,12 @@ ALTER TABLE `system_settings`
 ALTER TABLE `wayfinder_activity_events`
   ADD CONSTRAINT `fk_wf_event_facility` FOREIGN KEY (`facility_id`) REFERENCES `facilities` (`facility_id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_wf_event_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`student_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `wayfinder_student_search_history`
+--
+ALTER TABLE `wayfinder_student_search_history`
+  ADD CONSTRAINT `fk_wayfinder_student_search_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`student_id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

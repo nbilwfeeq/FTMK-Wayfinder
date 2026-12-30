@@ -679,6 +679,8 @@ $categories = [
     'meeting',
     'common_area',
     'recreation',
+    'toilet',
+    'surau',
     'other'
 ];
 

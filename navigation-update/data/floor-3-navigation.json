@@ -67,9 +67,9 @@
         },
         {
             "id": "n8",
-            "x": 192.22,
-            "y": 501.47,
-            "type": "corridor",
+            "x": 191.55,
+            "y": 505.1,
+            "type": "door",
             "label": "Toilet 1 - Level 3",
             "svg_id": null
         },
@@ -83,8 +83,8 @@
         },
         {
             "id": "n10",
-            "x": 179.36,
-            "y": 448.61,
+            "x": 185.09,
+            "y": 450.2,
             "type": "stairs",
             "label": "Stairs A - Level 3",
             "svg_id": null
@@ -115,8 +115,8 @@
         },
         {
             "id": "n14",
-            "x": 306.51,
-            "y": 297.17,
+            "x": 306.52,
+            "y": 300.98,
             "type": "stairs",
             "label": "Stairs C - Level 3",
             "svg_id": null
@@ -147,17 +147,17 @@
         },
         {
             "id": "n18",
-            "x": 467.96,
-            "y": 148.58,
+            "x": 469.4,
+            "y": 151.89,
             "type": "door",
             "label": "Bilik Bincang Pentadbiran",
             "svg_id": null
         },
         {
             "id": "n19",
-            "x": 563.68,
-            "y": 128.58,
-            "type": "corridor",
+            "x": 548.85,
+            "y": 129.93,
+            "type": "door",
             "label": "Toilet 2 - Level 3",
             "svg_id": null
         },
@@ -235,9 +235,9 @@
         },
         {
             "id": "n29",
-            "x": 759.42,
-            "y": 381.46,
-            "type": "corridor",
+            "x": 759.85,
+            "y": 384.03,
+            "type": "door",
             "label": "Toilet 3 - Level 3",
             "svg_id": null
         },
@@ -267,8 +267,8 @@
         },
         {
             "id": "n33",
-            "x": 900.86,
-            "y": 488.61,
+            "x": 899.17,
+            "y": 485.19,
             "type": "door",
             "label": "Makmal CMERP (FAIX)",
             "svg_id": null
@@ -283,8 +283,8 @@
         },
         {
             "id": "n35",
-            "x": 952.29,
-            "y": 532.9,
+            "x": 955.08,
+            "y": 538.31,
             "type": "door",
             "label": "Makmal Penyelidikan IS3",
             "svg_id": null
@@ -299,16 +299,16 @@
         },
         {
             "id": "n37",
-            "x": 923.72,
-            "y": 375.74,
-            "type": "corridor",
+            "x": 933.9,
+            "y": 383.19,
+            "type": "door",
             "label": "Toilet 4 - Level 3",
             "svg_id": null
         },
         {
             "id": "n38",
-            "x": 935.15,
-            "y": 434.32,
+            "x": 938.96,
+            "y": 442.51,
             "type": "door",
             "label": "Makmal Eksekutif",
             "svg_id": null
@@ -323,8 +323,8 @@
         },
         {
             "id": "n40",
-            "x": 1016.59,
-            "y": 498.61,
+            "x": 1017.92,
+            "y": 502.88,
             "type": "stairs",
             "label": "Stairs M - Level 3",
             "svg_id": null
@@ -341,14 +341,14 @@
             "id": "n42",
             "x": 952.29,
             "y": 600.05,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 5 - Level 3",
             "svg_id": null
         },
         {
             "id": "n43",
-            "x": 92.2,
-            "y": 462.9,
+            "x": 97.24,
+            "y": 459.24,
             "type": "corridor",
             "label": "",
             "svg_id": null
@@ -363,16 +363,16 @@
         },
         {
             "id": "n45",
-            "x": 419.38,
-            "y": 147.15,
+            "x": 423.54,
+            "y": 144.79,
             "type": "corridor",
             "label": "",
             "svg_id": null
         },
         {
             "id": "n46",
-            "x": 515.11,
-            "y": 154.29,
+            "x": 512.04,
+            "y": 175.79,
             "type": "corridor",
             "label": "",
             "svg_id": null
@@ -387,24 +387,24 @@
         },
         {
             "id": "n48",
-            "x": 735.13,
-            "y": 272.88,
+            "x": 712.44,
+            "y": 247.35,
             "type": "corridor",
             "label": "",
             "svg_id": null
         },
         {
             "id": "n49",
-            "x": 876.57,
-            "y": 412.89,
+            "x": 878.92,
+            "y": 414.29,
             "type": "corridor",
             "label": "",
             "svg_id": null
         },
         {
             "id": "n50",
-            "x": 1006.59,
-            "y": 545.76,
+            "x": 999.77,
+            "y": 534.64,
             "type": "corridor",
             "label": "",
             "svg_id": null
@@ -435,24 +435,24 @@
         },
         {
             "id": "n54",
-            "x": 235.08,
-            "y": 311.69,
+            "x": 238.05,
+            "y": 322.95,
             "type": "corridor",
             "label": "",
             "svg_id": null
         },
         {
             "id": "n55",
-            "x": 783.71,
-            "y": 328.84,
+            "x": 800.1,
+            "y": 343.09,
             "type": "corridor",
             "label": "",
             "svg_id": null
         },
         {
             "id": "n56",
-            "x": 923.72,
-            "y": 464.56,
+            "x": 920.15,
+            "y": 461.32,
             "type": "corridor",
             "label": "",
             "svg_id": null
@@ -467,8 +467,64 @@
         },
         {
             "id": "n58",
-            "x": 52.2,
-            "y": 411.7,
+            "x": 39.75,
+            "y": 399.81,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n59",
+            "x": 148.91,
+            "y": 460.53,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n60",
+            "x": 76.57,
+            "y": 438.57,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n61",
+            "x": 548.61,
+            "y": 167.24,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n62",
+            "x": 745.31,
+            "y": 284.26,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n63",
+            "x": 819.2,
+            "y": 364.28,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n64",
+            "x": 914.55,
+            "y": 403.35,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n65",
+            "x": 973.22,
+            "y": 557.28,
             "type": "corridor",
             "label": "",
             "svg_id": null
@@ -504,20 +560,8 @@
             "to": "n46"
         },
         {
-            "from": "n46",
-            "to": "n47"
-        },
-        {
             "from": "n47",
             "to": "n48"
-        },
-        {
-            "from": "n48",
-            "to": "n55"
-        },
-        {
-            "from": "n55",
-            "to": "n49"
         },
         {
             "from": "n49",
@@ -533,19 +577,11 @@
         },
         {
             "from": "n51",
-            "to": "n8"
-        },
-        {
-            "from": "n51",
             "to": "n10"
         },
         {
             "from": "n51",
             "to": "n4"
-        },
-        {
-            "from": "n51",
-            "to": "n58"
         },
         {
             "from": "n1",
@@ -608,14 +644,6 @@
             "to": "n18"
         },
         {
-            "from": "n46",
-            "to": "n19"
-        },
-        {
-            "from": "n19",
-            "to": "n20"
-        },
-        {
             "from": "n47",
             "to": "n21"
         },
@@ -626,10 +654,6 @@
         {
             "from": "n48",
             "to": "n23"
-        },
-        {
-            "from": "n48",
-            "to": "n24"
         },
         {
             "from": "n55",
@@ -658,10 +682,6 @@
         {
             "from": "n49",
             "to": "n36"
-        },
-        {
-            "from": "n49",
-            "to": "n37"
         },
         {
             "from": "n49",
@@ -700,7 +720,103 @@
             "to": "n40"
         },
         {
-            "from": "n50",
+            "from": "n59",
+            "to": "n8"
+        },
+        {
+            "from": "n51",
+            "to": "n59"
+        },
+        {
+            "from": "n10",
+            "to": "n59"
+        },
+        {
+            "from": "n58",
+            "to": "n60"
+        },
+        {
+            "from": "n60",
+            "to": "n43"
+        },
+        {
+            "from": "n46",
+            "to": "n18"
+        },
+        {
+            "from": "n46",
+            "to": "n61"
+        },
+        {
+            "from": "n61",
+            "to": "n47"
+        },
+        {
+            "from": "n61",
+            "to": "n20"
+        },
+        {
+            "from": "n61",
+            "to": "n19"
+        },
+        {
+            "from": "n48",
+            "to": "n62"
+        },
+        {
+            "from": "n62",
+            "to": "n24"
+        },
+        {
+            "from": "n62",
+            "to": "n55"
+        },
+        {
+            "from": "n62",
+            "to": "n26"
+        },
+        {
+            "from": "n62",
+            "to": "n25"
+        },
+        {
+            "from": "n55",
+            "to": "n63"
+        },
+        {
+            "from": "n63",
+            "to": "n49"
+        },
+        {
+            "from": "n63",
+            "to": "n28"
+        },
+        {
+            "from": "n63",
+            "to": "n31"
+        },
+        {
+            "from": "n49",
+            "to": "n64"
+        },
+        {
+            "from": "n64",
+            "to": "n37"
+        },
+        {
+            "from": "n36",
+            "to": "n64"
+        },
+        {
+            "from": "n35",
+            "to": "n65"
+        },
+        {
+            "from": "n65",
+            "to": "n41"
+        },
+        {
+            "from": "n65",
             "to": "n42"
         }
     ]

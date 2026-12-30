@@ -85,6 +85,8 @@ $adminTranslations = [
         'type_meeting' => 'Meeting Rooms',
         'type_common_area' => 'Common Areas',
         'type_recreation' => 'Recreation',
+        'type_toilet' => 'Toilets',
+        'type_surau' => 'Prayer Rooms',
         'type_other' => 'Others',
     ],
 
@@ -148,6 +150,8 @@ $adminTranslations = [
         'type_meeting' => 'Bilik Mesyuarat',
         'type_common_area' => 'Ruang Umum',
         'type_recreation' => 'Rekreasi',
+        'type_toilet' => 'Tandas',
+        'type_surau' => 'Surau',
         'type_other' => 'Lain-lain',
     ],
 

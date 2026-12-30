@@ -47,7 +47,7 @@ $search = mb_substr($search, 0, 150);
 $type = is_string($_GET['type'] ?? null) ? $_GET['type'] : '';
 $floor = is_string($_GET['floor'] ?? null) ? $_GET['floor'] : '';
 
-$allowedTypes = ['lecture', 'lab', 'research_lab', 'studio', 'meeting', 'common_area', 'recreation', 'other'];
+$allowedTypes = ['lecture', 'lab', 'research_lab', 'studio', 'meeting', 'common_area', 'recreation', 'toilet', 'surau', 'other'];
 
 if (!in_array($type, $allowedTypes, true)) {
     $type = '';
@@ -517,6 +517,8 @@ function pageUrl($number, $search, $type, $floor)
                             'meeting' => 'users-round',
                             'common_area' => 'armchair',
                             'recreation' => 'gamepad-2',
+                            'toilet' => 'toilet',
+                            'surau' => 'moon-star',
                             default => 'building-2',
                         };
 

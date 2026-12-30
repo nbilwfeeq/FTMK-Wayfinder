@@ -21,14 +21,14 @@
             "id": "n61",
             "x": 146.5,
             "y": 478.85,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 1 - Level 2",
             "svg_id": null
         },
         {
             "id": "n62",
-            "x": 180.79,
-            "y": 447.42,
+            "x": 184.45,
+            "y": 451.68,
             "type": "stairs",
             "label": "Stairs A - Level 2",
             "svg_id": null
@@ -141,7 +141,7 @@
             "id": "n76",
             "x": 569.4,
             "y": 128.81,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 2 - Level 2",
             "svg_id": null
         },
@@ -189,7 +189,7 @@
             "id": "n82",
             "x": 762.27,
             "y": 381.7,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 3 - Level 2",
             "svg_id": null
         },
@@ -237,7 +237,7 @@
             "id": "n88",
             "x": 949.44,
             "y": 606.01,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 5 - Level 2",
             "svg_id": null
         },

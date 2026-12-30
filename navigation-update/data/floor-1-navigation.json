@@ -11,8 +11,8 @@
     "nodes": [
         {
             "id": "n1",
-            "x": 662.49,
-            "y": 180.23,
+            "x": 647.63,
+            "y": 164.84,
             "type": "corridor",
             "label": "Junction 1",
             "svg_id": null
@@ -43,8 +43,8 @@
         },
         {
             "id": "n6",
-            "x": 472.13,
-            "y": 166.34,
+            "x": 478.14,
+            "y": 169.16,
             "type": "corridor",
             "label": "nodeS",
             "svg_id": "lift-1"
@@ -325,7 +325,7 @@
             "id": "n43",
             "x": 261.59,
             "y": 486.77,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 1 - Level 1",
             "svg_id": null
         },
@@ -371,9 +371,9 @@
         },
         {
             "id": "n49",
-            "x": 601.8,
-            "y": 146.16,
-            "type": "corridor",
+            "x": 591.43,
+            "y": 150.04,
+            "type": "door",
             "label": "Toilet 2 - Level 1",
             "svg_id": null
         },
@@ -421,7 +421,7 @@
             "id": "n55",
             "x": 787.83,
             "y": 386.12,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 3 - Level 1",
             "svg_id": null
         },
@@ -437,7 +437,7 @@
             "id": "n57",
             "x": 931.32,
             "y": 388.55,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 4 - Level 1",
             "svg_id": null
         },
@@ -453,7 +453,7 @@
             "id": "n59",
             "x": 965.15,
             "y": 551.72,
-            "type": "corridor",
+            "type": "door",
             "label": "Toilet 5 - Level 1",
             "svg_id": null
         },
@@ -467,8 +467,8 @@
         },
         {
             "id": "n61",
-            "x": 557.54,
-            "y": 173.27,
+            "x": 553.94,
+            "y": 181.18,
             "type": "corridor",
             "label": "",
             "svg_id": null
@@ -483,10 +483,58 @@
         },
         {
             "id": "n63",
-            "x": 502.34,
-            "y": 153.36,
+            "x": 501.46,
+            "y": 156.96,
             "type": "door",
             "label": "C-ACT",
+            "svg_id": null
+        },
+        {
+            "id": "n64",
+            "x": 508.88,
+            "y": 90.95,
+            "type": "door",
+            "label": "Surau Muslimat",
+            "svg_id": null
+        },
+        {
+            "id": "n65",
+            "x": 502.5,
+            "y": 130.06,
+            "type": "door",
+            "label": "Surau Muslimin",
+            "svg_id": null
+        },
+        {
+            "id": "n66",
+            "x": 543.56,
+            "y": 132.16,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n67",
+            "x": 584.9,
+            "y": 175.36,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n68",
+            "x": 637.13,
+            "y": 91.93,
+            "type": "corridor",
+            "label": "",
+            "svg_id": null
+        },
+        {
+            "id": "n69",
+            "x": 466.44,
+            "y": 93.98,
+            "type": "door",
+            "label": "",
             "svg_id": null
         }
     ],
@@ -721,27 +769,59 @@
         },
         {
             "from": "n61",
+            "to": "n62"
+        },
+        {
+            "from": "n64",
+            "to": "n62"
+        },
+        {
+            "from": "n62",
+            "to": "n66"
+        },
+        {
+            "from": "n65",
+            "to": "n66"
+        },
+        {
+            "from": "n61",
+            "to": "n67"
+        },
+        {
+            "from": "n67",
+            "to": "n51"
+        },
+        {
+            "from": "n67",
             "to": "n49"
         },
         {
-            "from": "n61",
-            "to": "n1"
-        },
-        {
-            "from": "n6",
+            "from": "n66",
             "to": "n63"
         },
         {
-            "from": "n61",
-            "to": "n62"
+            "from": "n62",
+            "to": "n68"
         },
         {
-            "from": "n50",
-            "to": "n62"
+            "from": "n68",
+            "to": "n50"
         },
         {
             "from": "n47",
-            "to": "n62"
+            "to": "n69"
+        },
+        {
+            "from": "n69",
+            "to": "n64"
+        },
+        {
+            "from": "n6",
+            "to": "n69"
+        },
+        {
+            "from": "n67",
+            "to": "n1"
         }
     ]
 }

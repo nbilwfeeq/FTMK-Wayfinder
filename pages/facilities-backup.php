@@ -1,8 +1,42 @@
-
 <?php
 
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/public-search-analytics.php';
+
+$wfPublicAnalyticsConfig =
+    wfPublicSearchAnalyticsConfig($baseUrl);
+
+/*
+ * Student Search History is rendered only for an authenticated student.
+ * The API independently verifies the session on every request.
+ */
+$wfStudentHistoryEnabled = false;
+$wfStudentHistoryToken = '';
+
+if (isset($_SESSION['auth']) && ($_SESSION['auth']['role'] ?? '') === 'student') {
+    require_once __DIR__ . '/../services/AuthService.php';
+    $wfHistoryAuth = new AuthService($pdo);
+    $wfHistoryUser = $wfHistoryAuth->currentUser();
+
+    if ($wfHistoryUser && ($wfHistoryUser['role'] ?? '') === 'student') {
+        $wfHistoryStudent = $pdo->prepare(
+            'SELECT student_id FROM students WHERE user_id = ? LIMIT 1'
+        );
+        $wfHistoryStudent->execute([(int) $wfHistoryUser['user_id']]);
+
+        if ($wfHistoryStudent->fetchColumn() !== false) {
+            $wfStudentHistoryEnabled = true;
+            $wfStudentHistoryToken = $_SESSION['wf_analytics_csrf'] ?? '';
+
+            if (!is_string($wfStudentHistoryToken) || !preg_match('/^[a-f0-9]{64}$/D', $wfStudentHistoryToken)) {
+                $wfStudentHistoryToken = bin2hex(random_bytes(32));
+                $_SESSION['wf_analytics_csrf'] = $wfStudentHistoryToken;
+            }
+        }
+    }
+}
+
 
 $page = APP_NAME . ' | ' . t('facilities');
 
@@ -183,6 +217,9 @@ function pageUrl($number, $search, $type, $floor)
     <link rel="stylesheet"
           href="<?php echo $baseUrl; ?>assets/css/app.css">
 
+    <link rel="stylesheet"
+        href="<?= e($baseUrl) ?>assets/css/facilities.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -201,9 +238,27 @@ function pageUrl($number, $search, $type, $floor)
         defer>
     </script>
 
+
+    <?php
+    wfRenderPublicSearchAnalytics(
+        $wfPublicAnalyticsConfig,
+        $baseUrl
+    );
+    ?>
+    <?php if ($wfStudentHistoryEnabled): ?>
+        <script type="application/json" id="wf-student-search-history-config"><?=
+            json_encode([
+                'endpoint' => $baseUrl . 'api/student-search-history.php',
+                'token' => $wfStudentHistoryToken,
+                'language' => $language
+            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE)
+        ?></script>
+        <script src="<?= e($baseUrl) ?>assets/js/student-search-history.js" defer></script>
+    <?php endif; ?>
+
 </head>
 
-<body class="overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
+<body class="wf-directory overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
@@ -237,7 +292,7 @@ function pageUrl($number, $search, $type, $floor)
             </div>
 
             <!-- Summary Statistics -->
-            <div class="mb-8 grid grid-cols-3 gap-3 sm:gap-5">
+            <div class="wf-directory-stats mb-8 grid grid-cols-3 gap-3 sm:gap-5">
 
                 <?php
                 $statCards = [
@@ -268,7 +323,7 @@ function pageUrl($number, $search, $type, $floor)
             </div>
 
             <!-- Search and Filters -->
-            <div class="mb-10 rounded-[26px] border border-black/5 bg-white p-5 shadow-sm sm:p-7">
+            <div class="wf-directory-filters mb-10 rounded-[26px] border border-black/5 bg-white p-5 shadow-sm sm:p-7">
 
                 <form action="facilities.php" method="GET">
 
@@ -481,7 +536,7 @@ function pageUrl($number, $search, $type, $floor)
 
                         
                         <article
-                            class="group relative flex flex-col rounded-[26px] border border-black/5 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ftmk-yellow hover:shadow-[0_18px_45px_rgba(0,0,0,0.07)] focus-within:ring-2 focus-within:ring-ftmk-yellow"
+                            class="wf-facility-card group relative flex flex-col rounded-[26px] border border-black/5 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ftmk-yellow hover:shadow-[0_18px_45px_rgba(0,0,0,0.07)] focus-within:ring-2 focus-within:ring-ftmk-yellow"
                         >
 
 

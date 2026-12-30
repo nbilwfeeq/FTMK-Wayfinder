@@ -199,7 +199,7 @@ final class AnalyticsExplorer
         $categories = [
             'lecture', 'lab', 'research_lab',
             'studio', 'meeting', 'common_area',
-            'recreation', 'other'
+            'recreation', 'toilet', 'surau', 'other'
         ];
 
         if (!in_array(

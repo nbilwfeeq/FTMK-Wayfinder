@@ -167,6 +167,8 @@ final class WayfinderChatbot
                 'meeting' => 'meeting room discussion',
                 'common_area' => 'common area',
                 'recreation' => 'recreation',
+                'toilet' => 'toilet tandas restroom washroom',
+                'surau' => 'surau prayer room solat',
                 default => ''
             };
             $words = self::tokens($f['facility_name'] . ' ' . ($f['facility_name_ms'] ?? '') . ' ' . $category);

@@ -52,6 +52,8 @@ return [
     'type_meeting' => 'Meeting Room',
     'type_common_area' => 'Common Area',
     'type_recreation' => 'Recreation',
+    'type_toilet' => 'Toilet',
+    'type_surau' => 'Prayer Room',
     'type_other' => 'Other Facility',
 
     // Facility Details

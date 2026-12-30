@@ -131,6 +131,9 @@ if ($facility !== null) {
     <link rel="stylesheet"
           href="<?php echo $baseUrl; ?>assets/css/app.css">
 
+    <link rel="stylesheet"
+          href="<?= e($baseUrl) ?>assets/css/facility-details.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -149,9 +152,14 @@ if ($facility !== null) {
         defer>
     </script>
 
+    <script
+        src="<?= e($baseUrl) ?>assets/js/facility-details.js"
+        defer>
+    </script>
+
 </head>
 
-<body class="overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
+<body class="wf-details overflow-x-hidden bg-[#f5f5f7] font-sans text-ftmk-black">
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
@@ -248,8 +256,13 @@ if ($facility !== null) {
 
                 </div>
 
+                <a class="wf-mobile-directions" href="<?= e($navigationUrl) ?>">
+                    <i data-lucide="navigation" aria-hidden="true"></i>
+                    <?= e($language === 'ms' ? 'Dapatkan arah' : 'Get directions') ?>
+                </a>
+
                 <!-- Details Layout -->
-                <div class="grid items-start gap-6 lg:grid-cols-12">
+                <div class="wf-detail-layout grid items-start gap-6 lg:grid-cols-12">
 
                     <!-- Main Details -->
                     <div class="space-y-6 lg:col-span-8">
@@ -278,7 +291,7 @@ if ($facility !== null) {
 
                             </div>
 
-                            <div class="grid gap-4 sm:grid-cols-2">
+                            <div class="wf-detail-facts grid gap-4 sm:grid-cols-2">
 
                                 <!-- <?php echo e(t('facility_type')); ?> -->
                                 <div class="rounded-2xl bg-[#f5f5f7] p-5">
@@ -433,7 +446,7 @@ if ($facility !== null) {
                     <aside class="space-y-6 lg:col-span-4">
 
                         <!-- Navigation Card -->
-                        <section class="rounded-[28px] bg-[#FFF4D6] p-6 sm:p-8">
+                        <section class="wf-directions-card rounded-[28px] bg-[#FFF4D6] p-6 sm:p-8">
 
                             <div class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-white">
 

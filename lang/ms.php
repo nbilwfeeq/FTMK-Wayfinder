@@ -52,6 +52,8 @@ return [
     'type_meeting' => 'Bilik Mesyuarat',
     'type_common_area' => 'Ruang Umum',
     'type_recreation' => 'Rekreasi',
+    'type_toilet' => 'Tandas',
+    'type_surau' => 'Surau',
     'type_other' => 'Fasiliti Lain',
 
     // Facility Details

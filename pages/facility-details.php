@@ -87,6 +87,8 @@ if ($facility !== null) {
         'meeting' => 'users',
         'common_area' => 'building-2',
         'recreation' => 'activity',
+        'toilet' => 'toilet',
+        'surau' => 'moon-star',
         'other' => 'building-2',
     ];
     $typeIcon = $typeIcons[$facilityType] ?? 'building-2';
