@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/timetable-lib.php';
 
 $student = studentCurrentUser();
 $studentId = $student['student_id'];
+$isTimetableEmbedded = isset($_GET['embed']) && $_GET['embed'] === '1';
 $ms = $language === 'ms';
 $L = static fn(string $en, string $bm): string => $ms ? $bm : $en;
 $self = $baseUrl . 'pages/timetable-upload.php';
@@ -162,8 +163,8 @@ $config = [
     <script type="application/json" id="tt-config"><?= json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script type="module" src="<?= e($baseUrl) ?>assets/js/timetable-upload.js"></script>
 </head>
-<body class="bg-[#f5f5f7] font-sans text-ftmk-black">
-<?php include __DIR__ . '/../includes/navbar.php'; ?>
+<body class="bg-[#f5f5f7] font-sans text-ftmk-black<?= $isTimetableEmbedded ? ' tt-embedded' : '' ?>">
+<?php if (empty($isTimetableEmbedded)): include __DIR__ . '/../includes/navbar.php'; endif; ?>
 <main id="main-content" class="tt-page">
     <h1><?= e($L('Upload timetable', 'Muat naik jadual')) ?></h1>
     <?php foreach ($errors as $message): ?>
@@ -191,6 +192,6 @@ $config = [
     </form>
     <p><a href="<?= e($baseUrl) ?>pages/timetable.php">← <?= e($L('Back to My Classes', 'Kembali ke Kelas Saya')) ?></a></p>
 </main>
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php if (empty($isTimetableEmbedded)): include __DIR__ . '/../includes/footer.php'; endif; ?>
 </body>
 </html>
