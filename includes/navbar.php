@@ -112,6 +112,9 @@ $currentPage = basename(
 $navbarProfileActive =
     $currentPage === 'profile.php';
 
+$navbarTimetableActive =
+    in_array($currentPage, ['timetable.php', 'timetable-upload.php'], true);
+
 // ==========================================
 // LANGUAGE URL
 // ==========================================
@@ -203,6 +206,10 @@ $studentAccountLabel = $language === 'ms'
 $navbarProfileLabel = $language === 'ms'
     ? 'Profil Saya'
     : 'My Profile';
+
+$navbarTimetableLabel = $language === 'ms'
+    ? 'Kelas Saya'
+    : 'My Classes';
 
 $adminConsoleLabel = $language === 'ms'
     ? 'Konsol Pentadbir'
@@ -1053,6 +1060,38 @@ $msUrl = fcnflsNavbarLanguageUrl('ms');
 
                         </a>
 
+                        <a
+                            href="<?= e($baseUrl . 'pages/timetable.php') ?>"
+
+                            class="navbar-profile-link <?= $navbarTimetableActive
+                                ? 'is-active'
+                                : '' ?>"
+
+                            <?= $navbarTimetableActive
+                                ? 'aria-current="page"'
+                                : '' ?>
+                        >
+
+                            <i
+                                data-lucide="calendar-clock"
+                                class="h-4 w-4"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span>
+
+                                <?= e($navbarTimetableLabel) ?>
+
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="navbar-profile-arrow"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
                         <div class="navbar-account-divider"></div>
 
                         <!-- SIGN OUT -->
@@ -1430,6 +1469,38 @@ $msUrl = fcnflsNavbarLanguageUrl('ms');
                             <span>
 
                                 <?= e($navbarProfileLabel) ?>
+
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="navbar-profile-arrow"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                        <a
+                            href="<?= e($baseUrl . 'pages/timetable.php') ?>"
+
+                            class="navbar-profile-link <?= $navbarTimetableActive
+                                ? 'is-active'
+                                : '' ?>"
+
+                            <?= $navbarTimetableActive
+                                ? 'aria-current="page"'
+                                : '' ?>
+                        >
+
+                            <i
+                                data-lucide="calendar-clock"
+                                class="h-5 w-5"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span>
+
+                                <?= e($navbarTimetableLabel) ?>
 
                             </span>
 

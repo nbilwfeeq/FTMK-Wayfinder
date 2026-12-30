@@ -184,6 +184,15 @@ $navLinks = [
     ]
 ];
 
+// Students only: My Next Class.
+if (($_SESSION['auth']['role'] ?? '') === 'student') {
+    $navLinks[] = [
+        'label' => $language === 'ms' ? 'Kelas Saya' : 'My Classes',
+        'url' => 'pages/timetable.php',
+        'icon' => 'calendar-clock'
+    ];
+}
+
 // ==========================================
 // BILINGUAL LABELS
 // ==========================================
@@ -741,7 +750,14 @@ $msUrl = fcnflsNavbarLanguageUrl('ms');
         }
     }
 
+@media(max-width:767px){#site-header nav{padding-inline:12px;gap:8px}#site-header nav>a{gap:8px}#site-header nav>a>span{width:64px}#site-header nav>a>div{padding-left:8px}#site-header nav>a>div>span:first-child{font-size:14px;overflow-wrap:anywhere}#site-header nav>a>div>span:last-child{font-size:8px}#mobile-menu{overscroll-behavior:contain}}
+@media(min-width:768px) and (max-width:1023px){#site-header nav{padding-inline:16px;gap:8px}#site-header nav>a>span{width:56px}#site-header nav>a{gap:6px}#site-header nav>a>div{padding-left:6px}#site-header nav>a>div>span:first-child{font-size:13px}#site-header nav>a>div>span:last-child{display:none}#site-header nav>div{gap:8px}}
 </style>
+
+<link
+    rel="stylesheet"
+    href="<?= e($baseUrl) ?>assets/css/public-layout.css"
+>
 
 <header
     id="site-header"
