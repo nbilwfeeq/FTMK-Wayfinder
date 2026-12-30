@@ -7,10 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!searchForm || !searchInput) return;
 
-    // The existing navbar renders these links only for guests.
-    // Signed-in students/admins continue using the original search flow.
+    // Only inspect the site header: the footer intentionally keeps a
+    // public "Sign In" link even for authenticated users.
+    // The navbar renders its login link only when the visitor is a guest.
     const guestLoginLink = document.querySelector(
-        'a[href*="pages/login.php"]'
+        '#site-header a[href*="pages/login.php"]'
     );
 
     if (!guestLoginLink) return;
