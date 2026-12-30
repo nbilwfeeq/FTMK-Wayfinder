@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/../includes/facility-aliases.php';
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/public-search-analytics.php';
@@ -76,14 +76,27 @@ $where = [];
 $params = [];
 
 if ($search !== '') {
-    $where[] = '(
+    $alias = wfResolveRoomAlias($search);
+    $extra = '';
+    if ($alias !== null) {
+        if ($alias['mode'] === 'exact') {
+            $extra = ' OR f.facility_name = :alias_exact OR f.facility_name LIKE :alias_prefix';
+            $params[':alias_exact'] = $alias['value'];
+            $params[':alias_prefix'] = $alias['value'] . ' (%';
+        } else {
+            $extra = ' OR f.facility_name LIKE :alias_like';
+            $params[':alias_like'] = '%' . $alias['value'] . '%';
+        }
+    }
+
+    $where[] = "(
         f.facility_name LIKE :search_name
         OR f.facility_name_ms LIKE :search_name_ms
         OR f.location_description LIKE :search_location
         OR f.location_description_ms LIKE :search_location_ms
         OR f.block_code LIKE :search_block
-    )';
-
+        $extra
+    )";
     $params[':search_name'] = '%' . $search . '%';
     $params[':search_name_ms'] = '%' . $search . '%';
     $params[':search_location'] = '%' . $search . '%';

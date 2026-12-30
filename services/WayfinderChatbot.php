@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-
+require_once __DIR__ . '/../includes/facility-aliases.php';
 require_once __DIR__ . '/../includes/facility-navigation.php';
 
 /**
@@ -34,6 +34,7 @@ final class WayfinderChatbot
     private static function canonical(string $text): string
     {
         $text = self::normal($text);
+        $text = wfExpandRoomAliases(self::normal($text));
         $aliases = [
             'bilik kuliah' => 'lecture room', 'lecture halls' => 'lecture room',
             'lecture hall' => 'lecture room', 'classrooms' => 'lecture room',

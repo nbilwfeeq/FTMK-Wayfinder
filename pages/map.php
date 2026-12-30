@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/../includes/facility-aliases.php';
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../includes/facility-navigation.php';
 
@@ -71,33 +71,43 @@ if (($_GET['wf_search'] ?? null) === '1') {
             );
 
             $keyword = '%' . $query . '%';
+            $searchParams = array_fill(0, 9, $keyword);
+            $aliasSql = '';
+            $alias = wfResolveRoomAlias($query);
+        if ($alias !== null) {
+        if ($alias['mode'] === 'exact') {
+            $aliasSql = ' OR f.facility_name = ? OR f.facility_name LIKE ?';
+            $searchParams[] = $alias['value'];
+            $searchParams[] = $alias['value'] . ' (%';
+         } else {
+            $aliasSql = ' OR f.facility_name LIKE ?';
+            $searchParams[] = '%' . $alias['value'] . '%';
+         }
+    }
 
-            $sql .= "
-                AND (
-                    f.facility_name LIKE ?
-                    OR f.facility_name_ms LIKE ?
-                    OR f.facility_type LIKE ?
-                    OR CONCAT('Block ', f.block_code) LIKE ?
-                    OR CONCAT('Blok ', f.block_code) LIKE ?
-                    OR CONCAT('Level ', l.floor_no) LIKE ?
-                    OR CONCAT('Aras ', l.floor_no) LIKE ?
-                    OR CONCAT(
-                        f.block_code,
-                        f.map_room_number
-                    ) LIKE ?
-                    OR CAST(f.map_room_number AS CHAR) LIKE ?
-                )
-                ORDER BY
-                    f.facility_name ASC,
-                    l.floor_no ASC
-                LIMIT 12
-            ";
-
-            $statement = $pdo->prepare($sql);
-
-            $statement->execute(
-                array_fill(0, 9, $keyword)
-            );
+    $sql .= "
+    AND (
+        f.facility_name LIKE ?
+        OR f.facility_name_ms LIKE ?
+        OR f.facility_type LIKE ?
+        OR CONCAT('Block ', f.block_code) LIKE ?
+        OR CONCAT('Blok ', f.block_code) LIKE ?
+        OR CONCAT('Level ', l.floor_no) LIKE ?
+        OR CONCAT('Aras ', l.floor_no) LIKE ?
+        OR CONCAT(
+            f.block_code,
+            f.map_room_number
+        ) LIKE ?
+        OR CAST(f.map_room_number AS CHAR) LIKE ?
+        $aliasSql
+    )
+    ORDER BY
+        f.facility_name ASC,
+        l.floor_no ASC
+    LIMIT 12
+    ";
+             $statement = $pdo->prepare($sql);
+            $statement->execute($searchParams);
         }
 
         echo json_encode(

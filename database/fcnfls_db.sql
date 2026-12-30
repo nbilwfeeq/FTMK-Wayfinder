@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 30, 2026 at 12:29 PM
+-- Generation Time: Dec 30, 2026 at 08:48 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -427,6 +427,42 @@ INSERT INTO `students` (`student_id`, `user_id`, `fullname`, `matrix_no`, `email
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `student_timetable`
+--
+
+CREATE TABLE `student_timetable` (
+  `timetable_id` int(10) UNSIGNED NOT NULL,
+  `student_id` int(10) UNSIGNED NOT NULL,
+  `subject_code` varchar(20) NOT NULL,
+  `subject_name` varchar(150) DEFAULT NULL,
+  `lecturer_name` varchar(120) DEFAULT NULL,
+  `class_type` enum('lecture','lab','other') NOT NULL DEFAULT 'lecture',
+  `day_of_week` tinyint(3) UNSIGNED NOT NULL COMMENT '1=Monday ... 7=Sunday',
+  `start_time` time NOT NULL,
+  `end_time` time NOT NULL,
+  `facility_id` int(10) UNSIGNED DEFAULT NULL,
+  `location_text` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `student_timetable`
+--
+
+INSERT INTO `student_timetable` (`timetable_id`, `student_id`, `subject_code`, `subject_name`, `lecturer_name`, `class_type`, `day_of_week`, `start_time`, `end_time`, `facility_id`, `location_text`, `created_at`) VALUES
+(11, 67, 'BITS2135', 'STORAGE TECHNOLOGY AND APPLICATION', 'DR SHARIK', 'lab', 1, '08:00:00', '10:00:00', 37, NULL, '2026-12-30 18:02:50'),
+(12, 67, 'BITS2135', 'STORAGE TECHNOLOGY AND APPLICATION', 'DR SHARIK', 'lab', 1, '11:00:00', '13:00:00', 37, NULL, '2026-12-30 18:02:50'),
+(13, 67, 'BITS2433', 'CLOUD SECURITY FUNDAMENTAL', 'MOHD NAZRIEN', 'lab', 1, '14:00:00', '16:00:00', 67, NULL, '2026-12-30 18:02:50'),
+(14, 67, 'BITS2135', 'STORAGE TECHNOLOGY AND APPLICATION', 'DR SHARIK', 'lecture', 2, '08:00:00', '10:00:00', 7, NULL, '2026-12-30 18:02:50'),
+(15, 67, 'BLHW2772', 'PENGHAYATAN ETIKA DAN PERADABAN', 'DR FAZILAH', 'lecture', 3, '08:00:00', '10:00:00', 55, NULL, '2026-12-30 18:02:50'),
+(16, 67, 'BITS2543', 'COMPILATION TECHNOLOGY', 'DR ISRAR', 'lab', 3, '11:00:00', '13:00:00', 37, NULL, '2026-12-30 18:02:50'),
+(17, 67, 'BITS2543', 'COMPILATION TECHNOLOGY', 'DR ISRAR', 'lecture', 4, '14:00:00', '16:00:00', 8, NULL, '2026-12-30 18:02:50'),
+(18, 67, 'BITS2433', 'CLOUD SECURITY FUNDAMENTAL', 'MOHD NAZRIEN', 'lecture', 5, '10:00:00', '12:00:00', 32, NULL, '2026-12-30 18:02:50'),
+(19, 67, 'BITS2135', 'STORAGE TECHNOLOGY AND APPLICATION', 'DR SHARIK', 'lecture', 5, '15:00:00', '17:00:00', 39, NULL, '2026-12-30 18:02:50');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `system_settings`
 --
 
@@ -541,7 +577,7 @@ INSERT INTO `users` (`user_id`, `username`, `password_hash`, `role`, `is_active`
 (62, 'wf_demo_2026_student_058', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-04 06:34:00', '2026-12-04 06:34:00', NULL, 1),
 (63, 'wf_demo_2026_student_059', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-05 03:47:00', '2026-12-05 03:47:00', NULL, 1),
 (64, 'wf_demo_2026_student_060', '!FTMK-WAYFINDER-DEMO-2026!', 'student', 1, 'active', '2026-12-06 00:00:00', '2026-12-06 00:00:00', NULL, 1),
-(68, 'tinimohammad', '$2y$10$EpdxUqJ4IcXU9jCpXbRbwe1cpsrUqBc3ikReiYRWUfkIWepscVf1y', 'student', 1, 'active', '2026-12-30 01:44:16', '2026-12-30 11:06:02', '2026-12-30 19:06:02', 1);
+(68, 'tinimohammad', '$2y$10$EpdxUqJ4IcXU9jCpXbRbwe1cpsrUqBc3ikReiYRWUfkIWepscVf1y', 'student', 1, 'active', '2026-12-30 01:44:16', '2026-12-30 19:09:20', '2026-12-31 03:09:20', 1);
 
 -- --------------------------------------------------------
 
@@ -2113,7 +2149,25 @@ INSERT INTO `wayfinder_activity_events` (`event_id`, `event_key`, `student_id`, 
 (2086, '476a37e29bc9bbff275d752d753c91de', 67, 91, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:06:28'),
 (2087, '7b56b2e6258b76619c4ae1604054b984', 67, 84, 'search', 'campus_map', 'keyword', 'toilet', NULL, NULL, NULL, '2026-12-30 11:09:04'),
 (2088, '8cf99c79e1f573921a74c7db08babc33', 67, 84, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:09:04'),
-(2089, '07c3a2c06b028a4c476046b3b0fe265f', 67, 84, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:09:07');
+(2089, '07c3a2c06b028a4c476046b3b0fe265f', 67, 84, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 11:09:07'),
+(2090, '4cd6511f3f3fe2fc48d88b77b83aae55', 67, NULL, 'search', 'facilities', 'keyword', 'MAKMAL RANGKAIAN', NULL, NULL, NULL, '2026-12-30 13:59:48'),
+(2091, 'c4a24993d91177015719abd10efc9dd2', 67, NULL, 'search', 'facilities', 'keyword', 'cloud', NULL, NULL, NULL, '2026-12-30 14:05:00'),
+(2092, 'e13a21b22204642c8f872793d18e17e2', 67, NULL, 'search', 'facilities', 'keyword', 'recap', NULL, NULL, NULL, '2026-12-30 14:05:51'),
+(2093, '1d9db01715e295e9d6b9205f3402bd24', 67, NULL, 'search', 'facilities', 'keyword', 'clear room', NULL, NULL, NULL, '2026-12-30 14:06:29'),
+(2094, '54a2528aae8b1b456686d5828c05bf38', 67, NULL, 'search', 'facilities', 'keyword', 'huawei', NULL, NULL, NULL, '2026-12-30 14:59:49'),
+(2095, '5e67519fb6790df63d8f8fca8dda5b43', 67, NULL, 'search', 'facilities', 'keyword', 'cloud', NULL, NULL, NULL, '2026-12-30 15:01:00'),
+(2096, '675cd1bb7061a02f6bb55343c373bcb6', 67, NULL, 'search', 'facilities', 'keyword', 'soc', NULL, NULL, NULL, '2026-12-30 15:01:24'),
+(2097, '815526229e5faefb6e4622c4e5ce63e8', 67, NULL, 'search', 'facilities', 'keyword', 'makmal k', NULL, NULL, NULL, '2026-12-30 15:01:34'),
+(2098, '38b6e88c1732f92d9e52be3c04ccf22f', 67, NULL, 'search', 'facilities', 'keyword', 'surau', NULL, NULL, NULL, '2026-12-30 15:14:06'),
+(2099, 'f98388aa5f06c103f3bdb270a4514e59', 67, NULL, 'search', 'facilities', 'keyword', 'surau', NULL, NULL, NULL, '2026-12-30 15:14:47'),
+(2100, '5ab017a8f6a085995c7a70ed0bddcf23', 67, 90, 'search', 'facilities', 'selection', 'surau', NULL, NULL, NULL, '2026-12-30 15:14:50'),
+(2101, '01d4caff7f9c2651e527f4b1c8040953', 67, NULL, 'search', 'facilities', 'keyword', 'surau', NULL, NULL, NULL, '2026-12-30 15:15:16'),
+(2102, '977529964888da78070c45db8200ce10', 67, 90, 'search', 'facilities', 'selection', 'surau', NULL, NULL, NULL, '2026-12-30 15:15:24'),
+(2103, '89545afae36b00e6ad617db068130cf0', 67, 46, 'search', 'campus_map', 'selection', NULL, NULL, NULL, NULL, '2026-12-30 18:04:17'),
+(2104, 'de8c96ef9ab67deb78d490ec0862a575', 67, 8, 'route', 'campus_map', NULL, NULL, 'shortest', NULL, 'generated', '2026-12-30 18:04:17'),
+(2105, '3986e3734d44c66f52f486ac9503a38a', 67, NULL, 'search', 'facilities', 'keyword', 'bk14', NULL, NULL, NULL, '2026-12-30 19:29:05'),
+(2106, '5dbcc592cc5ee754cbac591276ded7a6', 67, NULL, 'search', 'facilities', 'keyword', 'bk14', NULL, NULL, NULL, '2026-12-30 19:47:12'),
+(2107, '7ff96ed39437808ad9514be855afb1ac', 67, NULL, 'search', 'facilities', 'keyword', 'mr2', NULL, NULL, NULL, '2026-12-30 19:47:32');
 
 -- --------------------------------------------------------
 
@@ -2134,7 +2188,21 @@ CREATE TABLE `wayfinder_student_search_history` (
 
 INSERT INTO `wayfinder_student_search_history` (`search_id`, `student_id`, `search_term`, `searched_at`) VALUES
 (1, 67, 'surau', '2026-12-30 11:02:43'),
-(2, 67, 'surau', '2026-12-30 11:06:08');
+(2, 67, 'surau', '2026-12-30 11:06:08'),
+(3, 67, 'MAKMAL RANGKAIAN', '2026-12-30 13:59:48'),
+(4, 67, 'cloud', '2026-12-30 14:05:00'),
+(5, 67, 'recap', '2026-12-30 14:05:51'),
+(6, 67, 'clear room', '2026-12-30 14:06:29'),
+(7, 67, 'huawei', '2026-12-30 14:59:48'),
+(8, 67, 'cloud', '2026-12-30 15:01:00'),
+(9, 67, 'soc', '2026-12-30 15:01:24'),
+(10, 67, 'makmal k', '2026-12-30 15:01:34'),
+(11, 67, 'surau', '2026-12-30 15:14:06'),
+(12, 67, 'surau', '2026-12-30 15:14:47'),
+(13, 67, 'surau', '2026-12-30 15:15:16'),
+(14, 67, 'bk14', '2026-12-30 19:29:05'),
+(15, 67, 'bk14', '2026-12-30 19:47:12'),
+(16, 67, 'mr2', '2026-12-30 19:47:32');
 
 --
 -- Indexes for dumped tables
@@ -2197,6 +2265,14 @@ ALTER TABLE `students`
   ADD UNIQUE KEY `user_id` (`user_id`),
   ADD UNIQUE KEY `matrix_no` (`matrix_no`),
   ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indexes for table `student_timetable`
+--
+ALTER TABLE `student_timetable`
+  ADD PRIMARY KEY (`timetable_id`),
+  ADD KEY `idx_timetable_student` (`student_id`,`day_of_week`,`start_time`),
+  ADD KEY `fk_timetable_facility` (`facility_id`);
 
 --
 -- Indexes for table `system_settings`
@@ -2272,6 +2348,12 @@ ALTER TABLE `students`
   MODIFY `student_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
 
 --
+-- AUTO_INCREMENT for table `student_timetable`
+--
+ALTER TABLE `student_timetable`
+  MODIFY `timetable_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+
+--
 -- AUTO_INCREMENT for table `system_settings`
 --
 ALTER TABLE `system_settings`
@@ -2287,13 +2369,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `wayfinder_activity_events`
 --
 ALTER TABLE `wayfinder_activity_events`
-  MODIFY `event_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2090;
+  MODIFY `event_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2108;
 
 --
 -- AUTO_INCREMENT for table `wayfinder_student_search_history`
 --
 ALTER TABLE `wayfinder_student_search_history`
-  MODIFY `search_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `search_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- Constraints for dumped tables
@@ -2329,6 +2411,13 @@ ALTER TABLE `search_logs`
 --
 ALTER TABLE `students`
   ADD CONSTRAINT `fk_student_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `student_timetable`
+--
+ALTER TABLE `student_timetable`
+  ADD CONSTRAINT `fk_timetable_facility` FOREIGN KEY (`facility_id`) REFERENCES `facilities` (`facility_id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_timetable_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`student_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `system_settings`
