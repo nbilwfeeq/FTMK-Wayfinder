@@ -207,7 +207,14 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
         <section class="tt-card"><p><?= e($L('No classes yet. Add your first class below.', 'Belum ada kelas. Tambah kelas pertama di bawah.')) ?></p></section>
     <?php } ?>
 
-    <p><a class="tt-button" href="<?= e($baseUrl) ?>pages/timetable-upload.php"><?= e($L('Upload timetable (PDF / Image)', 'Muat naik jadual (PDF / Gambar)')) ?></a></p>
+    <div class="tt-toolbar">
+        <p class="tt-toolbar-copy"><?= e($L('Keep your weekly classes organised.', 'Susun jadual kelas mingguan anda.')) ?></p>
+        <button type="button" class="tt-button tt-upload-trigger" id="tt-open-upload"
+                data-upload-url="<?= e($baseUrl) ?>pages/timetable-upload.php?embed=1&amp;lang=<?= e($language) ?>">
+            <span aria-hidden="true">↑</span>
+            <?= e($L('Upload timetable', 'Muat naik jadual')) ?>
+        </button>
+    </div>
 
     <section class="tt-card" id="class-form">
         <h2><?= e($editing ? $L('Edit class', 'Edit kelas') : $L('Add class', 'Tambah kelas')) ?></h2>
@@ -278,7 +285,23 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
         <?php endforeach; ?>
     </section>
     <?php endif; ?>
+<div class="tt-modal" id="tt-upload-modal" aria-hidden="true" role="dialog"
+     aria-modal="true" aria-labelledby="tt-upload-modal-title">
+    <div class="tt-modal-backdrop" data-tt-close></div>
+    <section class="tt-modal-panel">
+        <header class="tt-modal-header">
+            <div>
+                <p class="tt-modal-eyebrow"><?= e($L('SMART IMPORT', 'IMPORT PINTAR')) ?></p>
+                <h2 id="tt-upload-modal-title"><?= e($L('Upload your timetable', 'Muat naik jadual anda')) ?></h2>
+                <p><?= e($L('Upload a PDF or a clear timetable screenshot.', 'Muat naik PDF atau screenshot jadual yang jelas.')) ?></p>
+            </div>
+            <button type="button" class="tt-modal-close" aria-label="<?= e($L('Close', 'Tutup')) ?>" data-tt-close>&times;</button>
+        </header>
+        <iframe id="tt-upload-frame" title="<?= e($L('Timetable upload', 'Muat naik jadual')) ?>" loading="lazy"></iframe>
+    </section>
+</div>
 </main>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
+    <script src="<?= e($baseUrl) ?>assets/js/timetable-modal.js" defer></script>
 </body>
 </html>

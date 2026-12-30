@@ -416,6 +416,7 @@ $landingStages = [
         src="<?= e($baseUrl) ?>assets/js/landing.js"
         defer
     ></script>
+    <script src="<?= e($baseUrl) ?>assets/js/landing-auth-gate.js" defer></script>
 
 
     <?php
