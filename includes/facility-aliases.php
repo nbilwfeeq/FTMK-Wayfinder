@@ -121,7 +121,12 @@ function wfExpandRoomAliases(string $text): string
     // Skip the ambiguous one-word "me" alias; it is handled only by the
     // direct room resolver to avoid rewriting ordinary English sentences.
     foreach (wfRoomAliasSuggestionMap() as $alias => $facilityName) {
-        if ($alias === 'me' || in_array($alias, ['bk', 'mpd', 'mkp', 'mp', 'mm', 'mr'], true)) {
+        if (in_array($alias, [
+            'me', 'bk', 'mpd', 'mkp', 'mp', 'mm', 'mr',
+            'clear', 'clear room', 'huawei', 'recap', 'ccna', 'ccnp',
+            'mvr', 'msp', 'bmu', 'game', 'ai', 'vr', 'sistem',
+            'fiber', 'fibre', 'bitd', 'bengkel bitd', 'bengkel 2 bitd'
+        ], true)) {
             continue;
         }
         $pattern = '/\\b' . preg_quote($alias, '/') . '\\b/u';
