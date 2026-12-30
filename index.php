@@ -3,6 +3,7 @@
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/public-search-analytics.php';
+require_once __DIR__ . '/includes/facility-aliases.php';
 
 $wfPublicAnalyticsConfig =
     wfPublicSearchAnalyticsConfig($baseUrl);
@@ -1425,7 +1426,8 @@ $landingStages = [
                 'continueJourney' => lt('continue'),
                 'replayJourney' => lt('replay'),
                 'noSuggestions' => lt('no_suggestions'),
-                'facilities' => $facilitySuggestions
+                'facilities' => $facilitySuggestions,
+                'roomAliases' => wfRoomAliasSuggestionMap()
             ],
             JSON_HEX_TAG
             | JSON_HEX_AMP
