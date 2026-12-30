@@ -1,5 +1,4 @@
 <?php
-
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/student-auth.php';
@@ -52,7 +51,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $error = $L('Your session expired. Please try again.', 'Sesi tamat. Sila cuba lagi.');
     } else {
         $id = (int) ($_POST['timetable_id'] ?? 0);
-
         if (($_POST['action'] ?? '') === 'delete') {
             // student_id in WHERE: students can only touch their own classes.
             $pdo->prepare('DELETE FROM student_timetable WHERE timetable_id = ? AND student_id = ?')
@@ -82,21 +80,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 . ' (' . substr($clash['start_time'], 0, 5) . '–' . substr($clash['end_time'], 0, 5) . ').';
         } else {
             $values = [
-                $data['subject_code'], $data['subject_name'] ?: null, $data['class_type'],
-                $data['day_of_week'], $data['start_time'], $data['end_time'],
-                $data['facility_id'], $data['location_text'] ?: null,
+                $data['subject_code'],
+                $data['subject_name'] ?: null,
+                $data['lecturer_name'] ?: null,
+                $data['class_type'],
+                $data['day_of_week'],
+                $data['start_time'],
+                $data['end_time'],
+                $data['facility_id'],
+                $data['location_text'] ?: null,
             ];
             if ($id > 0) {
                 $pdo->prepare(
-                    'UPDATE student_timetable SET subject_code = ?, subject_name = ?, class_type = ?,
+                    'UPDATE student_timetable SET subject_code = ?, subject_name = ?, lecturer_name = ?, class_type = ?,
                      day_of_week = ?, start_time = ?, end_time = ?, facility_id = ?, location_text = ?
                      WHERE timetable_id = ? AND student_id = ?'
                 )->execute([...$values, $id, $studentId]);
             } else {
                 $pdo->prepare(
-                    'INSERT INTO student_timetable (subject_code, subject_name, class_type, day_of_week,
+                    'INSERT INTO student_timetable (subject_code, subject_name, lecturer_name, class_type, day_of_week,
                      start_time, end_time, facility_id, location_text, student_id)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
                 )->execute([...$values, $studentId]);
             }
             header('Location: ' . $self . '?done=saved');
@@ -112,6 +116,7 @@ if ($form === null && isset($_GET['edit'])) {
         }
     }
 }
+
 $editing = (int) ($form['timetable_id'] ?? 0) > 0;
 $value = static fn(string $key, string $default = ''): string => (string) ($form[$key] ?? $default);
 
@@ -140,7 +145,7 @@ $routeUrl = static function (array $row) use ($baseUrl): ?string {
     ]);
 };
 
-$upcoming = ttNext($rows, new DateTimeImmutable('now'));
+$upcoming = ttNext($rows, new DateTimeImmutable('now', new DateTimeZone('Asia/Kuala_Lumpur')));
 
 $wait = static function (int $minutes) use ($L): string {
     $d = intdiv($minutes, 1440);
@@ -159,6 +164,7 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
         <p class="tt-label"><?= e($label) ?> · <?= e($note) ?></p>
         <h2><?= e($row['subject_code']) ?> <small><?= e($types[$row['class_type']] ?? '') ?></small></h2>
         <?php if (!empty($row['subject_name'])): ?><p><?= e($row['subject_name']) ?></p><?php endif; ?>
+        <?php if (!empty($row['lecturer_name'])): ?><p><?= e($row['lecturer_name']) ?></p><?php endif; ?>
         <p><?= e($days[(int) $row['day_of_week']]) ?>,
            <?= e(substr($row['start_time'], 0, 5)) ?>–<?= e(substr($row['end_time'], 0, 5)) ?></p>
         <p><?= e($roomName($row)) ?></p>
@@ -183,10 +189,8 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
 </head>
 <body class="bg-[#f5f5f7] font-sans text-ftmk-black">
 <?php include __DIR__ . '/../includes/navbar.php'; ?>
-
 <main id="main-content" class="tt-page">
     <h1><?= e($L('My Next Class', 'Kelas Seterusnya')) ?></h1>
-
     <?php if ($error): ?>
         <p class="tt-alert tt-error" role="alert"><?= e($error) ?></p>
     <?php elseif (isset($_GET['done'])): ?>
@@ -203,18 +207,19 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
         <section class="tt-card"><p><?= e($L('No classes yet. Add your first class below.', 'Belum ada kelas. Tambah kelas pertama di bawah.')) ?></p></section>
     <?php } ?>
 
-    <p><a class="tt-button" href="<?= e($baseUrl) ?>pages/timetable-upload.php"><?= e($L('Upload timetable (PDF)', 'Muat naik jadual (PDF)')) ?></a></p>
+    <p><a class="tt-button" href="<?= e($baseUrl) ?>pages/timetable-upload.php"><?= e($L('Upload timetable (PDF / Image)', 'Muat naik jadual (PDF / Gambar)')) ?></a></p>
 
     <section class="tt-card" id="class-form">
         <h2><?= e($editing ? $L('Edit class', 'Edit kelas') : $L('Add class', 'Tambah kelas')) ?></h2>
         <form method="POST" action="<?= e($self) ?>#class-form" class="tt-form">
             <input type="hidden" name="csrf_token" value="<?= e(authCsrfToken()) ?>">
             <input type="hidden" name="timetable_id" value="<?= (int) ($form['timetable_id'] ?? 0) ?>">
-
             <label><?= e($L('Subject code', 'Kod subjek')) ?>
                 <input name="subject_code" maxlength="20" required placeholder="BITS 2135" value="<?= e($value('subject_code')) ?>"></label>
             <label><?= e($L('Subject name (optional)', 'Nama subjek (pilihan)')) ?>
                 <input name="subject_name" maxlength="150" value="<?= e($value('subject_name')) ?>"></label>
+            <label class="tt-wide"><?= e($L('Lecturer (optional)', 'Pensyarah (pilihan)')) ?>
+                <input name="lecturer_name" maxlength="120" placeholder="DR SHARIK" value="<?= e($value('lecturer_name')) ?>"></label>
             <label><?= e($L('Class type', 'Jenis kelas')) ?>
                 <select name="class_type">
                     <?php foreach ($types as $key => $label): ?>
@@ -240,7 +245,6 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
                 </select></label>
             <label><?= e($L('Other location', 'Lokasi lain')) ?>
                 <input name="location_text" maxlength="100" placeholder="BK3 SPAB" value="<?= e($value('location_text')) ?>"></label>
-
             <div class="tt-actions">
                 <button class="tt-button" type="submit"><?= e($L('Save', 'Simpan')) ?></button>
                 <?php if ($editing): ?><a href="<?= e($self) ?>"><?= e($L('Cancel', 'Batal')) ?></a><?php endif; ?>
@@ -258,7 +262,8 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
             <div class="tt-row">
                 <div>
                     <strong><?= e(substr($row['start_time'], 0, 5)) ?>–<?= e(substr($row['end_time'], 0, 5)) ?> · <?= e($row['subject_code']) ?></strong>
-                    <span><?= e(($types[$row['class_type']] ?? '') . ' · ' . $roomName($row)) ?></span>
+                    <span><?= e(($types[$row['class_type']] ?? '') . ' · ' . $roomName($row)
+                        . (!empty($row['lecturer_name']) ? ' · ' . $row['lecturer_name'] : '')) ?></span>
                 </div>
                 <div class="tt-actions">
                     <a href="<?= e($self . '?edit=' . (int) $row['timetable_id']) ?>#class-form">Edit</a>
@@ -274,7 +279,6 @@ $card = static function (array $row, string $label, string $note) use ($days, $t
     </section>
     <?php endif; ?>
 </main>
-
 <?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

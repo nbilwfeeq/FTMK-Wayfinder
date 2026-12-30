@@ -1,5 +1,4 @@
 <?php
-
 // Pure timetable logic (no database, no output).
 
 /** Return [data, errorCode]. errorCode is null when the input is valid. */
@@ -11,6 +10,7 @@ function ttValidate(array $input): array
     $data = [
         'subject_code'  => mb_strtoupper($text('subject_code')),
         'subject_name'  => $text('subject_name'),
+        'lecturer_name' => $text('lecturer_name'),
         'class_type'    => $text('class_type'),
         'day_of_week'   => (int) $text('day_of_week'),
         'start_time'    => $text('start_time'),
@@ -20,9 +20,9 @@ function ttValidate(array $input): array
     ];
 
     $time = '/^([01][0-9]|2[0-3]):[0-5][0-9]$/D';
-
     if ($data['subject_code'] === '' || mb_strlen($data['subject_code']) > 20
-        || mb_strlen($data['subject_name']) > 150) {
+        || mb_strlen($data['subject_name']) > 150
+        || mb_strlen($data['lecturer_name']) > 120) {
         return [$data, 'subject'];
     }
     if (!in_array($data['class_type'], ['lecture', 'lab', 'other'], true)
@@ -37,7 +37,6 @@ function ttValidate(array $input): array
         || ($data['facility_id'] === null && $data['location_text'] === '')) {
         return [$data, 'room'];
     }
-
     return [$data, null];
 }
 
@@ -66,7 +65,6 @@ function ttNext(array $rows, DateTimeInterface $now): array
         + (int) $now->format('H') * 60 + (int) $now->format('i');
 
     $result = ['current' => null, 'next' => null, 'minutes' => null];
-
     foreach ($rows as $row) {
         $day = ((int) $row['day_of_week'] - 1) * 1440;
         $start = $day + (int) substr($row['start_time'], 0, 2) * 60 + (int) substr($row['start_time'], 3, 2);
@@ -75,7 +73,6 @@ function ttNext(array $rows, DateTimeInterface $now): array
         if ($nowMinute >= $start && $nowMinute < $end) {
             $result['current'] = $row;
         }
-
         $wait = ($start - $nowMinute + $week) % $week;
         if ($wait === 0) {
             $wait = $week; // starting right now: already "current"
@@ -85,6 +82,5 @@ function ttNext(array $rows, DateTimeInterface $now): array
             $result['next'] = $row;
         }
     }
-
     return $result;
 }
