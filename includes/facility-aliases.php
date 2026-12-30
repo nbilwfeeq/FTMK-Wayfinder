@@ -116,6 +116,21 @@ function wfExpandRoomAliases(string $text): string
     foreach ($rules as $pattern => $replacement) {
         $text = (string) preg_replace($pattern, $replacement, $text);
     }
+
+    // Apply the complete shared alias dictionary inside NARA sentences too.
+    // Skip the ambiguous one-word "me" alias; it is handled only by the
+    // direct room resolver to avoid rewriting ordinary English sentences.
+    foreach (wfRoomAliasSuggestionMap() as $alias => $facilityName) {
+        if ($alias === 'me' || in_array($alias, ['bk', 'mpd', 'mkp', 'mp', 'mm', 'mr'], true)) {
+            continue;
+        }
+        $pattern = '/\\b' . preg_quote($alias, '/') . '\\b/u';
+        $text = (string) preg_replace($pattern, mb_strtolower($facilityName, 'UTF-8'), $text);
+    }
+
+    // The computer games room is commonly shortened to "game 1".
+    $text = (string) preg_replace('/\\bgame\\s*1\\b/u', 'computer games lab', $text);
+
     return $text;
 }
 
