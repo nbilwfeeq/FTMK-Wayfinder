@@ -888,10 +888,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const terms = query.split(/\s+/);
 
-        const matches = facilities.filter(facility => {
+        // Resolve the same shortforms used by the Facility Directory and NARA.
+        // Numbered room aliases (BK14, MPD1, MR2, etc.) resolve to one room.
+        const aliasQuery = query
+            .replace(/^(?:lab|lec)\s*[-:]?\s*/u, "")
+            .replace(/\b(?:ftmk|bilik)\b/gu, "")
+            .replace(/\s+/g, " ")
+            .trim();
+
+        const numberedAliases = [
+            [/^bk\s*(\d{1,2})$/u, "Lecture Room"],
+            [/^mpd\s*(\d)$/u, "Database Lab"],
+            [/^mkp\s*(\d)$/u, "Software Engineering Lab"],
+            [/^mp\s*(\d)$/u, "Programming Lab"],
+            [/^mm\s*(\d)$/u, "Multimedia Lab"],
+            [/^mr\s*(\d)$/u, "Network Lab"],
+            [/^ai\s*(\d)$/u, "Artificial Intelligence Lab"]
+        ];
+
+        let aliasTarget = null;
+        for (const [pattern, baseName] of numberedAliases) {
+            const found = aliasQuery.match(pattern);
+            if (found) {
+                aliasTarget = `${baseName} ${found[1]}`;
+                break;
+            }
+        }
+
+        if (!aliasTarget) {
+            const aliases = config.roomAliases || {};
+            aliasTarget = aliases[aliasQuery] || null;
+        }
+
+        const aliasMatches = aliasTarget
+            ? facilities.filter(facility => {
+                const officialName = normalize(facility.nameEn || facility.name);
+                const target = normalize(aliasTarget);
+                return officialName === target
+                    || officialName.startsWith(target + " (")
+                    || officialName.includes(target);
+            })
+            : [];
+
+        const matches = (aliasMatches.length ? aliasMatches : facilities.filter(facility => {
 
             const searchable = normalize(
-
                 [
                     facility.name,
                     facility.nameEn,
@@ -902,23 +943,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 ].join(" ")
             );
 
-            return terms.every(term =>
+            return terms.every(term => searchable.includes(term));
 
-                searchable.includes(term)
-            );
+        })).sort((a, b) => {
 
-        }).sort((a, b) => {
+            const aStarts = normalize(a.name).startsWith(query);
+            const bStarts = normalize(b.name).startsWith(query);
 
-            const aStarts = normalize(
-                a.name
-            ).startsWith(query);
-
-            const bStarts = normalize(
-                b.name
-            ).startsWith(query);
-
-            return Number(bStarts)
-                - Number(aStarts);
+            return Number(bStarts) - Number(aStarts);
 
         }).slice(0, 6);
 
