@@ -118,3 +118,51 @@ function wfExpandRoomAliases(string $text): string
     }
     return $text;
 }
+
+/**
+ * Public alias list for client-side live suggestions.
+ * Keep this list aligned with wfResolveRoomAlias()/wfExpandRoomAliases().
+ */
+function wfRoomAliasSuggestionMap(): array
+{
+    return [
+        'bk' => 'Lecture Room',
+        'mpd' => 'Database Lab',
+        'mkp' => 'Software Engineering Lab',
+        'mp' => 'Programming Lab',
+        'mm' => 'Multimedia Lab',
+        'mr' => 'Network Lab',
+        'cloud' => 'Cloud Computing Lab',
+        'huawei' => 'Cloud Computing Lab',
+        'recap' => 'ReCap Room',
+        'clear' => 'FTMK CLeaR Room',
+        'clear room' => 'FTMK CLeaR Room',
+        'ccna' => 'CCNA & CCNP Lab',
+        'ccnp' => 'CCNA & CCNP Lab',
+        'fiber' => 'Fiber Optic Lab',
+        'fibre' => 'Fiber Optic Lab',
+        'me' => 'Executive Lab',
+        'makmal eksekutif' => 'Executive Lab',
+        'bengkel bitd' => 'BITD Workshop',
+        'bengkel 2 bitd' => 'BITD Workshop',
+        'bitd' => 'BITD Workshop',
+        'mvr' => 'Virtual Reality Lab',
+        'vr' => 'Virtual Reality Lab',
+        'msp' => 'Systems and Hardware Lab',
+        'sistem' => 'Systems Lab',
+        'game' => 'Computer Games Lab',
+        'mtds' => 'MTDS Lab',
+        'biti' => 'BITI Workshop',
+        'cmerp' => 'CMERP Lab',
+        'skk' => 'SKK Workshop',
+        'is3' => 'IS3 Research Lab',
+        'inforsnet' => 'INFORSNET Research Lab',
+        'biocore' => 'BIOCORE Research Lab',
+        'optimass' => 'OPTIMASS Research Lab',
+        'viva' => 'VIVA Room',
+        'cact' => 'C-Act',
+        'c-act' => 'C-Act',
+        'bmu' => 'Main Meeting Room',
+        'ai' => 'Artificial Intelligence Lab'
+    ];
+}
